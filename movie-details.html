@@ -27,13 +27,16 @@
     <!-- MOVIE DETAILS CONTAINER -->
     <div class="movie-details">
 
-        <!-- MOVIE MEDIA (POSTER & TRAILER VIDEO) -->
-        <div class="movie-media">
+        <!-- MOVIE MEDIA (POSTER & PLAYER VIDEO) -->
+        <div class="movie-media" style="position: relative;">
             <img id="moviePoster" src="logo-192.png" alt="Movie Poster">
-            <video id="trailerVideo" controls playsinline style="display: none;">
+            <video id="trailerVideo" controls playsinline preload="metadata" style="display: none; width: 100%;">
                 <source id="videoSource" src="" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
+            <button id="closePlayerBtn" type="button" style="display: none; position: absolute; top: 10px; right: 10px; z-index: 5;">
+                ✕ Close
+            </button>
         </div>
 
         <!-- MOVIE TITLE & VIEWS -->
@@ -55,11 +58,11 @@
 
         <!-- WATCH BUTTONS -->
         <div class="watch-buttons">
-            <button id="trailerBtn" class="watch-button trailer-button">
+            <button id="trailerBtn" type="button" class="watch-button trailer-button">
                 <i class="fa-solid fa-film"></i>
                 <span data-lang="watchTrailer">Watch Trailer</span>
             </button>
-            <button id="watchBtn" class="watch-button movie-button">
+            <button id="watchBtn" type="button" class="watch-button movie-button">
                 <i class="fa-solid fa-play"></i>
                 <span data-lang="watchMovie">Watch Movie</span>
             </button>
@@ -67,7 +70,7 @@
 
         <!-- FOUR ACTION BUTTONS -->
         <div class="action-buttons">
-            <button id="likeBtn">
+            <button id="likeBtn" type="button">
                 <i class="fa-solid fa-heart"></i>
                 <div class="btn-text">
                     <small id="likeCount">0</small>
@@ -76,17 +79,17 @@
             </button>
 
             <!-- MY LIST BUTTON -->
-            <button id="listBtn">
+            <button id="listBtn" type="button">
                 <i id="listBtnIcon" class="fa-solid fa-plus"></i>
                 <small id="listBtnText" data-lang="save">Save</small>
             </button>
 
-            <button id="castBtn">
+            <button id="castBtn" type="button">
                 <i class="fa-solid fa-users"></i>
                 <small data-lang="cast">Cast</small>
             </button>
 
-            <button id="shareBtn">
+            <button id="shareBtn" type="button">
                 <i class="fa-solid fa-share-nodes"></i>
                 <small data-lang="share">Share</small>
             </button>
@@ -94,28 +97,26 @@
 
         <!-- INLINE CAST CONTAINER -->
         <div id="castContent" class="cast-content" style="display: none;">
-            <div id="castList" class="cast-list">
-                <!-- Dynamic Cast Cards will be loaded here -->
-            </div>
+            <div id="castList" class="cast-list"></div>
         </div>
 
         <!-- CONTENT TABS -->
         <div class="content-tabs">
-            <button id="detailsTabBtn" class="content-tab active">
+            <button id="detailsTabBtn" type="button" class="content-tab active">
                 <i class="fa-solid fa-circle-info"></i>
                 <span data-lang="movieDetails">Movie Details</span>
             </button>
 
-            <button id="ratingTabBtn" class="content-tab">
+            <button id="ratingTabBtn" type="button" class="content-tab">
                 <i class="fa-solid fa-star"></i>
                 <span data-lang="rating">Rating</span>
             </button>
 
-            <button id="commentsTabBtn" class="content-tab">
-    <i class="fa-solid fa-comments"></i>
-    <span data-lang="comments">Comments</span>
-    <small id="commentCount">0</small>
-</button>
+            <button id="commentsTabBtn" type="button" class="content-tab">
+                <i class="fa-solid fa-comments"></i>
+                <span data-lang="comments">Comments</span>
+                <small id="commentCount">0</small>
+            </button>
         </div>
 
         <!-- TAB CONTENT: DETAILS -->
@@ -151,7 +152,7 @@
             </h2>
             <div class="comment-form">
                 <textarea id="commentInput" placeholder="Write a comment..." data-lang-placeholder="commentPlaceholder"></textarea>
-                <button id="commentBtn" data-lang="postComment">Post Comment</button>
+                <button id="commentBtn" type="button" data-lang="postComment">Post Comment</button>
             </div>
             <div id="commentsList" class="comments-list"></div>
         </div>
@@ -168,7 +169,7 @@
         <div id="relatedMovies" class="movie-row"></div>
 
         <div class="view-more-container">
-            <button id="viewMoreBtn" data-lang="viewMore">View More →</button>
+            <button id="viewMoreBtn" type="button" data-lang="viewMore">View More →</button>
         </div>
     </section>
 
