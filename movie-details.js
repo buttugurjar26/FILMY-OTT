@@ -304,9 +304,32 @@ function setupWatchButton() {
                          movie.stream_url ||
                          movie.link;
 
-        playMediaInApp(videoUrl, "movie");
+        if (!videoUrl) {
+            alert("Movie link is not available in database.");
+            return;
+        }
+
+        const poster = document.getElementById("moviePoster");
+        const video = document.getElementById("trailerVideo");
+        const videoSource = document.getElementById("videoSource");
+
+        if (video && videoSource && poster) {
+            videoSource.src = videoUrl;
+            video.src = videoUrl;
+            video.load();
+
+            poster.style.display = "none";
+            video.style.display = "block";
+
+            video.play()
+                .then(() => {
+                    triggerViewCount();
+                })
+                .catch(err => console.log("Autoplay Error:", err));
+        }
     });
 }
+
 
 // =========================================
 // VIEWS & TRAILER
