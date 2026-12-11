@@ -325,16 +325,17 @@ select,
     gap: 6px;
 }
 
+/* ==========================================
+   "और देखें" दाईं ओर (RIGHT) और सिंगल बॉक्स FIX
+========================================== */
 .view-more-right {
     display: flex !important;
-    justify-content: flex-start !important;
-    padding: 4px 12px 8px !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    justify-content: flex-end !important;
+    padding: 4px 12px 10px !important;
 }
 
-.view-more-right span {
+/* सिर्फ बाहर वाले span पर सिंगल बॉर्डर/बटन */
+.view-more-right > span {
     display: inline-flex !important;
     align-items: center !important;
     background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%) !important;
@@ -346,12 +347,16 @@ select,
     border-radius: 16px !important;
     cursor: pointer !important;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12) !important;
-    transition: 0.2s;
 }
 
-.view-more-right span:hover {
-    background: #FFD54F !important;
+/* अंदर वाले span से डबल बॉक्स हटाएं */
+.view-more-right > span > span {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
 }
+
 
 .view-more-right + .movie-grid:empty,
 .view-more-right + .movies-grid:empty,
