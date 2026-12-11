@@ -1,3 +1,7 @@
+/* ==========================================
+   FILMY OTT - HOME & GLOBAL THEME
+   PREMIUM CREAM + GOLD
+========================================== */
 * {
     margin: 0;
     padding: 0;
@@ -8,27 +12,111 @@
 body {
     background: linear-gradient(180deg, #FFF4C2 0%, #FFD54F 45%, #D4AF37 100%);
     min-height: 100vh;
-    padding-bottom: 70px;
+    padding-bottom: 75px;
     color: #3E2723;
 }
 
 /* ==========================================
-   1. HERO BANNER SLIDER (16:9 FIXED RATIO)
-   ========================================== */
-.hero-slider-wrapper, .hero-container, #heroSlider {
+   1. HEADER (HOME + MOVIE DETAILS MATCHED)
+========================================== */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #FFE89C 0%, #FFD54F 100%);
+    border-bottom: 1.5px solid #5B3500;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header .brand img {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid #5B3500;
+    flex-shrink: 0;
+}
+
+.brand-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title,
+.header .brand h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #5B3500;
+    line-height: 1.1;
+}
+
+.brand-sub,
+.header .brand p {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7A4B00;
+    margin-top: 2px;
+}
+
+.header .profile img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #5B3500;
+    cursor: pointer;
+    display: block;
+}
+
+/* ==========================================
+   2. HERO BANNER SLIDER (16:9 FIXED RATIO)
+========================================== */
+.banner {
+    padding: 12px 12px 4px;
+}
+
+.hero-slider-wrapper,
+.hero-container {
     width: 100%;
-    aspect-ratio: 16 / 9 !important; /* 1280x720 Standard Ratio */
-    max-height: 230px;
-    margin-bottom: 15px;
-    border-radius: 15px;
+    aspect-ratio: 16 / 9;
+    max-height: 240px;
+    border-radius: 16px;
     overflow: hidden;
     position: relative;
+    background: #2c1a00;
+    border: 1.5px solid #5B3500;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
-.hero-slide {
+.hero-slider,
+#heroSlider {
     width: 100%;
     height: 100%;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.hero-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.hero-slide {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -38,10 +126,20 @@ body {
     justify-content: center;
 }
 
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
     width: 100%;
     padding: 12px;
-    background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -50,214 +148,235 @@ body {
 .hero-play-btn {
     background: linear-gradient(180deg, #F2C300, #C99700);
     color: #5B3500;
-    border: 1px solid #5B3500;
-    padding: 6px 20px;
-    border-radius: 15px;
+    border: 1.5px solid #5B3500;
+    padding: 6px 18px;
+    border-radius: 16px;
     font-weight: bold;
     font-size: 12px;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.hero-dots {
+    position: absolute;
+    bottom: 6px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+    z-index: 5;
+}
+
+.hero-dots span,
+.hero-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.hero-dots span.active,
+.hero-dot.active {
+    background: #FFD54F;
+    width: 16px;
+    border-radius: 6px;
 }
 
 /* ==========================================
-   2. CATEGORIES SECTION
-   ========================================== */
-.categories .all-category-btn,
-.categories .category-title button {
-    background: linear-gradient(180deg, #F2C300, #C99700) !important;
-    border: 1.5px solid #5B3500 !important;
-    color: #5B3500 !important;
+   3. MOVIE SECTIONS & HEADINGS
+========================================== */
+.home-top {
+    padding-top: 4px;
 }
 
-.categories .all-category-btn *,
-.categories .all-category-btn span,
-.categories .all-category-btn i {
-    color: #5B3500 !important;
-    font-weight: bold !important;
+.movies {
+    margin-bottom: 8px;
 }
 
-.category-scroll button {
-    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%) !important;
-    border: 1.5px solid #5B3500 !important;
-    color: #5B3500 !important;
-    font-weight: bold !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
-}
-
-.category-scroll button span,
-.category-scroll button * {
-    color: #5B3500 !important;
-    font-weight: bold !important;
-}
-
-.category-scroll button.active {
-    background: #5B3500 !important;
-    color: #FFFDF8 !important;
-    border-color: #3E2723 !important;
-}
-
-.category-scroll button.active span,
-.category-scroll button.active * {
-    color: #FFFDF8 !important;
-}
-
-/* ==========================================
-   3. MOVIE GRID LAYOUT (3 CARDS PER ROW)
-   ========================================== */
+.movies h2,
 .section-title {
-    font-size: 15px;
-    font-weight: bold;
+    font-size: 16px;
+    font-weight: 800;
     color: #5B3500;
-    margin: 15px 10px 8px 10px;
+    margin: 14px 12px 6px;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-.movies-grid, .movie-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 10px !important;
-    padding: 10px 10px 20px !important;
+.view-more-right {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 12px 8px;
 }
 
-.movie-card {
-    width: 100% !important;
-    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%) !important;
-    border: 1.5px solid #5B3500 !important;
-    border-radius: 15px !important;
-    overflow: hidden !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
-    cursor: pointer !important;
-    transition: transform 0.2s ease !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
+.view-more-right span {
+    font-size: 12px;
+    font-weight: 800;
+    color: #5B3500;
+    background: rgba(255, 253, 248, 0.75);
+    border: 1px solid #5B3500;
+    padding: 4px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.movie-card:hover {
-    transform: translateY(-4px) !important;
-}
-
-.movie-card img {
-    width: 100% !important;
-    height: 145px !important;
-    object-fit: cover !important;
-    display: block !important;
-}
-
-/* TITLE FIX */
-.movie-card h3 {
-    font-size: 12px !important;
-    margin: 6px 4px 2px !important;
-    padding: 0 !important;
-    text-align: center !important;
-    color: #5B3500 !important;
-    font-weight: bold !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-}
-
-/* CATEGORY / GENRE LABEL FIX */
-.movie-card p {
-    display: block !important;
-    font-size: 10px !important;
-    margin: 0 4px 6px !important;
-    text-align: center !important;
-    color: #8A5A00 !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-}
-
-/* WATCH BUTTON ("अभी देखें") FIX */
-.movie-card button, .movie-card a.button, .movie-card .watch-btn {
-    display: block !important;
-    width: 88% !important;
-    height: 28px !important;
-    margin: 0 auto 8px !important;
-    border: 1px solid #5B3500 !important;
-    border-radius: 15px !important;
-    background: linear-gradient(180deg, #F2C300, #C99700) !important;
-    color: #5B3500 !important;
-    font-size: 10px !important;
-    font-weight: bold !important;
-    cursor: pointer !important;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15) !important;
-    transition: 0.2s !important;
-    text-align: center !important;
-    text-decoration: none !important;
-    line-height: 26px !important;
-}
-
-.movie-card button:hover, .movie-card .watch-btn:hover {
-    background: linear-gradient(180deg, #FFE066, #D4AF37) !important;
+.view-more-right span:hover {
+    background: #FFD54F;
 }
 
 /* ==========================================
-   4. BOTTOM NAVIGATION BAR
-   ========================================== */
+   4. MOVIE GRID LAYOUT (3 CARDS PER ROW)
+========================================== */
+.movies-grid,
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 8px 12px 10px;
+}
+
+.movie-card {
+    width: 100%;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%);
+    border: 1.5px solid #5B3500;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.movie-card:hover {
+    transform: translateY(-3px);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card h3 {
+    font-size: 12px;
+    margin: 6px 5px 3px;
+    text-align: center;
+    color: #5B3500;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-card p {
+    display: block;
+    font-size: 10px;
+    margin: 0 5px 6px;
+    text-align: center;
+    color: #8A5A00;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-card button,
+.movie-card a.button,
+.movie-card .watch-btn {
+    display: block;
+    width: 88%;
+    height: 26px;
+    margin: 0 auto 8px;
+    border: 1px solid #5B3500;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #F2C300, #C99700);
+    color: #5B3500;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    text-decoration: none;
+    line-height: 24px;
+}
+
+/* ==========================================
+   5. BOTTOM NAVIGATION BAR (<a> & .nav-item)
+========================================== */
 .bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    background: #FFD54F;
+    background: linear-gradient(180deg, #FFE066 0%, #FFD54F 100%);
     border-top: 1.5px solid #5B3500;
     display: flex;
     justify-content: space-around;
-    padding: 8px 0;
+    align-items: center;
+    padding: 7px 0;
     z-index: 1000;
 }
 
+.bottom-nav a,
 .nav-item {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-decoration: none;
     color: #5B3500;
     font-size: 10px;
-    font-weight: bold;
+    font-weight: 800;
+    gap: 2px;
 }
 
+.bottom-nav a i,
 .nav-item i {
     font-size: 18px;
-    margin-bottom: 2px;
+    color: #5B3500;
 }
 
+.bottom-nav a.active,
 .nav-item.active {
     color: #3E2723;
+    transform: scale(1.05);
 }
 
 /* ==========================================
-   5. MOBILE RESPONSIVE
-   ========================================== */
-@media(max-width: 480px) {
-    .movies-grid, .movie-grid {
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 8px !important;
+   6. MOBILE RESPONSIVE
+========================================== */
+@media (max-width: 480px) {
+    .movies-grid,
+    .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 8px 10px;
     }
 
     .movie-card img {
-        height: 130px !important;
+        height: 130px;
     }
 
     .movie-card h3 {
-        font-size: 11px !important;
+        font-size: 11px;
     }
 
     .movie-card p {
-        font-size: 9px !important;
+        font-size: 9px;
     }
 
-    .movie-card button, .movie-card .watch-btn {
-        height: 25px !important;
-        font-size: 9px !important;
-        line-height: 23px !important;
+    .movie-card button,
+    .movie-card .watch-btn {
+        height: 24px;
+        font-size: 9px;
+        line-height: 22px;
     }
 }
