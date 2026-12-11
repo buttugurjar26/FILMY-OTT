@@ -12,7 +12,7 @@ const userId = localStorage.getItem("userId") || "guest_user";
 
 const getLikeKey = (id) => `filmy_ott_like_${userId}__${id}`;
 const getRatingKey = (id) => `filmy_ott_user_rating_${userId}_${id}`;
-const getProgressKey = (id) => `filmy_ott_progress_${userId}_${id}`;
+const getProgressKey = (id, mode = "movie") => `filmy_ott_progress_${userId}_${id}_${mode}`;
 
 // Helper to get My List array from LocalStorage
 function getMyListArray() {
@@ -58,6 +58,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     setupTrailerButton();
     setupWatchButton();
+    setupClosePlayerButton();
     setupLikeButton();
     setupListButton();
     setupCastButton();
@@ -100,6 +101,9 @@ async function loadMovie() {
 
         const poster = document.getElementById("moviePoster");
         if (poster && movie.poster_url) poster.src = movie.poster_url;
+
+        const video = document.getElementById("trailerVideo");
+        if (video && movie.poster_url) video.poster = movie.poster_url;
 
         const title = document.getElementById("movieName");
         if (title) title.textContent = movie.title || "Movie Name";
@@ -154,7 +158,7 @@ async function fetchAndRenderCast(movie) {
 
     try {
         const queryId = String(movieId);
-        
+
         const { data: castFromDb, error } = await supabase
             .from("movie_cast")
             .select("*")
@@ -199,7 +203,90 @@ async function fetchAndRenderCast(movie) {
 }
 
 // =========================================
-// WATCH MOVIE BUTTON
+// IN-APP PLAYER HELPER (MOVIE & TRAILER)
+// =========================================
+function playMediaInApp(videoUrl, mode = "movie") {
+    if (!videoUrl) {
+        alert(mode === "movie" ? "Movie link is not available in database." : "Trailer is not available.");
+        return;
+    }
+
+    const poster = document.getElementById("moviePoster");
+    const video = document.getElementById("trailerVideo");
+    const videoSource = document.getElementById("videoSource");
+    const closeBtn = document.getElementById("closePlayerBtn");
+
+    if (!video || !videoSource || !poster) return;
+
+    videoSource.src = videoUrl;
+    video.src = videoUrl;
+    video.load();
+
+    poster.style.display = "none";
+    video.style.display = "block";
+    if (closeBtn) closeBtn.style.display = "inline-block";
+
+    const progressKey = getProgressKey(movieId, mode);
+    const savedTime = parseFloat(localStorage.getItem(progressKey) || "0");
+
+    video.addEventListener("loadedmetadata", function () {
+        if (savedTime > 0 && savedTime < video.duration - 5) {
+            video.currentTime = savedTime;
+        }
+
+        if (mode === "trailer" && !window.currentMovie?.duration) {
+            const totalSeconds = Math.floor(video.duration);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            const durationElem = document.getElementById("movieDuration");
+            if (durationElem) {
+                durationElem.textContent = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+            }
+        }
+    }, { once: true });
+
+    video.ontimeupdate = function () {
+        if (video.currentTime > 0) {
+            localStorage.setItem(progressKey, video.currentTime);
+        }
+    };
+
+    video.onended = function () {
+        localStorage.removeItem(progressKey);
+    };
+
+    video.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    video.play()
+        .then(() => {
+            triggerViewCount();
+        })
+        .catch(err => console.log("Autoplay Error:", err));
+}
+
+function setupClosePlayerButton() {
+    const closeBtn = document.getElementById("closePlayerBtn");
+    if (!closeBtn) return;
+
+    closeBtn.addEventListener("click", function () {
+        const poster = document.getElementById("moviePoster");
+        const video = document.getElementById("trailerVideo");
+        const videoSource = document.getElementById("videoSource");
+
+        if (video) {
+            video.pause();
+            video.removeAttribute("src");
+            if (videoSource) videoSource.src = "";
+            video.load();
+            video.style.display = "none";
+        }
+        if (poster) poster.style.display = "block";
+        closeBtn.style.display = "none";
+    });
+}
+
+// =========================================
+// WATCH MOVIE BUTTON (IN-APP PLAY)
 // =========================================
 function setupWatchButton() {
     const watchBtn = document.getElementById("watchBtn");
@@ -210,18 +297,14 @@ function setupWatchButton() {
 
         const movie = window.currentMovie || {};
 
-        const videoUrl = movie.watch_url || 
-                         movie.movie_url || 
-                         movie.video_url || 
-                         movie.full_movie_url || 
-                         movie.stream_url || 
+        const videoUrl = movie.watch_url ||
+                         movie.movie_url ||
+                         movie.video_url ||
+                         movie.full_movie_url ||
+                         movie.stream_url ||
                          movie.link;
 
-        if (videoUrl) {
-            window.open(videoUrl, "_blank");
-        } else {
-            alert("Movie link is not available in database.");
-        }
+        playMediaInApp(videoUrl, "movie");
     });
 }
 
@@ -235,13 +318,13 @@ async function triggerViewCount() {
     try {
         const queryId = !isNaN(movieId) ? Number(movieId) : movieId;
 
-        const { data: updatedViews, error } = await supabase.rpc('increment_views', { movie_id_param: String(queryId) });
+        const { data: updatedViews, error } = await supabase.rpc("increment_views", { movie_id_param: String(queryId) });
 
         if (!error && updatedViews !== null && updatedViews !== undefined) {
             if (viewCountElem) viewCountElem.textContent = Number(updatedViews).toLocaleString();
         } else {
             const currentViews = Number(window.currentMovie?.views || 0) + 1;
-            window.currentMovie.views = currentViews;
+            if (window.currentMovie) window.currentMovie.views = currentViews;
             await supabase.from("movies").update({ views: currentViews }).eq("id", queryId);
             if (viewCountElem) viewCountElem.textContent = currentViews.toLocaleString();
         }
@@ -259,8 +342,8 @@ function listenToRealtimeViews() {
     supabase
         .channel(`movie-views-${movieId}`)
         .on(
-            'postgres_changes',
-            { event: 'UPDATE', schema: 'public', table: 'movies', filter: `id=eq.${queryId}` },
+            "postgres_changes",
+            { event: "UPDATE", schema: "public", table: "movies", filter: `id=eq.${queryId}` },
             (payload) => {
                 if (payload.new && payload.new.views !== undefined) {
                     viewCountElem.textContent = Number(payload.new.views).toLocaleString();
@@ -278,60 +361,7 @@ function setupTrailerButton() {
         if (!checkAuth("watch trailer")) return;
 
         const movie = window.currentMovie;
-        if (!movie || !movie.trailer_url) {
-            alert("Trailer is not available.");
-            return;
-        }
-
-        const poster = document.getElementById("moviePoster");
-        const video = document.getElementById("trailerVideo");
-        const videoSource = document.getElementById("videoSource");
-
-        if (video && videoSource && poster) {
-            videoSource.src = movie.trailer_url;
-            video.load();
-
-            poster.style.display = "none";
-            video.style.display = "block";
-
-            const progressKey = getProgressKey(movieId);
-            const savedTime = parseFloat(localStorage.getItem(progressKey) || "0");
-
-            video.addEventListener("loadedmetadata", function () {
-                if (savedTime > 0 && savedTime < video.duration - 5) {
-                    video.currentTime = savedTime;
-                }
-
-                const totalSeconds = Math.floor(video.duration);
-                const minutes = Math.floor(totalSeconds / 60);
-                const seconds = totalSeconds % 60;
-
-                const durationElem = document.getElementById("movieDuration");
-                if (durationElem) {
-                    if (minutes > 0) {
-                        durationElem.textContent = `${minutes}m ${seconds}s`;
-                    } else {
-                        durationElem.textContent = `${seconds}s`;
-                    }
-                }
-            }, { once: true });
-
-            video.ontimeupdate = function () {
-                if (video.currentTime > 0) {
-                    localStorage.setItem(progressKey, video.currentTime);
-                }
-            };
-
-            video.onended = function () {
-                localStorage.removeItem(progressKey);
-            };
-
-            video.play()
-                .then(() => {
-                    triggerViewCount();
-                })
-                .catch(err => console.log("Autoplay Error:", err));
-        }
+        playMediaInApp(movie?.trailer_url, "trailer");
     });
 }
 
@@ -495,7 +525,7 @@ function setupRating() {
 
             if (message) message.textContent = "You rated this movie " + rate + " out of 5.";
             localStorage.setItem(userRatingKey, rate);
-            
+
             const queryId = !isNaN(movieId) ? Number(movieId) : movieId;
             await supabase.from("movies").update({ rating: rate }).eq("id", queryId);
         });
@@ -515,7 +545,7 @@ function loadUserRating() {
 }
 
 // =========================================
-// SUPABASE REALTIME & LIVE COMMENTS (FINAL FIX FOR HTML MATCHING)
+// SUPABASE REALTIME & LIVE COMMENTS
 // =========================================
 function setupComments() {
     const commentBtn = document.getElementById("commentBtn");
@@ -538,11 +568,9 @@ function setupComments() {
         try {
             commentBtn.disabled = true;
 
-            // Get Current Logged In User
             const { data: { user } } = await supabase.auth.getUser();
             let currentUserId = user?.id || localStorage.getItem("userId") || localStorage.getItem("user_id") || null;
 
-            // Validate UUID String Format
             const isValidUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(currentUserId);
 
             const insertPayload = {
@@ -567,8 +595,7 @@ function setupComments() {
 
             input.value = "";
             commentBtn.disabled = false;
-            
-            // Re-fetch comments & update count badge
+
             await fetchAndRenderComments();
         } catch (err) {
             console.error("Comment Post Exception:", err);
@@ -578,7 +605,6 @@ function setupComments() {
 
     async function fetchAndRenderComments() {
         try {
-            // 1. Fetch Comments from Supabase
             const { data: comments, error } = await supabase
                 .from("comments")
                 .select("id, text, created_at, user_id")
@@ -587,7 +613,6 @@ function setupComments() {
 
             const totalComments = (comments && !error) ? comments.length : 0;
 
-            // 2. Update Count on <small id="commentCount"> Directly
             const countElem = document.getElementById("commentCount");
             if (countElem) {
                 countElem.textContent = totalComments;
@@ -599,7 +624,6 @@ function setupComments() {
                 return;
             }
 
-            // 3. Fetch Profiles Data from Supabase
             const userIds = [...new Set(comments.map(c => c.user_id).filter(Boolean))];
             let profilesMap = {};
 
@@ -616,19 +640,17 @@ function setupComments() {
                 }
             }
 
-            // 4. Get Fallback Local Storage Data
-            const localUserName = localStorage.getItem("userName") || 
-                                  localStorage.getItem("name") || 
-                                  localStorage.getItem("user_name") || 
-                                  localStorage.getItem("full_name") || 
+            const localUserName = localStorage.getItem("userName") ||
+                                  localStorage.getItem("name") ||
+                                  localStorage.getItem("user_name") ||
+                                  localStorage.getItem("full_name") ||
                                   "Guest User";
 
-            const localAvatar = localStorage.getItem("userAvatar") || 
-                                localStorage.getItem("avatar_url") || 
-                                localStorage.getItem("profile_pic") || 
+            const localAvatar = localStorage.getItem("userAvatar") ||
+                                localStorage.getItem("avatar_url") ||
+                                localStorage.getItem("profile_pic") ||
                                 "logo-192.png";
 
-                        // 5. Render Comments UI (GOLDEN CARD & CHOCOLATE GRAY TEXT)
             list.innerHTML = comments.map(c => {
                 const profile = profilesMap[c.user_id] || {};
                 const userName = profile.name || profile.full_name || profile.username || localUserName;
@@ -640,7 +662,7 @@ function setupComments() {
                         <img src="${avatarUrl}" alt="${userName}" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #3d2b1f;" onerror="this.src='logo-192.png'">
                         <div style="flex:1;">
                             <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <strong style="color: #3d2b1f; font-size: 15px; font-weight: 800;">${userName}</strong> 
+                                <strong style="color: #3d2b1f; font-size: 15px; font-weight: 800;">${userName}</strong>
                                 <small style="color: #5c4033; font-size: 11px; font-weight: 600;">${formattedTime}</small>
                             </div>
                             <p style="margin-top:6px; color: #4a3525; font-size: 14px; font-weight: 600; line-height: 1.4; word-break: break-word;">${c.text}</p>
@@ -648,7 +670,6 @@ function setupComments() {
                     </div>
                 `;
             }).join("");
-
 
             if (typeof applyLanguage === "function") {
                 applyLanguage();
