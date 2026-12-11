@@ -186,7 +186,125 @@ body {
 }
 
 /* ==========================================
-   3. MOVIE SECTIONS & HEADINGS
+   3. CATEGORIES SECTION & TOGGLE
+========================================== */
+.categories .all-category-btn,
+.categories .category-title button {
+    background: linear-gradient(180deg, #F2C300, #C99700) !important;
+    border: 1.5px solid #5B3500 !important;
+    color: #5B3500 !important;
+}
+
+.categories .all-category-btn *,
+.categories .all-category-btn span,
+.categories .all-category-btn i {
+    color: #5B3500 !important;
+    font-weight: bold !important;
+}
+
+.category-scroll,
+.categories-list,
+.filter-categories,
+.category-buttons,
+.category-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    margin: 6px 0 10px !important;
+}
+
+.category-scroll button,
+.category-scroll a,
+.categories-list button,
+.categories-list a,
+.filter-categories button,
+.filter-categories a,
+.category-buttons button,
+.category-buttons a,
+.category-pills button,
+.category-pills a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 6px 13px !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
+    border: 1.5px solid #5B3500 !important;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%) !important;
+    color: #5B3500 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+}
+
+.category-scroll button.active,
+.categories-list button.active,
+.filter-categories button.active,
+.category-buttons button.active,
+.category-pills button.active {
+    background: #5B3500 !important;
+    color: #FFFDF8 !important;
+    border-color: #3E2723 !important;
+}
+
+.category-scroll button.active span,
+.category-scroll button.active *,
+.categories-list button.active span,
+.categories-list button.active *,
+.filter-categories button.active span,
+.filter-categories button.active *,
+.category-buttons button.active span,
+.category-buttons button.active *,
+.category-pills button.active span,
+.category-pills button.active * {
+    color: #FFFDF8 !important;
+}
+
+/* "सभी श्रेणियाँ" क्लिक पर खुलने/बंद होने का नियम */
+.categories-panel,
+.category-scroll.is-collapsed,
+.categories-list.is-collapsed,
+.filter-categories.is-collapsed,
+.category-buttons.is-collapsed,
+.category-pills.is-collapsed {
+    display: none !important;
+}
+
+.categories-panel.is-open,
+.category-scroll.is-open,
+.categories-list.is-open,
+.filter-categories.is-open,
+.category-buttons.is-open,
+.category-pills.is-open {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+}
+
+select,
+.category-dropdown,
+.all-categories-bar {
+    max-width: 100%;
+    margin: 8px 12px;
+    padding: 8px 14px;
+    border-radius: 16px;
+    border: 1.5px solid #5B3500;
+    background: linear-gradient(180deg, #F2C300, #C99700);
+    color: #5B3500;
+    font-weight: 800;
+}
+
+/* ==========================================
+   4. MOVIE SECTIONS, SINGLE CONTAINER & VIEW MORE
 ========================================== */
 .home-top {
     padding-top: 4px;
@@ -208,29 +326,48 @@ body {
 }
 
 .view-more-right {
-    display: flex;
-    justify-content: flex-end;
-    padding: 0 12px 8px;
+    display: flex !important;
+    justify-content: flex-start !important;
+    padding: 4px 12px 8px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .view-more-right span {
-    font-size: 12px;
-    font-weight: 800;
-    color: #5B3500;
-    background: rgba(255, 253, 248, 0.75);
-    border: 1px solid #5B3500;
-    padding: 4px 12px;
-    border-radius: 14px;
-    cursor: pointer;
+    display: inline-flex !important;
+    align-items: center !important;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%) !important;
+    border: 1.5px solid #5B3500 !important;
+    color: #5B3500 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    padding: 5px 14px !important;
+    border-radius: 16px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12) !important;
     transition: 0.2s;
 }
 
 .view-more-right span:hover {
-    background: #FFD54F;
+    background: #FFD54F !important;
+}
+
+.view-more-right + .movie-grid:empty,
+.view-more-right + .movies-grid:empty,
+.view-more-right + div:empty {
+    display: none !important;
+}
+
+.movies .movie-grid,
+.movies .movies-grid {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
 /* ==========================================
-   4. MOVIE GRID LAYOUT (3 CARDS PER ROW)
+   5. MOVIE GRID LAYOUT (3 CARDS PER ROW)
 ========================================== */
 .movies-grid,
 .movie-grid {
@@ -308,8 +445,13 @@ body {
     line-height: 24px;
 }
 
+.movie-card button:hover,
+.movie-card .watch-btn:hover {
+    background: linear-gradient(180deg, #FFE066, #D4AF37);
+}
+
 /* ==========================================
-   5. BOTTOM NAVIGATION BAR (<a> & .nav-item)
+   6. BOTTOM NAVIGATION BAR (<a> & .nav-item)
 ========================================== */
 .bottom-nav {
     position: fixed;
@@ -351,7 +493,7 @@ body {
 }
 
 /* ==========================================
-   6. MOBILE RESPONSIVE
+   7. MOBILE RESPONSIVE
 ========================================== */
 @media (max-width: 480px) {
     .movies-grid,
