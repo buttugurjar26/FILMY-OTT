@@ -819,3 +819,67 @@
 .bottom-nav a.active {
     color: #3E2723;
 }
+/* =========================================
+   IFRAME & FALLBACK PLAYER STYLES
+========================================= */
+.movie-media iframe#cloudPlayerFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 20px;
+    background: #000;
+}
+
+.player-fallback-box {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    padding: 16px;
+    background: rgba(20, 14, 4, 0.92);
+    color: #FFE89C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    border-radius: 20px;
+}
+
+.player-fallback-box p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.player-fallback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.fallback-open-btn,
+.fallback-close-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fallback-open-btn {
+    background: linear-gradient(135deg, #f5d76e, #d4af37);
+    color: #5b3500;
+}
+
+.fallback-close-btn {
+    background: #5b3500;
+    color: #fff;
+}
