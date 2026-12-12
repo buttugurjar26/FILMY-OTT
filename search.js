@@ -4,13 +4,24 @@ import { applyLanguage } from "./language.js";
 const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
 const noResult = document.getElementById("noResult");
+const categoryMenu = document.getElementById("categoryMenu");
 
 let allMovies = [];
 let selectedCategory = "All";
 
+// ===============================
 // LOAD MOVIES
+// ===============================
 async function loadMovies() {
     try {
+        if (searchResults) {
+            searchResults.innerHTML = `
+                <p style="text-align:center;padding:20px;color:#5B3500;grid-column:1/-1;">
+                    Loading Movies...
+                </p>
+            `;
+        }
+
         const { data, error } = await supabase
             .from("movies")
             .select("*")
@@ -24,83 +35,116 @@ async function loadMovies() {
         filterMovies();
     } catch (error) {
         console.log("Search Load Error:", error);
+        if (searchResults) {
+            searchResults.innerHTML = `
+                <p style="text-align:center;padding:20px;color:#5B3500;grid-column:1/-1;">
+                    Unable to load movies.
+                </p>
+            `;
+        }
     }
 }
 
-// FILTER MOVIES
+// ===============================
+// FILTER MOVIES (SEARCH + CATEGORY)
+// ===============================
 function filterMovies() {
-    let text = searchInput.value.toLowerCase();
+    const text = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    const activeCat = (selectedCategory || "All").trim().toLowerCase();
 
-    let filtered = allMovies.filter(movie => {
-        let name = (movie.title || "").toLowerCase();
-        let category = (movie.category || "").toLowerCase();
+    const filtered = allMovies.filter((movie) => {
+        const title = (movie.title || "").toLowerCase();
+        const category = (movie.category || "").trim().toLowerCase();
+        const typeField = Array.isArray(movie.type)
+            ? movie.type.join(" ").toLowerCase()
+            : (movie.type || "").toLowerCase();
 
-        let matchName = name.includes(text);
-        let matchCategory = selectedCategory === "All" || category === selectedCategory.toLowerCase();
+        const matchName = !text || title.includes(text) || category.includes(text);
+        const matchCategory =
+            activeCat === "all" ||
+            category === activeCat ||
+            typeField.includes(activeCat);
 
         return matchName && matchCategory;
     });
 
-        showMovies(filtered);
+    showMovies(filtered);
 }
 
+// ===============================
 // SHOW MOVIES
+// ===============================
 function showMovies(movies) {
+    if (!searchResults) return;
+
     searchResults.innerHTML = "";
 
-    if (movies.length === 0) {
-        noResult.style.display = "block";
+    if (!movies || movies.length === 0) {
+        if (noResult) noResult.style.display = "block";
         return;
     }
 
-    noResult.style.display = "none";
+    if (noResult) noResult.style.display = "none";
 
-    movies.forEach(movie => {
-        let card = document.createElement("div");
+    movies.forEach((movie) => {
+        const card = document.createElement("div");
         card.className = "movie-card";
 
+        const safeId = encodeURIComponent(movie.id);
+        const safeTitle = movie.title || "Movie";
+        const safeCategory = movie.category || "Movie";
+        const safePoster = movie.poster_url || "logo-192.png";
+
         card.onclick = function () {
-            window.location.href = "movie-details.html?id=" + movie.id;
+            window.location.href = "movie-details.html?id=" + safeId;
         };
 
         card.innerHTML = `
-            <img src="${movie.poster_url || 'logo-192.png'}">
-            <h3>${movie.title || "Movie"}</h3>
-            <p>${movie.category || "Movie"}</p>
-            <button data-lang="watchNow">▶ Watch Now</button>
+            <img src="${safePoster}" alt="${safeTitle}">
+            <h3>${safeTitle}</h3>
+            <p>${safeCategory}</p>
+            <button type="button" data-lang="watchNow" onclick="event.stopPropagation(); window.location.href='movie-details.html?id=${safeId}'">
+                ▶ Watch Now
+            </button>
         `;
 
         searchResults.appendChild(card);
     });
 
-    // Re-apply language translations for dynamically created elements
     applyLanguage();
 }
 
-// SEARCH INPUT
-searchInput.addEventListener("input", filterMovies);
+// ===============================
+// SEARCH INPUT EVENT
+// ===============================
+if (searchInput) {
+    searchInput.addEventListener("input", filterMovies);
+}
 
-// CATEGORY FILTER
-document.querySelectorAll("#categoryMenu button").forEach(button => {
-    button.addEventListener("click", () => {
-        document.querySelectorAll("#categoryMenu button").forEach(btn => {
-            btn.classList.remove("active");
+// ===============================
+// CATEGORY FILTER EVENT
+// ===============================
+if (categoryMenu) {
+    categoryMenu.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+            categoryMenu.querySelectorAll("button").forEach((btn) => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            selectedCategory = button.dataset.category || "All";
+
+            categoryMenu.classList.remove("show", "is-open");
+            categoryMenu.style.setProperty("display", "none", "important");
+
+            filterMovies();
         });
-
-        button.classList.add("active");
-        selectedCategory = button.dataset.category;
-
-        document.getElementById("categoryMenu").classList.remove("show");
-
-        filterMovies();
     });
-});
+}
 
-loadMovies().then(() => {
-    applyLanguage();
-});
-
+// ===============================
 // HEADER PROFILE AVATAR
+// ===============================
 const headerProfile = document.getElementById("headerProfile");
 if (headerProfile) {
     const isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -112,3 +156,10 @@ if (headerProfile) {
         headerProfile.src = "avatar-1.png";
     }
 }
+
+// ===============================
+// START APP
+// ===============================
+loadMovies().then(() => {
+    applyLanguage();
+});
