@@ -7,9 +7,9 @@
     <title>FILMY OTT - Movies</title>
 
     <!-- home.css पहले रहेगा -->
-    <link rel="stylesheet" href="home.css?v=23">
+    <link rel="stylesheet" href="home.css?v=25">
     <!-- movies-list.css बाद में रहकर overrides संभालेगा -->
-    <link rel="stylesheet" href="movies-list.css?v=5.3">
+    <link rel="stylesheet" href="movies-list.css?v=6.0">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 </head>
 
@@ -29,70 +29,6 @@
             <img id="headerProfile" src="avatar-1.png" alt="Profile">
         </div>
     </header>
-
-    <!-- CATEGORY -->
-    <section class="categories">
-        <div class="category-title" onclick="toggleCategory()">
-            <button type="button" class="all-category-btn">
-                <span data-lang="allCategories">All Categories</span>
-                <i class="fa-solid fa-chevron-down"></i>
-            </button>
-        </div>
-
-        <div class="category-scroll is-collapsed" id="categoryMenu">
-            <button type="button" class="active" data-cat="Movie" onclick="filterMovies('Movie')">
-                🎬 <span data-lang="movie">Movie</span>
-            </button>
-
-            <button type="button" data-cat="Web Series" onclick="filterMovies('Web Series')">
-                📺 <span data-lang="webSeries">Web Series</span>
-            </button>
-
-            <button type="button" data-cat="Action" onclick="filterMovies('Action')">
-                💥 <span data-lang="action">Action</span>
-            </button>
-
-            <button type="button" data-cat="Romantic" onclick="filterMovies('Romantic')">
-                ❤️ <span data-lang="romantic">Romantic</span>
-            </button>
-
-            <button type="button" data-cat="Mythological" onclick="filterMovies('Mythological')">
-                🚩 <span data-lang="mythological">Mythological</span>
-            </button>
-
-            <button type="button" data-cat="Comedy" onclick="filterMovies('Comedy')">
-                😂 <span data-lang="comedy">Comedy</span>
-            </button>
-
-            <button type="button" data-cat="Drama" onclick="filterMovies('Drama')">
-                🎭 <span data-lang="drama">Drama</span>
-            </button>
-
-            <button type="button" data-cat="Thriller" onclick="filterMovies('Thriller')">
-                🔪 <span data-lang="thriller">Thriller</span>
-            </button>
-
-            <button type="button" data-cat="Horror" onclick="filterMovies('Horror')">
-                👻 <span data-lang="horror">Horror</span>
-            </button>
-
-            <button type="button" data-cat="Crime" onclick="filterMovies('Crime')">
-                🚔 <span data-lang="crime">Crime</span>
-            </button>
-
-            <button type="button" data-cat="Sci-Fi" onclick="filterMovies('Sci-Fi')">
-                🚀 <span data-lang="sciFi">Sci-Fi</span>
-            </button>
-
-            <button type="button" data-cat="Animation" onclick="filterMovies('Animation')">
-                🧸 <span data-lang="animation">Animation</span>
-            </button>
-
-            <button type="button" data-cat="Documentary" onclick="filterMovies('Documentary')">
-                🎥 <span data-lang="documentary">Documentary</span>
-            </button>
-        </div>
-    </section>
 
     <!-- MOVIES LIST -->
     <section class="movies">
@@ -131,42 +67,12 @@
     </nav>
 
     <script>
-    function openProfile() {
-        window.location.href = "profile.html";
-    }
-
-    function toggleCategory() {
-        const menu = document.getElementById("categoryMenu");
-        if (!menu) return;
-
-        const currentlyOpen = menu.classList.contains("is-open");
-        if (currentlyOpen) {
-            menu.classList.remove("is-open");
-            menu.style.setProperty("display", "none", "important");
-        } else {
-            menu.classList.add("is-open");
-            menu.style.setProperty("display", "flex", "important");
+        function openProfile() {
+            window.location.href = "profile.html";
         }
-    }
+    </script>
 
-    document.addEventListener("DOMContentLoaded", function () {
-        const menu = document.getElementById("categoryMenu");
-        if (menu) {
-            menu.classList.remove("is-open");
-            menu.style.setProperty("display", "none", "important");
-
-            menu.addEventListener("click", function (e) {
-                const btn = e.target.closest("button");
-                if (!btn) return;
-                menu.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
-                btn.classList.add("active");
-            });
-        }
-    });
-</script>
-
-
-    <script type="module" src="./movies-list.js"></script>
+    <script type="module" src="./movies-list.js?v=6.0"></script>
 
 </body>
 
