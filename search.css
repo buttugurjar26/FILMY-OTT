@@ -68,6 +68,22 @@
     font-weight: bold !important;
 }
 
+/* शुरुआत में छिपा हुआ, क्लिक पर .show / .is-open से खुलने वाला बॉक्स */
+#categoryMenu,
+.category-scroll {
+    display: none !important;
+}
+
+#categoryMenu.show,
+#categoryMenu.is-open,
+.category-scroll.show,
+.category-scroll.is-open {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding-top: 12px !important;
+}
+
 .category-scroll button {
     background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%) !important;
     border: 1.5px solid #5B3500 !important;
@@ -76,6 +92,7 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
     padding: 8px 16px !important;
     border-radius: 20px !important;
+    cursor: pointer !important;
 }
 
 .category-scroll button span,
