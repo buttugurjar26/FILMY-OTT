@@ -2,27 +2,76 @@
    CATEGORIES SECTION FIX
 =========================== */
 
-/* All Categories Dropdown Button */
+.categories {
+    padding: 10px 12px 4px !important;
+}
+
+.categories .category-title {
+    width: 100% !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* All Categories Dropdown Button - Search Page Style Full Width */
 .categories .all-category-btn,
 .categories .category-title button {
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 18px !important;
+    border-radius: 22px !important;
     background: linear-gradient(180deg, #F2C300, #C99700) !important;
     border: 1.5px solid #5B3500 !important;
     color: #5B3500 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16) !important;
 }
 
 .categories .all-category-btn *,
 .categories .all-category-btn span,
 .categories .all-category-btn i {
     color: #5B3500 !important;
-    font-weight: bold !important;
+    font-weight: 800 !important;
+}
+
+/* Category Menu Toggle (Hidden by default, opens on click) */
+.category-scroll,
+#categoryMenu {
+    display: none !important;
+}
+
+.category-scroll.is-open,
+#categoryMenu.is-open {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 12px 4px 8px !important;
 }
 
 /* Category Option Buttons */
 .category-scroll button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 6px 13px !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
     background: linear-gradient(180deg, #FFFDF8 0%, #FFF4C2 100%) !important;
     border: 1.5px solid #5B3500 !important;
     color: #5B3500 !important;
+    font-size: 12px !important;
     font-weight: bold !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
 }
 
