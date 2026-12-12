@@ -27,13 +27,34 @@
     <!-- MOVIE DETAILS CONTAINER -->
     <div class="movie-details">
 
-        <!-- MOVIE MEDIA (POSTER & TRAILER VIDEO) -->
+        <!-- MOVIE MEDIA (POSTER, VIDEO, IFRAME & FALLBACK) -->
         <div class="movie-media">
             <img id="moviePoster" src="logo-192.png" alt="Movie Poster">
+
             <video id="trailerVideo" controls playsinline style="display: none;">
                 <source id="videoSource" src="" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
+
+            <iframe
+                id="cloudPlayerFrame"
+                src=""
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+                style="display: none;">
+            </iframe>
+
+            <div id="playerFallbackBox" class="player-fallback-box" style="display: none;">
+                <p id="playerFallbackMsg">Video could not load directly inside player.</p>
+                <div class="player-fallback-actions">
+                    <a id="openExternalLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="fallback-open-btn">
+                        <i class="fa-solid fa-up-right-from-square"></i> Open Video
+                    </a>
+                    <button type="button" id="closePlayerBtn" class="fallback-close-btn">
+                        <i class="fa-solid fa-xmark"></i> Poster
+                    </button>
+                </div>
+            </div>
         </div>
 
         <!-- MOVIE TITLE & VIEWS -->
@@ -112,10 +133,10 @@
             </button>
 
             <button id="commentsTabBtn" class="content-tab">
-    <i class="fa-solid fa-comments"></i>
-    <span data-lang="comments">Comments</span>
-    <small id="commentCount">0</small>
-</button>
+                <i class="fa-solid fa-comments"></i>
+                <span data-lang="comments">Comments</span>
+                <small id="commentCount">0</small>
+            </button>
         </div>
 
         <!-- TAB CONTENT: DETAILS -->
