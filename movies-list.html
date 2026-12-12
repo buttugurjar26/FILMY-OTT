@@ -131,33 +131,40 @@
     </nav>
 
     <script>
-        function openProfile() {
-            window.location.href = "profile.html";
+    function openProfile() {
+        window.location.href = "profile.html";
+    }
+
+    function toggleCategory() {
+        const menu = document.getElementById("categoryMenu");
+        if (!menu) return;
+
+        const currentlyOpen = menu.classList.contains("is-open");
+        if (currentlyOpen) {
+            menu.classList.remove("is-open");
+            menu.style.setProperty("display", "none", "important");
+        } else {
+            menu.classList.add("is-open");
+            menu.style.setProperty("display", "flex", "important");
         }
+    }
 
-        function toggleCategory() {
-            const menu = document.getElementById("categoryMenu");
-            if (!menu) return;
-            const isOpen = menu.classList.contains("is-open");
-            menu.classList.toggle("is-open", !isOpen);
-            menu.classList.toggle("is-collapsed", isOpen);
+    document.addEventListener("DOMContentLoaded", function () {
+        const menu = document.getElementById("categoryMenu");
+        if (menu) {
+            menu.classList.remove("is-open");
+            menu.style.setProperty("display", "none", "important");
+
+            menu.addEventListener("click", function (e) {
+                const btn = e.target.closest("button");
+                if (!btn) return;
+                menu.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+            });
         }
+    });
+</script>
 
-        document.addEventListener("DOMContentLoaded", function () {
-            const menu = document.getElementById("categoryMenu");
-            if (menu) {
-                menu.classList.add("is-collapsed");
-                menu.classList.remove("is-open");
-
-                menu.addEventListener("click", function (e) {
-                    const btn = e.target.closest("button");
-                    if (!btn) return;
-                    menu.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
-                    btn.classList.add("active");
-                });
-            }
-        });
-    </script>
 
     <script type="module" src="./movies-list.js"></script>
 
