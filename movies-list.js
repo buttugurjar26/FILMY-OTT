@@ -4,14 +4,43 @@ import { applyLanguage } from "./language.js";
 let allMovies = [];
 
 // ===============================
-// CATEGORY TOGGLE
+// CATEGORY TOGGLE (SAFE FALLBACK)
 // ===============================
 window.toggleCategory = function () {
     const menu = document.getElementById("categoryMenu");
     if (menu) {
         menu.classList.toggle("show");
+        menu.classList.toggle("is-open");
     }
 };
+
+// ===============================
+// APPLY URL FILTERS IF PRESENT
+// ===============================
+function getFilteredMovies() {
+    const params = new URLSearchParams(window.location.search);
+    const typeFilter = (params.get("type") || "").trim();
+    const categoryFilter = (params.get("category") || "").trim();
+
+    let list = [...allMovies];
+
+    if (typeFilter) {
+        list = list.filter((movie) => {
+            if (Array.isArray(movie.type)) return movie.type.includes(typeFilter);
+            return movie.type === typeFilter || movie.section === typeFilter;
+        });
+    }
+
+    if (categoryFilter && categoryFilter.toLowerCase() !== "all") {
+        list = list.filter(
+            (movie) =>
+                movie.category &&
+                movie.category.toLowerCase() === categoryFilter.toLowerCase()
+        );
+    }
+
+    return list;
+}
 
 // ===============================
 // LOAD MOVIES
@@ -46,7 +75,7 @@ async function loadMovies() {
         }
 
         allMovies = data || [];
-        displayMovies(allMovies);
+        displayMovies(getFilteredMovies());
     } catch (error) {
         console.error("MOVIE LOAD ERROR:", error);
         if (container) {
@@ -77,45 +106,55 @@ function displayMovies(movies) {
 
     if (noResult) noResult.style.display = "none";
 
-    movies.forEach(movie => {
+    movies.forEach((movie) => {
         const card = document.createElement("div");
         card.className = "movie-card";
 
         card.onclick = function () {
-            window.location.href = "movie-details.html?id=" + movie.id;
+            window.location.href = "movie-details.html?id=" + encodeURIComponent(movie.id);
         };
 
+        const safeTitle = movie.title || "Movie";
+        const safeCategory = movie.category || "Movie";
+        const safePoster = movie.poster_url || "logo-192.png";
+        const safeId = encodeURIComponent(movie.id);
+
         card.innerHTML = `
-            <img src="${movie.poster_url || "logo-192.png"}" alt="${movie.title || "Movie"}">
-            <h3>${movie.title || "Movie"}</h3>
-            <p>${movie.category || "Movie"}</p>
-            <button data-lang="watchNow" onclick="event.stopPropagation(); window.location.href='movie-details.html?id=${movie.id}'">
+            <img src="${safePoster}" alt="${safeTitle}">
+            <h3>${safeTitle}</h3>
+            <p>${safeCategory}</p>
+            <button type="button" data-lang="watchNow" onclick="event.stopPropagation(); window.location.href='movie-details.html?id=${safeId}'">
                 ▶ Watch Now
             </button>
         `;
 
         container.appendChild(card);
     });
+
+    applyLanguage();
 }
 
 // ===============================
-// CATEGORY FILTER
+// CATEGORY FILTER (SAFE FALLBACK)
 // ===============================
-window.filterMovies = function (category) {
+window.filterMovies = function (category, targetEl) {
     const buttons = document.querySelectorAll("#categoryMenu button");
-    buttons.forEach(btn => btn.classList.remove("active"));
+    buttons.forEach((btn) => btn.classList.remove("active"));
 
-    if (event && event.currentTarget) {
-        event.currentTarget.classList.add("active");
+    const clickedBtn = targetEl || (typeof event !== "undefined" ? event?.currentTarget : null);
+    if (clickedBtn) {
+        clickedBtn.classList.add("active");
     }
 
-    if (category === "All") {
+    if (!category || category === "All") {
         displayMovies(allMovies);
         return;
     }
 
-    const filteredMovies = allMovies.filter(movie =>
-        movie.category && movie.category.toLowerCase() === category.toLowerCase()
+    const filteredMovies = allMovies.filter(
+        (movie) =>
+            movie.category &&
+            movie.category.toLowerCase() === category.toLowerCase()
     );
 
     displayMovies(filteredMovies);
