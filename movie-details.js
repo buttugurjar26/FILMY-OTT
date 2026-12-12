@@ -6,6 +6,7 @@ import { applyLanguage } from "./language.js";
 // =========================================
 let allRelatedMovies = [];
 let isViewMoreExpanded = false;
+let iframeFallbackTimer = null;
 
 const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 const userId = localStorage.getItem("userId") || "guest_user";
@@ -46,6 +47,182 @@ function checkAuth(actionName = "use this feature") {
 }
 
 // =========================================
+// PLAYER HELPERS (JIO CLOUD / DRIVE / DIRECT VIDEO)
+// =========================================
+function hideAllMediaExceptPoster() {
+    clearTimeout(iframeFallbackTimer);
+
+    const poster = document.getElementById("moviePoster");
+    const video = document.getElementById("trailerVideo");
+    const iframe = document.getElementById("cloudPlayerFrame");
+    const fallbackBox = document.getElementById("playerFallbackBox");
+
+    if (video) {
+        video.pause();
+        video.style.display = "none";
+    }
+    if (iframe) {
+        iframe.src = "";
+        iframe.style.display = "none";
+    }
+    if (fallbackBox) {
+        fallbackBox.style.display = "none";
+    }
+    if (poster) {
+        poster.style.display = "block";
+    }
+}
+
+function showPlayerFallback(originalUrl, messageText) {
+    const iframe = document.getElementById("cloudPlayerFrame");
+    const fallbackBox = document.getElementById("playerFallbackBox");
+    const fallbackMsg = document.getElementById("playerFallbackMsg");
+    const openBtn = document.getElementById("openExternalLinkBtn");
+
+    if (iframe) {
+        iframe.style.display = "none";
+    }
+    if (fallbackMsg) {
+        fallbackMsg.textContent = messageText;
+    }
+    if (openBtn && originalUrl) {
+        openBtn.href = originalUrl;
+    }
+    if (fallbackBox) {
+        fallbackBox.style.display = "flex";
+    }
+}
+
+function normalizeDrivePreviewUrl(url) {
+    const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+    if (match && match[1]) {
+        return `https://drive.google.com/file/d/${match[1]}/preview`;
+    }
+    return url;
+}
+
+function playMediaInApp(rawUrl, options = {}) {
+    const { trackProgress = false, progressKey = "", countView = false } = options;
+    const cleanUrl = String(rawUrl || "").trim();
+    if (!cleanUrl) return;
+
+    const poster = document.getElementById("moviePoster");
+    const video = document.getElementById("trailerVideo");
+    const videoSource = document.getElementById("videoSource");
+    const iframe = document.getElementById("cloudPlayerFrame");
+
+    clearTimeout(iframeFallbackTimer);
+    if (poster) poster.style.display = "none";
+
+    const isJioCloud = /jioaicloud\.com|jiocloud\.com/i.test(cleanUrl);
+    const isGoogleDrive = /drive\.google\.com/i.test(cleanUrl);
+    const isLikelyDirectVideo = /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(cleanUrl) && !isJioCloud && !isGoogleDrive;
+
+    // 1. Direct stream/file -> HTML5 <video>
+    if (isLikelyDirectVideo && video && videoSource) {
+        if (iframe) {
+            iframe.src = "";
+            iframe.style.display = "none";
+        }
+        videoSource.src = cleanUrl;
+        video.load();
+        video.style.display = "block";
+
+        const savedTime = trackProgress && progressKey ? parseFloat(localStorage.getItem(progressKey) || "0") : 0;
+
+        video.onloadedmetadata = function () {
+            if (savedTime > 0 && savedTime < video.duration - 5) {
+                video.currentTime = savedTime;
+            }
+            if (trackProgress) {
+                const totalSeconds = Math.floor(video.duration);
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                const durationElem = document.getElementById("movieDuration");
+                if (durationElem) {
+                    durationElem.textContent = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+                }
+            }
+        };
+
+        if (trackProgress && progressKey) {
+            video.ontimeupdate = function () {
+                if (video.currentTime > 0) {
+                    localStorage.setItem(progressKey, video.currentTime);
+                }
+            };
+            video.onended = function () {
+                localStorage.removeItem(progressKey);
+            };
+        } else {
+            video.ontimeupdate = null;
+            video.onended = null;
+        }
+
+        video.onerror = function () {
+            showPlayerFallback(cleanUrl, "Direct video player could not load this stream.");
+        };
+
+        video.play()
+            .then(() => {
+                if (countView) triggerViewCount();
+            })
+            .catch(() => {
+                // Controls are visible so user can tap play manually
+            });
+        return;
+    }
+
+    // 2. JioAI Cloud or Google Drive -> Try <iframe> first with fallback
+    if (video) {
+        video.pause();
+        video.style.display = "none";
+    }
+
+    if (iframe) {
+        const targetFrameUrl = isGoogleDrive ? normalizeDrivePreviewUrl(cleanUrl) : cleanUrl;
+        iframe.src = targetFrameUrl;
+        iframe.style.display = "block";
+
+        if (countView) {
+            triggerViewCount();
+        }
+
+        iframe.onload = function () {
+            clearTimeout(iframeFallbackTimer);
+        };
+
+        iframe.onerror = function () {
+            clearTimeout(iframeFallbackTimer);
+            showPlayerFallback(
+                cleanUrl,
+                isJioCloud
+                    ? "JioAI Cloud blocked in-frame embedding. Open it directly."
+                    : "Could not embed this link inside the frame."
+            );
+        };
+
+        // If JioAI Cloud blocks framing silently without firing error, show fallback after 6s
+        iframeFallbackTimer = setTimeout(() => {
+            showPlayerFallback(
+                cleanUrl,
+                isJioCloud
+                    ? "If JioAI Cloud player does not appear above, open it directly."
+                    : "If player does not load above, open the link directly."
+            );
+        }, 6000);
+    } else {
+        showPlayerFallback(cleanUrl, "In-app frame not available. Open link directly.");
+    }
+}
+
+function setupClosePlayerButton() {
+    const closeBtn = document.getElementById("closePlayerBtn");
+    if (!closeBtn) return;
+    closeBtn.addEventListener("click", hideAllMediaExceptPoster);
+}
+
+// =========================================
 // DOM READY
 // =========================================
 document.addEventListener("DOMContentLoaded", async function () {
@@ -56,6 +233,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     await loadMovie();
 
+    setupClosePlayerButton();
     setupTrailerButton();
     setupWatchButton();
     setupLikeButton();
@@ -217,11 +395,12 @@ function setupWatchButton() {
                          movie.stream_url || 
                          movie.link;
 
-        if (videoUrl) {
-            window.open(videoUrl, "_blank");
-        } else {
+        if (!videoUrl) {
             alert("Movie link is not available in database.");
+            return;
         }
+
+        playMediaInApp(videoUrl, { countView: true });
     });
 }
 
@@ -241,7 +420,7 @@ async function triggerViewCount() {
             if (viewCountElem) viewCountElem.textContent = Number(updatedViews).toLocaleString();
         } else {
             const currentViews = Number(window.currentMovie?.views || 0) + 1;
-            window.currentMovie.views = currentViews;
+            if (window.currentMovie) window.currentMovie.views = currentViews;
             await supabase.from("movies").update({ views: currentViews }).eq("id", queryId);
             if (viewCountElem) viewCountElem.textContent = currentViews.toLocaleString();
         }
@@ -283,55 +462,11 @@ function setupTrailerButton() {
             return;
         }
 
-        const poster = document.getElementById("moviePoster");
-        const video = document.getElementById("trailerVideo");
-        const videoSource = document.getElementById("videoSource");
-
-        if (video && videoSource && poster) {
-            videoSource.src = movie.trailer_url;
-            video.load();
-
-            poster.style.display = "none";
-            video.style.display = "block";
-
-            const progressKey = getProgressKey(movieId);
-            const savedTime = parseFloat(localStorage.getItem(progressKey) || "0");
-
-            video.addEventListener("loadedmetadata", function () {
-                if (savedTime > 0 && savedTime < video.duration - 5) {
-                    video.currentTime = savedTime;
-                }
-
-                const totalSeconds = Math.floor(video.duration);
-                const minutes = Math.floor(totalSeconds / 60);
-                const seconds = totalSeconds % 60;
-
-                const durationElem = document.getElementById("movieDuration");
-                if (durationElem) {
-                    if (minutes > 0) {
-                        durationElem.textContent = `${minutes}m ${seconds}s`;
-                    } else {
-                        durationElem.textContent = `${seconds}s`;
-                    }
-                }
-            }, { once: true });
-
-            video.ontimeupdate = function () {
-                if (video.currentTime > 0) {
-                    localStorage.setItem(progressKey, video.currentTime);
-                }
-            };
-
-            video.onended = function () {
-                localStorage.removeItem(progressKey);
-            };
-
-            video.play()
-                .then(() => {
-                    triggerViewCount();
-                })
-                .catch(err => console.log("Autoplay Error:", err));
-        }
+        playMediaInApp(movie.trailer_url, {
+            trackProgress: true,
+            progressKey: getProgressKey(movieId),
+            countView: true
+        });
     });
 }
 
@@ -515,7 +650,7 @@ function loadUserRating() {
 }
 
 // =========================================
-// SUPABASE REALTIME & LIVE COMMENTS (FINAL FIX FOR HTML MATCHING)
+// SUPABASE REALTIME & LIVE COMMENTS
 // =========================================
 function setupComments() {
     const commentBtn = document.getElementById("commentBtn");
@@ -538,11 +673,9 @@ function setupComments() {
         try {
             commentBtn.disabled = true;
 
-            // Get Current Logged In User
             const { data: { user } } = await supabase.auth.getUser();
             let currentUserId = user?.id || localStorage.getItem("userId") || localStorage.getItem("user_id") || null;
 
-            // Validate UUID String Format
             const isValidUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(currentUserId);
 
             const insertPayload = {
@@ -568,7 +701,6 @@ function setupComments() {
             input.value = "";
             commentBtn.disabled = false;
             
-            // Re-fetch comments & update count badge
             await fetchAndRenderComments();
         } catch (err) {
             console.error("Comment Post Exception:", err);
@@ -578,7 +710,6 @@ function setupComments() {
 
     async function fetchAndRenderComments() {
         try {
-            // 1. Fetch Comments from Supabase
             const { data: comments, error } = await supabase
                 .from("comments")
                 .select("id, text, created_at, user_id")
@@ -587,7 +718,6 @@ function setupComments() {
 
             const totalComments = (comments && !error) ? comments.length : 0;
 
-            // 2. Update Count on <small id="commentCount"> Directly
             const countElem = document.getElementById("commentCount");
             if (countElem) {
                 countElem.textContent = totalComments;
@@ -599,7 +729,6 @@ function setupComments() {
                 return;
             }
 
-            // 3. Fetch Profiles Data from Supabase
             const userIds = [...new Set(comments.map(c => c.user_id).filter(Boolean))];
             let profilesMap = {};
 
@@ -616,7 +745,6 @@ function setupComments() {
                 }
             }
 
-            // 4. Get Fallback Local Storage Data
             const localUserName = localStorage.getItem("userName") || 
                                   localStorage.getItem("name") || 
                                   localStorage.getItem("user_name") || 
@@ -628,7 +756,6 @@ function setupComments() {
                                 localStorage.getItem("profile_pic") || 
                                 "logo-192.png";
 
-                        // 5. Render Comments UI (GOLDEN CARD & CHOCOLATE GRAY TEXT)
             list.innerHTML = comments.map(c => {
                 const profile = profilesMap[c.user_id] || {};
                 const userName = profile.name || profile.full_name || profile.username || localUserName;
@@ -648,7 +775,6 @@ function setupComments() {
                     </div>
                 `;
             }).join("");
-
 
             if (typeof applyLanguage === "function") {
                 applyLanguage();
