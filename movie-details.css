@@ -14,7 +14,8 @@
 
 .movie-media {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
+    min-height: 300px;
     overflow: hidden;
     border-radius: 20px;
     background: #000;
@@ -24,6 +25,7 @@
     align-items: center;
     justify-content: center;
 }
+
 
 .movie-media img {
     width: 100%;
@@ -49,8 +51,8 @@
     position: absolute;
     inset: 0;
     width: 100% !important;
-    height: 112% !important;
-    transform: translateY(-4%);
+    height: 100% !important;
+    transform: none;
     border: none;
     margin: 0;
     padding: 0;
@@ -631,9 +633,10 @@
         padding: 15px;
     }
 
-    .movie-media {
+        .movie-media {
         border-radius: 17px;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 4 / 3;
+        min-height: 290px;
     }
 
     .movie-media video#trailerVideo,
@@ -642,9 +645,10 @@
     }
 
     .movie-media iframe#cloudPlayerFrame {
-        height: 114% !important;
-        transform: translateY(-5%);
+        height: 100% !important;
+        transform: none;
     }
+
 
     .movie-details h1 {
         font-size: 23px;
