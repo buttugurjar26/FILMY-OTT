@@ -6,7 +6,6 @@ import { applyLanguage } from "./language.js";
 // =========================================
 let allRelatedMovies = [];
 let isViewMoreExpanded = false;
-let iframeFallbackTimer = null;
 
 const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 const userId = localStorage.getItem("userId") || "guest_user";
@@ -47,179 +46,56 @@ function checkAuth(actionName = "use this feature") {
 }
 
 // =========================================
-// PLAYER HELPERS (JIO CLOUD / DRIVE / DIRECT VIDEO)
+// GOOGLE DRIVE PLAYER HELPERS
 // =========================================
-function hideAllMediaExceptPoster() {
-    clearTimeout(iframeFallbackTimer);
-
-    const poster = document.getElementById("moviePoster");
-    const video = document.getElementById("trailerVideo");
-    const iframe = document.getElementById("cloudPlayerFrame");
-    const fallbackBox = document.getElementById("playerFallbackBox");
-
-    if (video) {
-        video.pause();
-        video.style.display = "none";
-    }
-    if (iframe) {
-        iframe.src = "";
-        iframe.style.display = "none";
-    }
-    if (fallbackBox) {
-        fallbackBox.style.display = "none";
-    }
-    if (poster) {
-        poster.style.display = "block";
-    }
-}
-
-function showPlayerFallback(originalUrl, messageText) {
-    const iframe = document.getElementById("cloudPlayerFrame");
-    const fallbackBox = document.getElementById("playerFallbackBox");
-    const fallbackMsg = document.getElementById("playerFallbackMsg");
-    const openBtn = document.getElementById("openExternalLinkBtn");
-
-    if (iframe) {
-        iframe.style.display = "none";
-    }
-    if (fallbackMsg) {
-        fallbackMsg.textContent = messageText;
-    }
-    if (openBtn && originalUrl) {
-        openBtn.href = originalUrl;
-    }
-    if (fallbackBox) {
-        fallbackBox.style.display = "flex";
-    }
-}
-
-function normalizeDrivePreviewUrl(url) {
-    const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-    if (match && match[1]) {
-        return `https://drive.google.com/file/d/${match[1]}/preview`;
-    }
-    return url;
-}
-
-function playMediaInApp(rawUrl, options = {}) {
-    const { trackProgress = false, progressKey = "", countView = false } = options;
+function getGoogleDrivePreviewUrl(rawUrl) {
     const cleanUrl = String(rawUrl || "").trim();
-    if (!cleanUrl) return;
+    if (!cleanUrl) return "";
 
-    const poster = document.getElementById("moviePoster");
-    const video = document.getElementById("trailerVideo");
-    const videoSource = document.getElementById("videoSource");
-    const iframe = document.getElementById("cloudPlayerFrame");
+    // Extract file ID from drive.google.com/file/d/<ID>/... or open?id=<ID> or uc?id=<ID>
+    const fileMatch = cleanUrl.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
+    if (fileMatch && fileMatch[1]) {
+        return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+    }
 
-    clearTimeout(iframeFallbackTimer);
-    if (poster) poster.style.display = "none";
+    const queryMatch = cleanUrl.match(/[?&]id=([^&#]+)/i);
+    if (queryMatch && queryMatch[1] && /drive\.google\.com/i.test(cleanUrl)) {
+        return `https://drive.google.com/file/d/${queryMatch[1]}/preview`;
+    }
 
-    const isJioCloud = /jioaicloud\.com|jiocloud\.com/i.test(cleanUrl);
-    const isGoogleDrive = /drive\.google\.com/i.test(cleanUrl);
-    const isLikelyDirectVideo = /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(cleanUrl) && !isJioCloud && !isGoogleDrive;
+    if (/drive\.google\.com/i.test(cleanUrl)) {
+        return cleanUrl.replace(/\/view(\?.*)?$/i, "/preview");
+    }
 
-    // 1. Direct stream/file -> HTML5 <video>
-    if (isLikelyDirectVideo && video && videoSource) {
-        if (iframe) {
-            iframe.src = "";
-            iframe.style.display = "none";
-        }
-        videoSource.src = cleanUrl;
-        video.load();
-        video.style.display = "block";
+    return "";
+}
 
-        const savedTime = trackProgress && progressKey ? parseFloat(localStorage.getItem(progressKey) || "0") : 0;
-
-        video.onloadedmetadata = function () {
-            if (savedTime > 0 && savedTime < video.duration - 5) {
-                video.currentTime = savedTime;
-            }
-            if (trackProgress) {
-                const totalSeconds = Math.floor(video.duration);
-                const minutes = Math.floor(totalSeconds / 60);
-                const seconds = totalSeconds % 60;
-                const durationElem = document.getElementById("movieDuration");
-                if (durationElem) {
-                    durationElem.textContent = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
-                }
-            }
-        };
-
-        if (trackProgress && progressKey) {
-            video.ontimeupdate = function () {
-                if (video.currentTime > 0) {
-                    localStorage.setItem(progressKey, video.currentTime);
-                }
-            };
-            video.onended = function () {
-                localStorage.removeItem(progressKey);
-            };
-        } else {
-            video.ontimeupdate = null;
-            video.onended = null;
-        }
-
-        video.onerror = function () {
-            showPlayerFallback(cleanUrl, "Direct video player could not load this stream.");
-        };
-
-        video.play()
-            .then(() => {
-                if (countView) triggerViewCount();
-            })
-            .catch(() => {
-                // Controls are visible so user can tap play manually
-            });
+function playGoogleDriveMovie(rawUrl) {
+    const previewUrl = getGoogleDrivePreviewUrl(rawUrl);
+    if (!previewUrl) {
+        alert("Valid Google Drive movie link is not available.");
         return;
     }
 
-    // 2. JioAI Cloud or Google Drive -> Try <iframe> first with fallback
+    const poster = document.getElementById("moviePoster");
+    const video = document.getElementById("trailerVideo");
+    const iframe = document.getElementById("cloudPlayerFrame");
+
     if (video) {
         video.pause();
         video.style.display = "none";
     }
 
-    if (iframe) {
-        const targetFrameUrl = isGoogleDrive ? normalizeDrivePreviewUrl(cleanUrl) : cleanUrl;
-        iframe.src = targetFrameUrl;
-        iframe.style.display = "block";
-
-        if (countView) {
-            triggerViewCount();
-        }
-
-        iframe.onload = function () {
-            clearTimeout(iframeFallbackTimer);
-        };
-
-        iframe.onerror = function () {
-            clearTimeout(iframeFallbackTimer);
-            showPlayerFallback(
-                cleanUrl,
-                isJioCloud
-                    ? "JioAI Cloud blocked in-frame embedding. Open it directly."
-                    : "Could not embed this link inside the frame."
-            );
-        };
-
-        // If JioAI Cloud blocks framing silently without firing error, show fallback after 6s
-        iframeFallbackTimer = setTimeout(() => {
-            showPlayerFallback(
-                cleanUrl,
-                isJioCloud
-                    ? "If JioAI Cloud player does not appear above, open it directly."
-                    : "If player does not load above, open the link directly."
-            );
-        }, 6000);
-    } else {
-        showPlayerFallback(cleanUrl, "In-app frame not available. Open link directly.");
+    if (poster) {
+        poster.style.display = "none";
     }
-}
 
-function setupClosePlayerButton() {
-    const closeBtn = document.getElementById("closePlayerBtn");
-    if (!closeBtn) return;
-    closeBtn.addEventListener("click", hideAllMediaExceptPoster);
+    if (iframe) {
+        iframe.src = previewUrl;
+        iframe.style.display = "block";
+    }
+
+    triggerViewCount();
 }
 
 // =========================================
@@ -233,7 +109,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     await loadMovie();
 
-    setupClosePlayerButton();
     setupTrailerButton();
     setupWatchButton();
     setupLikeButton();
@@ -332,7 +207,7 @@ async function fetchAndRenderCast(movie) {
 
     try {
         const queryId = String(movieId);
-        
+
         const { data: castFromDb, error } = await supabase
             .from("movie_cast")
             .select("*")
@@ -377,7 +252,7 @@ async function fetchAndRenderCast(movie) {
 }
 
 // =========================================
-// WATCH MOVIE BUTTON
+// WATCH MOVIE BUTTON (GOOGLE DRIVE ONLY)
 // =========================================
 function setupWatchButton() {
     const watchBtn = document.getElementById("watchBtn");
@@ -388,19 +263,19 @@ function setupWatchButton() {
 
         const movie = window.currentMovie || {};
 
-        const videoUrl = movie.watch_url || 
-                         movie.movie_url || 
-                         movie.video_url || 
-                         movie.full_movie_url || 
-                         movie.stream_url || 
+        const driveUrl = movie.watch_url ||
+                         movie.movie_url ||
+                         movie.video_url ||
+                         movie.full_movie_url ||
+                         movie.stream_url ||
                          movie.link;
 
-        if (!videoUrl) {
-            alert("Movie link is not available in database.");
+        if (!driveUrl) {
+            alert("Google Drive movie link is not available in database.");
             return;
         }
 
-        playMediaInApp(videoUrl, { countView: true });
+        playGoogleDriveMovie(driveUrl);
     });
 }
 
@@ -414,7 +289,7 @@ async function triggerViewCount() {
     try {
         const queryId = !isNaN(movieId) ? Number(movieId) : movieId;
 
-        const { data: updatedViews, error } = await supabase.rpc('increment_views', { movie_id_param: String(queryId) });
+        const { data: updatedViews, error } = await supabase.rpc("increment_views", { movie_id_param: String(queryId) });
 
         if (!error && updatedViews !== null && updatedViews !== undefined) {
             if (viewCountElem) viewCountElem.textContent = Number(updatedViews).toLocaleString();
@@ -438,8 +313,8 @@ function listenToRealtimeViews() {
     supabase
         .channel(`movie-views-${movieId}`)
         .on(
-            'postgres_changes',
-            { event: 'UPDATE', schema: 'public', table: 'movies', filter: `id=eq.${queryId}` },
+            "postgres_changes",
+            { event: "UPDATE", schema: "public", table: "movies", filter: `id=eq.${queryId}` },
             (payload) => {
                 if (payload.new && payload.new.views !== undefined) {
                     viewCountElem.textContent = Number(payload.new.views).toLocaleString();
@@ -462,11 +337,61 @@ function setupTrailerButton() {
             return;
         }
 
-        playMediaInApp(movie.trailer_url, {
-            trackProgress: true,
-            progressKey: getProgressKey(movieId),
-            countView: true
-        });
+        const poster = document.getElementById("moviePoster");
+        const video = document.getElementById("trailerVideo");
+        const videoSource = document.getElementById("videoSource");
+        const iframe = document.getElementById("cloudPlayerFrame");
+
+        if (iframe) {
+            iframe.src = "";
+            iframe.style.display = "none";
+        }
+
+        if (video && videoSource && poster) {
+            videoSource.src = movie.trailer_url;
+            video.load();
+
+            poster.style.display = "none";
+            video.style.display = "block";
+
+            const progressKey = getProgressKey(movieId);
+            const savedTime = parseFloat(localStorage.getItem(progressKey) || "0");
+
+            video.addEventListener("loadedmetadata", function () {
+                if (savedTime > 0 && savedTime < video.duration - 5) {
+                    video.currentTime = savedTime;
+                }
+
+                const totalSeconds = Math.floor(video.duration);
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+
+                const durationElem = document.getElementById("movieDuration");
+                if (durationElem) {
+                    if (minutes > 0) {
+                        durationElem.textContent = `${minutes}m ${seconds}s`;
+                    } else {
+                        durationElem.textContent = `${seconds}s`;
+                    }
+                }
+            }, { once: true });
+
+            video.ontimeupdate = function () {
+                if (video.currentTime > 0) {
+                    localStorage.setItem(progressKey, video.currentTime);
+                }
+            };
+
+            video.onended = function () {
+                localStorage.removeItem(progressKey);
+            };
+
+            video.play()
+                .then(() => {
+                    triggerViewCount();
+                })
+                .catch(err => console.log("Autoplay Error:", err));
+        }
     });
 }
 
@@ -630,7 +555,7 @@ function setupRating() {
 
             if (message) message.textContent = "You rated this movie " + rate + " out of 5.";
             localStorage.setItem(userRatingKey, rate);
-            
+
             const queryId = !isNaN(movieId) ? Number(movieId) : movieId;
             await supabase.from("movies").update({ rating: rate }).eq("id", queryId);
         });
@@ -700,7 +625,7 @@ function setupComments() {
 
             input.value = "";
             commentBtn.disabled = false;
-            
+
             await fetchAndRenderComments();
         } catch (err) {
             console.error("Comment Post Exception:", err);
@@ -745,15 +670,15 @@ function setupComments() {
                 }
             }
 
-            const localUserName = localStorage.getItem("userName") || 
-                                  localStorage.getItem("name") || 
-                                  localStorage.getItem("user_name") || 
-                                  localStorage.getItem("full_name") || 
+            const localUserName = localStorage.getItem("userName") ||
+                                  localStorage.getItem("name") ||
+                                  localStorage.getItem("user_name") ||
+                                  localStorage.getItem("full_name") ||
                                   "Guest User";
 
-            const localAvatar = localStorage.getItem("userAvatar") || 
-                                localStorage.getItem("avatar_url") || 
-                                localStorage.getItem("profile_pic") || 
+            const localAvatar = localStorage.getItem("userAvatar") ||
+                                localStorage.getItem("avatar_url") ||
+                                localStorage.getItem("profile_pic") ||
                                 "logo-192.png";
 
             list.innerHTML = comments.map(c => {
@@ -767,7 +692,7 @@ function setupComments() {
                         <img src="${avatarUrl}" alt="${userName}" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #3d2b1f;" onerror="this.src='logo-192.png'">
                         <div style="flex:1;">
                             <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <strong style="color: #3d2b1f; font-size: 15px; font-weight: 800;">${userName}</strong> 
+                                <strong style="color: #3d2b1f; font-size: 15px; font-weight: 800;">${userName}</strong>
                                 <small style="color: #5c4033; font-size: 11px; font-weight: 600;">${formattedTime}</small>
                             </div>
                             <p style="margin-top:6px; color: #4a3525; font-size: 14px; font-weight: 600; line-height: 1.4; word-break: break-word;">${c.text}</p>
