@@ -49,349 +49,13 @@ function checkAuth(actionName = "use this feature") {
 }
 
 // =========================================
-// VIDEO PLAYER HELPERS
-// WISTIA + GOOGLE DRIVE
-// =========================================
-
-// Google Drive Player URL
-
-function getMoviePlayerUrl(rawUrl) {
-
-    const cleanUrl = String(rawUrl || "").trim();
-
-    if (!cleanUrl) return "";
-
-    const fileMatch = cleanUrl.match(
-        /drive\.google\.com\/file\/d\/([^/?#]+)/i
-    );
-
-    if (fileMatch && fileMatch[1]) {
-        return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
-    }
-
-    const queryMatch = cleanUrl.match(/[?&]id=([^&#]+)/i);
-
-    if (
-        queryMatch &&
-        queryMatch[1] &&
-        /drive\.google\.com/i.test(cleanUrl)
-    ) {
-        return `https://drive.google.com/file/d/${queryMatch[1]}/preview`;
-    }
-
-    if (/drive\.google\.com/i.test(cleanUrl)) {
-        return cleanUrl.replace(
-            /\/view(\?.*)?$/i,
-            "/preview"
-        );
-    }
-
-    return "";
-}
-
-// =========================================
-// GET WISTIA MEDIA ID
-// =========================================
-
-function getWistiaMediaId(rawUrl) {
-    if (!rawUrl) return null;
-
-    const value = String(rawUrl).trim();
-
-    // Direct Wistia Media ID
-    if (/^[a-zA-Z0-9]{8,20}$/.test(value)) {
-        return value;
-    }
-
-    // Wistia URL formats
-    const patterns = [
-        /fast\.wistia\.com\/embed\/medias\/([a-zA-Z0-9]+)/,
-        /fast\.wistia\.net\/embed\/iframe\/([a-zA-Z0-9]+)/,
-        /wistia\.com\/medias\/([a-zA-Z0-9]+)/,
-        /wistia\.com\/embed\/([a-zA-Z0-9]+)/
-    ];
-
-    for (const pattern of patterns) {
-        const match = value.match(pattern);
-        if (match) return match[1];
-    }
-
-    return null;
-}
-
-// =========================================
-// LOAD WISTIA PLAYER
-// =========================================
-
-let wistiaPlayerScriptLoaded = false;
-
-function loadWistiaPlayer(mediaId) {
-
-    return new Promise((resolve, reject) => {
-
-        if (!mediaId) {
-            reject(new Error("Wistia Media ID is missing."));
-            return;
-        }
-
-        const media = document.querySelector(".movie-media");
-
-        if (!media) {
-            reject(new Error("Movie media container not found."));
-            return;
-        }
-
-        const poster = document.getElementById("moviePoster");
-        const video = document.getElementById("trailerVideo");
-        const iframe = document.getElementById("cloudPlayerFrame");
-
-        // Hide other players
-
-        if (video) {
-            video.pause();
-            video.style.display = "none";
-        }
-
-        if (iframe) {
-            iframe.src = "";
-            iframe.style.display = "none";
-        }
-
-        if (poster) {
-            poster.style.display = "none";
-        }
-
-        // Create Wistia container
-
-        let wistiaContainer = document.getElementById(
-            "wistiaPlayerContainer"
-        );
-
-        if (!wistiaContainer) {
-
-            wistiaContainer = document.createElement("div");
-
-            wistiaContainer.id = "wistiaPlayerContainer";
-
-            wistiaContainer.style.width = "100%";
-            wistiaContainer.style.height = "auto";
-            wistiaContainer.style.display = "block";
-            wistiaContainer.style.position = "relative";
-
-            media.appendChild(wistiaContainer);
-
-        }
-
-        wistiaContainer.style.display = "block";
-
-        // Clear previous Wistia player
-
-        wistiaContainer.innerHTML = "";
-
-        // Load main Wistia player script
-
-        function loadMainScript() {
-
-            if (window.wistiaPlayerReady) {
-                return Promise.resolve();
-            }
-
-            return new Promise((scriptResolve, scriptReject) => {
-
-                const existingScript = document.querySelector(
-                    'script[src="https://fast.wistia.com/player.js"]'
-                );
-
-                if (existingScript) {
-
-                    window.wistiaPlayerReady = true;
-                    scriptResolve();
-                    return;
-
-                }
-
-                const script = document.createElement("script");
-
-                script.src = "https://fast.wistia.com/player.js";
-                script.async = true;
-
-                script.onload = () => {
-
-                    window.wistiaPlayerReady = true;
-                    scriptResolve();
-
-                };
-
-                script.onerror = () => {
-                    scriptReject(
-                        new Error("Wistia player script failed to load.")
-                    );
-                };
-
-                document.head.appendChild(script);
-
-            });
-
-        }
-
-        loadMainScript()
-
-            .then(() => {
-
-                // Load media-specific Wistia script
-
-                const mediaScript = document.createElement("script");
-
-                mediaScript.src =
-                    `https://fast.wistia.com/embed/${mediaId}.js`;
-
-                mediaScript.async = true;
-                mediaScript.type = "module";
-
-                mediaScript.onload = () => {
-
-                    const player = document.createElement("wistia-player");
-
-                    player.setAttribute("media-id", mediaId);
-                    player.setAttribute("seo", "false");
-                    player.setAttribute(
-                        "aspect",
-                        "2.388059701492537"
-                    );
-
-                    player.style.display = "block";
-                    player.style.width = "100%";
-
-                    wistiaContainer.appendChild(player);
-
-                    resolve();
-
-                };
-
-                mediaScript.onerror = () => {
-
-                    reject(
-                        new Error("Wistia video failed to load.")
-                    );
-
-                };
-
-                document.head.appendChild(mediaScript);
-
-            })
-
-            .catch(error => {
-                reject(error);
-            });
-
-    });
-
-}
-
-// =========================================
-// PLAY MOVIE
-// WISTIA + GOOGLE DRIVE
-// =========================================
-
-async function playMovie(rawUrl) {
-
-    const cleanUrl = String(rawUrl || "").trim();
-
-    if (!cleanUrl) {
-
-        alert("Valid movie player link is not available.");
-
-        return;
-    }
-
-    const wistiaMediaId = getWistiaMediaId(cleanUrl);
-
-    // WISTIA PLAYER
-
-    if (wistiaMediaId) {
-
-        try {
-
-            await loadWistiaPlayer(wistiaMediaId);
-
-            triggerViewCount();
-
-        } catch (error) {
-
-            console.error("Wistia Player Error:", error);
-
-            alert("Wistia video load nahi ho paya. Link check karein.");
-
-        }
-
-        return;
-    }
-
-    // GOOGLE DRIVE PLAYER
-
-    const playerUrl = getMoviePlayerUrl(cleanUrl);
-
-    if (playerUrl) {
-
-        const poster = document.getElementById("moviePoster");
-        const video = document.getElementById("trailerVideo");
-        const iframe = document.getElementById("cloudPlayerFrame");
-
-        const wistiaContainer = document.getElementById(
-            "wistiaPlayerContainer"
-        );
-
-        if (video) {
-
-            video.pause();
-            video.style.display = "none";
-
-        }
-
-        if (poster) {
-            poster.style.display = "none";
-        }
-
-        if (wistiaContainer) {
-
-            wistiaContainer.innerHTML = "";
-            wistiaContainer.style.display = "none";
-
-        }
-
-        if (iframe) {
-
-            iframe.src = playerUrl;
-            iframe.style.display = "block";
-
-            iframe.setAttribute("allowfullscreen", "");
-
-            iframe.setAttribute(
-                "allow",
-                "autoplay; fullscreen; picture-in-picture"
-            );
-
-        }
-
-        triggerViewCount();
-
-        return;
-    }
-
-    alert("Wistia ya Google Drive ka valid video link nahi mila.");
-
-}
-
-// =========================================
 // DOM READY
 // =========================================
 
 document.addEventListener("DOMContentLoaded", async function () {
 
     if (!movieId) {
-
         console.error("Movie ID not found in URL.");
-
         return;
     }
 
@@ -413,7 +77,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (typeof applyLanguage === "function") {
         applyLanguage();
     }
-
 });
 
 // =========================================
@@ -440,9 +103,7 @@ async function loadMovie() {
 
             const title = document.getElementById("movieName");
 
-            if (title) {
-                title.textContent = "Movie not found";
-            }
+            if (title) title.textContent = "Movie not found";
 
             return;
         }
@@ -450,49 +111,29 @@ async function loadMovie() {
         window.currentMovie = movie;
 
         const poster = document.getElementById("moviePoster");
-
         if (poster && movie.poster_url) {
             poster.src = movie.poster_url;
         }
 
         const title = document.getElementById("movieName");
-
-        if (title) {
-            title.textContent = movie.title || "Movie Name";
-        }
+        if (title) title.textContent = movie.title || "Movie Name";
 
         const category = document.getElementById("movieCategory");
-
-        if (category) {
-            category.textContent = movie.category || "Category";
-        }
+        if (category) category.textContent = movie.category || "Category";
 
         const year = document.getElementById("movieYear");
-
-        if (year) {
-            year.textContent = movie.movieyear || "2026";
-        }
+        if (year) year.textContent = movie.movieyear || "2026";
 
         const duration = document.getElementById("movieDuration");
-
-        if (duration) {
-            duration.textContent = movie.duration || "0h 0m";
-        }
+        if (duration) duration.textContent = movie.duration || "0h 0m";
 
         const quality = document.getElementById("movieQuality");
-
-        if (quality) {
-            quality.textContent = movie.quality || "HD";
-        }
+        if (quality) quality.textContent = movie.quality || "HD";
 
         const language = document.getElementById("movieLanguage");
-
-        if (language) {
-            language.textContent = movie.language || "Hindi";
-        }
+        if (language) language.textContent = movie.language || "Hindi";
 
         const rating = document.getElementById("movieRating");
-
         if (rating) {
             rating.textContent = "⭐ " + Number(movie.rating || 0).toFixed(1);
         }
@@ -505,10 +146,7 @@ async function loadMovie() {
         }
 
         const likeCount = document.getElementById("likeCount");
-
-        if (likeCount) {
-            likeCount.textContent = movie.likes || 0;
-        }
+        if (likeCount) likeCount.textContent = movie.likes || 0;
 
         const viewCount = document.getElementById("viewCount");
 
@@ -588,9 +226,7 @@ async function fetchAndRenderCast(movie) {
                 </p>
             `;
 
-            if (typeof applyLanguage === "function") {
-                applyLanguage();
-            }
+            if (typeof applyLanguage === "function") applyLanguage();
 
             return;
         }
@@ -611,11 +247,9 @@ async function fetchAndRenderCast(movie) {
 
             return `
                 <div class="cast-card">
-                    <img
-                        src="${image}"
-                        alt="${name}"
-                        onerror="this.src='logo-192.png'"
-                    >
+                    <img src="${image}" alt="${name}"
+                    onerror="this.src='logo-192.png'">
+
                     <h3>${name}</h3>
                 </div>
             `;
@@ -632,16 +266,267 @@ async function fetchAndRenderCast(movie) {
             </p>
         `;
 
-        if (typeof applyLanguage === "function") {
-            applyLanguage();
-        }
+        if (typeof applyLanguage === "function") applyLanguage();
 
     }
 }
 
 // =========================================
+// VIDEO PLAYER - WISTIA + GOOGLE DRIVE
+// =========================================
+
+// Extract Wistia Media ID
+
+function getWistiaMediaId(rawUrl) {
+
+    if (!rawUrl) return null;
+
+    const value = String(rawUrl).trim();
+
+    // Direct Wistia Media ID
+    if (/^[a-zA-Z0-9]{8,20}$/.test(value)) {
+        return value;
+    }
+
+    const patterns = [
+
+        /fast\.wistia\.com\/embed\/medias\/([a-zA-Z0-9]+)/,
+
+        /fast\.wistia\.net\/embed\/iframe\/([a-zA-Z0-9]+)/,
+
+        /wistia\.com\/medias\/([a-zA-Z0-9]+)/,
+
+        /wistia\.com\/embed\/([a-zA-Z0-9]+)/
+
+    ];
+
+    for (const pattern of patterns) {
+
+        const match = value.match(pattern);
+
+        if (match) return match[1];
+
+    }
+
+    return null;
+}
+
+
+// Google Drive Link Converter
+
+function getGoogleDriveEmbedUrl(rawUrl) {
+
+    if (!rawUrl) return null;
+
+    const value = String(rawUrl).trim();
+
+    let fileId = null;
+
+    const fileMatch = value.match(
+        /\/file\/d\/([a-zA-Z0-9_-]+)/
+    );
+
+    const idMatch = value.match(
+        /[?&]id=([a-zA-Z0-9_-]+)/
+    );
+
+    if (fileMatch) {
+
+        fileId = fileMatch[1];
+
+    } else if (idMatch) {
+
+        fileId = idMatch[1];
+
+    }
+
+    // Direct Google Drive File ID
+
+    if (!fileId && /^[a-zA-Z0-9_-]{20,}$/.test(value)) {
+        fileId = value;
+    }
+
+    if (!fileId) return null;
+
+    return `https://drive.google.com/file/d/${fileId}/preview`;
+}
+
+
+// Hide Other Players
+
+function hideOtherPlayers() {
+
+    const poster = document.getElementById("moviePoster");
+    const trailer = document.getElementById("trailerVideo");
+    const driveFrame = document.getElementById("cloudPlayerFrame");
+
+    if (poster) {
+        poster.style.display = "none";
+    }
+
+    if (trailer) {
+        trailer.pause();
+        trailer.style.display = "none";
+    }
+
+    if (driveFrame) {
+        driveFrame.style.display = "none";
+        driveFrame.src = "about:blank";
+    }
+
+    const wistiaContainer =
+        document.getElementById("wistiaPlayerContainer");
+
+    if (wistiaContainer) {
+        wistiaContainer.remove();
+    }
+
+}
+
+
+// Load Wistia Player
+
+function loadWistiaPlayer(mediaId) {
+
+    const mediaArea = document.querySelector(".movie-media");
+
+    if (!mediaArea) {
+
+        alert("Movie player area not found.");
+
+        return;
+    }
+
+    hideOtherPlayers();
+
+    // Create Wistia Container
+
+    const container = document.createElement("div");
+
+    container.id = "wistiaPlayerContainer";
+
+    container.style.width = "100%";
+    container.style.position = "relative";
+    container.style.aspectRatio = "16 / 9";
+    container.style.background = "#000";
+    container.style.display = "block";
+    container.style.overflow = "hidden";
+
+    mediaArea.appendChild(container);
+
+    // Create Wistia Player
+
+    const player = document.createElement("wistia-player");
+
+    player.setAttribute("media-id", mediaId);
+    player.setAttribute("seo", "false");
+
+    player.style.display = "block";
+    player.style.width = "100%";
+    player.style.height = "100%";
+
+    container.appendChild(player);
+
+    // Load Wistia Player Script
+
+    if (!document.getElementById("wistia-player-script")) {
+
+        const script1 = document.createElement("script");
+
+        script1.id = "wistia-player-script";
+        script1.src = "https://fast.wistia.com/player.js";
+        script1.async = true;
+
+        document.head.appendChild(script1);
+
+    }
+
+    // Load Media Embed Script
+
+    const embedScriptId = "wistia-embed-" + mediaId;
+
+    if (!document.getElementById(embedScriptId)) {
+
+        const script2 = document.createElement("script");
+
+        script2.id = embedScriptId;
+        script2.src =
+            `https://fast.wistia.com/embed/${mediaId}.js`;
+
+        script2.async = true;
+        script2.type = "module";
+
+        document.head.appendChild(script2);
+
+    }
+
+}
+
+
+// Play Movie
+
+function playMovie(rawUrl) {
+
+    if (!rawUrl) {
+
+        alert("Movie link is not available.");
+
+        return;
+    }
+
+    const wistiaId = getWistiaMediaId(rawUrl);
+
+    // WISTIA PLAYER
+
+    if (wistiaId) {
+
+        loadWistiaPlayer(wistiaId);
+
+        triggerViewCount();
+
+        return;
+    }
+
+    // GOOGLE DRIVE PLAYER
+
+    const driveUrl = getGoogleDriveEmbedUrl(rawUrl);
+
+    if (driveUrl) {
+
+        const mediaArea = document.querySelector(".movie-media");
+
+        const driveFrame =
+            document.getElementById("cloudPlayerFrame");
+
+        if (!mediaArea || !driveFrame) {
+
+            alert("Movie player area not found.");
+
+            return;
+        }
+
+        hideOtherPlayers();
+
+        driveFrame.src = driveUrl;
+
+        driveFrame.style.display = "block";
+        driveFrame.style.width = "100%";
+        driveFrame.style.height = "auto";
+        driveFrame.style.aspectRatio = "16 / 9";
+        driveFrame.style.border = "none";
+
+        triggerViewCount();
+
+        return;
+    }
+
+    alert("Wistia ya Google Drive ka valid video link nahi mila.");
+
+}
+
+
+// =========================================
 // WATCH MOVIE BUTTON
-// WISTIA + GOOGLE DRIVE
 // =========================================
 
 function setupWatchButton() {
@@ -656,7 +541,7 @@ function setupWatchButton() {
 
         const movie = window.currentMovie || {};
 
-        const movieUrl =
+        const videoUrl =
             movie.watch_url ||
             movie.movie_url ||
             movie.video_url ||
@@ -664,21 +549,21 @@ function setupWatchButton() {
             movie.stream_url ||
             movie.link;
 
-        if (!movieUrl) {
+        if (!videoUrl) {
 
-            alert("Movie player link is not available in database.");
+            alert("Movie link is not available in database.");
 
             return;
         }
 
-        playMovie(movieUrl);
+        playMovie(videoUrl);
 
     });
 
 }
 
 // =========================================
-// VIEWS
+// VIEWS & TRAILER
 // =========================================
 
 async function triggerViewCount() {
@@ -715,9 +600,7 @@ async function triggerViewCount() {
             const currentViews =
                 Number(window.currentMovie?.views || 0) + 1;
 
-            if (window.currentMovie) {
-                window.currentMovie.views = currentViews;
-            }
+            window.currentMovie.views = currentViews;
 
             await supabase
                 .from("movies")
@@ -738,6 +621,9 @@ async function triggerViewCount() {
     }
 
 }
+
+
+// Realtime Views
 
 function listenToRealtimeViews() {
 
@@ -774,9 +660,8 @@ function listenToRealtimeViews() {
 
 }
 
-// =========================================
-// TRAILER BUTTON
-// =========================================
+
+// Trailer Button
 
 function setupTrailerButton() {
 
@@ -798,35 +683,41 @@ function setupTrailerButton() {
         }
 
         const poster = document.getElementById("moviePoster");
+
         const video = document.getElementById("trailerVideo");
+
         const videoSource = document.getElementById("videoSource");
-        const iframe = document.getElementById("cloudPlayerFrame");
-
-        const wistiaContainer = document.getElementById(
-            "wistiaPlayerContainer"
-        );
-
-        if (iframe) {
-
-            iframe.src = "";
-            iframe.style.display = "none";
-
-        }
-
-        if (wistiaContainer) {
-
-            wistiaContainer.innerHTML = "";
-            wistiaContainer.style.display = "none";
-
-        }
 
         if (video && videoSource && poster) {
+
+            // Hide Full Movie Players
+
+            const driveFrame =
+                document.getElementById("cloudPlayerFrame");
+
+            const wistiaContainer =
+                document.getElementById("wistiaPlayerContainer");
+
+            if (driveFrame) {
+
+                driveFrame.src = "about:blank";
+
+                driveFrame.style.display = "none";
+
+            }
+
+            if (wistiaContainer) {
+                wistiaContainer.remove();
+            }
+
+            // Load Trailer
 
             videoSource.src = movie.trailer_url;
 
             video.load();
 
             poster.style.display = "none";
+
             video.style.display = "block";
 
             const progressKey = getProgressKey(movieId);
@@ -835,45 +726,40 @@ function setupTrailerButton() {
                 localStorage.getItem(progressKey) || "0"
             );
 
-            video.addEventListener(
-                "loadedmetadata",
-                function () {
+            video.addEventListener("loadedmetadata", function () {
 
-                    if (
-                        savedTime > 0 &&
-                        savedTime < video.duration - 5
-                    ) {
-                        video.currentTime = savedTime;
-                    }
+                if (savedTime > 0 && savedTime < video.duration - 5) {
 
-                    const totalSeconds = Math.floor(video.duration);
+                    video.currentTime = savedTime;
 
-                    const minutes = Math.floor(totalSeconds / 60);
+                }
 
-                    const seconds = totalSeconds % 60;
+                const totalSeconds = Math.floor(video.duration);
 
-                    const durationElem =
-                        document.getElementById("movieDuration");
+                const minutes = Math.floor(totalSeconds / 60);
 
-                    if (durationElem) {
+                const seconds = totalSeconds % 60;
 
-                        if (minutes > 0) {
+                const durationElem =
+                    document.getElementById("movieDuration");
 
-                            durationElem.textContent =
-                                `${minutes}m ${seconds}s`;
+                if (durationElem) {
 
-                        } else {
+                    if (minutes > 0) {
 
-                            durationElem.textContent =
-                                `${seconds}s`;
+                        durationElem.textContent =
+                            `${minutes}m ${seconds}s`;
 
-                        }
+                    } else {
+
+                        durationElem.textContent =
+                            `${seconds}s`;
 
                     }
 
-                },
-                { once: true }
-            );
+                }
+
+            }, { once: true });
 
             video.ontimeupdate = function () {
 
@@ -896,10 +782,14 @@ function setupTrailerButton() {
 
             video.play()
                 .then(() => {
+
                     triggerViewCount();
+
                 })
                 .catch(err => {
+
                     console.log("Autoplay Error:", err);
+
                 });
 
         }
@@ -909,7 +799,7 @@ function setupTrailerButton() {
 }
 
 // =========================================
-// LIKE BUTTON
+// LIKE & LIST BUTTONS
 // =========================================
 
 function setupLikeButton() {
@@ -953,9 +843,7 @@ function setupLikeButton() {
 
         }
 
-        if (likeCount) {
-            likeCount.textContent = newCount;
-        }
+        if (likeCount) likeCount.textContent = newCount;
 
         movie.likes = newCount;
 
@@ -980,6 +868,7 @@ function setupLikeButton() {
 
 }
 
+
 function updateLikeButtonUI() {
 
     const likeBtn = document.getElementById("likeBtn");
@@ -993,9 +882,8 @@ function updateLikeButtonUI() {
 
 }
 
-// =========================================
-// MY LIST BUTTON
-// =========================================
+
+// My List
 
 function setupListButton() {
 
@@ -1045,6 +933,7 @@ function setupListButton() {
 
 }
 
+
 function updateListButtonUI() {
 
     const myList = getMyListArray();
@@ -1056,6 +945,7 @@ function updateListButtonUI() {
     setListButtonState(isSaved);
 
 }
+
 
 function setListButtonState(saved) {
 
@@ -1071,9 +961,7 @@ function setListButtonState(saved) {
 
         listBtn.classList.add("saved");
 
-        if (icon) {
-            icon.className = "fa-solid fa-check";
-        }
+        if (icon) icon.className = "fa-solid fa-check";
 
         if (text) {
 
@@ -1087,9 +975,7 @@ function setListButtonState(saved) {
 
         listBtn.classList.remove("saved");
 
-        if (icon) {
-            icon.className = "fa-solid fa-plus";
-        }
+        if (icon) icon.className = "fa-solid fa-plus";
 
         if (text) {
 
@@ -1108,7 +994,7 @@ function setListButtonState(saved) {
 }
 
 // =========================================
-// CAST BUTTON
+// CAST, SHARE & RATING
 // =========================================
 
 function setupCastButton() {
@@ -1134,9 +1020,8 @@ function setupCastButton() {
 
 }
 
-// =========================================
-// SHARE BUTTON
-// =========================================
+
+// Share Button
 
 function setupShareButton() {
 
@@ -1151,8 +1036,11 @@ function setupShareButton() {
             if (navigator.share) {
 
                 await navigator.share({
+
                     title: window.currentMovie?.title || "FILMY OTT",
+
                     url: window.location.href
+
                 });
 
             } else {
@@ -1171,9 +1059,8 @@ function setupShareButton() {
 
 }
 
-// =========================================
-// RATING
-// =========================================
+
+// Rating
 
 function setupRating() {
 
@@ -1223,6 +1110,7 @@ function setupRating() {
     });
 
 }
+
 
 function loadUserRating() {
 
@@ -1293,15 +1181,20 @@ function setupComments() {
 
             const isValidUUID =
                 /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-                    .test(currentUserId);
+                .test(currentUserId || "");
 
             const insertPayload = {
+
                 movie_id: String(movieId),
+
                 text: text
+
             };
 
             if (isValidUUID) {
+
                 insertPayload.user_id = currentUserId;
+
             }
 
             const { error } = await supabase
@@ -1337,6 +1230,7 @@ function setupComments() {
         }
 
     });
+
 
     async function fetchAndRenderComments() {
 
@@ -1394,7 +1288,9 @@ function setupComments() {
                 if (profiles) {
 
                     profiles.forEach(p => {
+
                         profilesMap[p.id] = p;
+
                     });
 
                 }
@@ -1414,6 +1310,7 @@ function setupComments() {
                 localStorage.getItem("profile_pic") ||
                 "logo-192.png";
 
+
             list.innerHTML = comments.map(c => {
 
                 const profile = profilesMap[c.user_id] || {};
@@ -1428,36 +1325,69 @@ function setupComments() {
                     profile.avatar_url ||
                     localAvatar;
 
-                const formattedTime =
-                    c.created_at
-                        ? new Date(c.created_at).toLocaleString()
-                        : "";
+                const formattedTime = c.created_at
+                    ? new Date(c.created_at).toLocaleString()
+                    : "";
 
                 return `
-                    <div class="comment-card" style="display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; padding:12px; border-radius:12px; background: linear-gradient(135deg, #ffd700, #d4af37); box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                    <div class="comment-card"
+                    style="
+                    display:flex;
+                    gap:12px;
+                    align-items:flex-start;
+                    margin-bottom:12px;
+                    padding:12px;
+                    border-radius:12px;
+                    background:linear-gradient(135deg,#ffd700,#d4af37);
+                    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+                    ">
 
                         <img
-                            src="${avatarUrl}"
-                            alt="${userName}"
-                            style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid #3d2b1f;"
-                            onerror="this.src='logo-192.png'"
-                        >
+                        src="${avatarUrl}"
+                        alt="${userName}"
+                        style="
+                        width:42px;
+                        height:42px;
+                        border-radius:50%;
+                        object-fit:cover;
+                        border:2px solid #3d2b1f;
+                        "
+                        onerror="this.src='logo-192.png'">
 
                         <div style="flex:1;">
 
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div style="
+                            display:flex;
+                            justify-content:space-between;
+                            align-items:center;
+                            ">
 
-                                <strong style="color: #3d2b1f; font-size: 15px; font-weight: 800;">
+                                <strong style="
+                                color:#3d2b1f;
+                                font-size:15px;
+                                font-weight:800;
+                                ">
                                     ${userName}
                                 </strong>
 
-                                <small style="color: #5c4033; font-size: 11px; font-weight: 600;">
+                                <small style="
+                                color:#5c4033;
+                                font-size:11px;
+                                font-weight:600;
+                                ">
                                     ${formattedTime}
                                 </small>
 
                             </div>
 
-                            <p style="margin-top:6px; color: #4a3525; font-size: 14px; font-weight: 600; line-height: 1.4; word-break: break-word;">
+                            <p style="
+                            margin-top:6px;
+                            color:#4a3525;
+                            font-size:14px;
+                            font-weight:600;
+                            line-height:1.4;
+                            word-break:break-word;
+                            ">
                                 ${c.text}
                             </p>
 
@@ -1467,6 +1397,7 @@ function setupComments() {
                 `;
 
             }).join("");
+
 
             if (typeof applyLanguage === "function") {
                 applyLanguage();
@@ -1488,35 +1419,47 @@ function setupComments() {
 
 function setupDetailsTabs() {
 
-    const detailsBtn = document.getElementById("detailsTabBtn");
+    const detailsBtn =
+        document.getElementById("detailsTabBtn");
 
-    const ratingBtn = document.getElementById("ratingTabBtn");
+    const ratingBtn =
+        document.getElementById("ratingTabBtn");
 
-    const commentsBtn = document.getElementById("commentsTabBtn");
+    const commentsBtn =
+        document.getElementById("commentsTabBtn");
 
-    const detailsContent = document.getElementById("detailsContent");
+    const detailsContent =
+        document.getElementById("detailsContent");
 
-    const ratingContent = document.getElementById("ratingContent");
+    const ratingContent =
+        document.getElementById("ratingContent");
 
-    const commentsContent = document.getElementById("commentsContent");
+    const commentsContent =
+        document.getElementById("commentsContent");
 
     if (!detailsBtn) return;
 
     function showTab(btn, content) {
 
         [detailsBtn, ratingBtn, commentsBtn].forEach(b => {
+
             if (b) b.classList.remove("active");
+
         });
 
-        [detailsContent, ratingContent, commentsContent].forEach(c => {
+        [
+            detailsContent,
+            ratingContent,
+            commentsContent
+        ].forEach(c => {
+
             if (c) c.style.display = "none";
+
         });
 
         btn.classList.add("active");
 
-        if (content) {
-            content.style.display = "block";
-        }
+        if (content) content.style.display = "block";
 
     }
 
@@ -1526,17 +1469,21 @@ function setupDetailsTabs() {
     );
 
     if (ratingBtn) {
+
         ratingBtn.addEventListener(
             "click",
             () => showTab(ratingBtn, ratingContent)
         );
+
     }
 
     if (commentsBtn) {
+
         commentsBtn.addEventListener(
             "click",
             () => showTab(commentsBtn, commentsContent)
         );
+
     }
 
 }
@@ -1567,13 +1514,10 @@ async function loadRelatedMovies(category) {
 
         renderRelatedMovies();
 
-    } catch (e) {
-
-        console.error("Related Movies Error:", e);
-
-    }
+    } catch (e) {}
 
 }
+
 
 function renderRelatedMovies() {
 
@@ -1590,9 +1534,8 @@ function renderRelatedMovies() {
         <div class="movie-card" onclick="openMovie('${m.id}')">
 
             <img
-                src="${m.poster_url || 'logo-192.png'}"
-                alt="${m.title}"
-            >
+            src="${m.poster_url || 'logo-192.png'}"
+            alt="${m.title}">
 
             <h3>${m.title}</h3>
 
@@ -1602,13 +1545,13 @@ function renderRelatedMovies() {
 
 }
 
-// =========================================
-// VIEW MORE BUTTON
-// =========================================
+
+// View More Button
 
 function setupViewMoreButton() {
 
-    const viewMoreBtn = document.getElementById("viewMoreBtn");
+    const viewMoreBtn =
+        document.getElementById("viewMoreBtn");
 
     if (viewMoreBtn) {
 
@@ -1624,9 +1567,8 @@ function setupViewMoreButton() {
 
 }
 
-// =========================================
-// OPEN MOVIE
-// =========================================
+
+// Open Movie
 
 window.openMovie = function (id) {
 
