@@ -11,81 +11,81 @@ let bannerTimer = null;
 
 async function loadMovies() {
 
-    try {
+try {
 
-        const { data, error } = await supabase
-            .from("movies")
-            .select("*")
-            .order("created_at", { ascending: false });
+    const { data, error } = await supabase
+        .from("movies")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-        if (error) throw error;
+    if (error) throw error;
 
-        allMovies = data || [];
+    allMovies = data || [];
 
-        console.log("HOME MOVIES:", allMovies);
+    console.log("HOME MOVIES:", allMovies);
 
-        // COMING SOON
-        displayMovies(
-            "comingSoonMovies",
-            allMovies
-                .filter(movie => movie.coming_soon === true)
-                .slice(0, 9)
+    // COMING SOON
+    displayMovies(
+        "comingSoonMovies",
+        allMovies
+            .filter(movie => movie.coming_soon === true)
+            .slice(0, 9)
+    );
+
+    // FEATURED
+    displayMovies(
+        "featuredMovies",
+        allMovies
+            .filter(movie => movie.featured === true)
+            .slice(0, 9)
+    );
+
+    // TRENDING
+    displayMovies(
+        "trendingMovies",
+        allMovies
+            .filter(movie => movie.trending === true)
+            .slice(0, 9)
+    );
+
+    // MOST WATCHED
+    const mostWatched = [...allMovies].sort(
+        (a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)
+    );
+
+    displayMovies(
+        "mostWatchedMovies",
+        mostWatched.slice(0, 9)
+    );
+
+    // TOP RATED
+    const topRated = allMovies
+        .filter(movie => movie.rating && Number(movie.rating) > 0)
+        .sort(
+            (a, b) => Number(b.rating) - Number(a.rating)
         );
 
-        // FEATURED
-        displayMovies(
-            "featuredMovies",
-            allMovies
-                .filter(movie => movie.featured === true)
-                .slice(0, 9)
-        );
+    displayMovies(
+        "topRatedMovies",
+        topRated.slice(0, 9)
+    );
 
-        // TRENDING
-        displayMovies(
-            "trendingMovies",
-            allMovies
-                .filter(movie => movie.trending === true)
-                .slice(0, 9)
-        );
+    // LATEST MOVIES
+    const latestMovies = [...allMovies].sort(
+        (a, b) =>
+            new Date(b.created_at) - new Date(a.created_at)
+    );
 
-        // MOST WATCHED
-        const mostWatched = [...allMovies].sort(
-            (a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)
-        );
+    displayMovies(
+        "latestMovies",
+        latestMovies.slice(0, 9)
+    );
 
-        displayMovies(
-            "mostWatchedMovies",
-            mostWatched.slice(0, 9)
-        );
+} catch (error) {
 
-        // TOP RATED
-        const topRated = allMovies
-            .filter(movie => movie.rating && Number(movie.rating) > 0)
-            .sort(
-                (a, b) => Number(b.rating) - Number(a.rating)
-            );
+    console.error("Movie Load Error:", error);
 
-        displayMovies(
-            "topRatedMovies",
-            topRated.slice(0, 9)
-        );
-
-        // LATEST MOVIES
-        const latestMovies = [...allMovies].sort(
-            (a, b) =>
-                new Date(b.created_at) - new Date(a.created_at)
-        );
-
-        displayMovies(
-            "latestMovies",
-            latestMovies.slice(0, 9)
-        );
-
-    } catch (error) {
-
-        console.error("Movie Load Error:", error);
-
-    }
+}
 
 }
 
@@ -95,20 +95,69 @@ async function loadMovies() {
 
 async function loadBanners() {
 
-    const heroSlider = document.getElementById("heroSlider");
-    const dotsContainer = document.getElementById("heroDots");
+const heroSlider = document.getElementById("heroSlider");
+const dotsContainer = document.getElementById("heroDots");
+const bannerSection = document.querySelector(".banner");
 
-    if (!heroSlider) return;
+if (!heroSlider) return;
 
-    try {
+try {
 
-        const { data: banners, error } = await supabase
-            .from("banners")
-            .select("*")
-            .eq("is_active", true)
-            .order("created_at", { ascending: false });
+    const { data: banners, error } = await supabase
+        .from("banners")
+        .select("*")
+        .eq("is_active", true)
+        .order("created_at", { ascending: false });
 
-        if (error) throw error;
+    if (error) throw error;
+
+    heroSlider.innerHTML = "";
+
+    if (dotsContainer) {
+        dotsContainer.innerHTML = "";
+    }
+
+    // ONLY SHOW BANNERS OF EXISTING MOVIES
+    const validBanners = (banners || [])
+        .map(banner => {
+
+            const movie = allMovies.find(movie => {
+
+                // Match by Movie ID
+                if (
+                    banner.movie_id &&
+                    String(movie.id) === String(banner.movie_id)
+                ) {
+                    return true;
+                }
+
+                // Match old banners by Poster URL
+                if (
+                    !banner.movie_id &&
+                    banner.image_url &&
+                    movie.poster_url === banner.image_url
+                ) {
+                    return true;
+                }
+
+                return false;
+
+            });
+
+            if (!movie) return null;
+
+            return {
+                ...banner,
+                movie
+            };
+
+        })
+        .filter(Boolean);
+
+    console.log("VALID HOME BANNERS:", validBanners);
+
+    // NO VALID BANNERS
+    if (validBanners.length === 0) {
 
         heroSlider.innerHTML = "";
 
@@ -116,75 +165,89 @@ async function loadBanners() {
             dotsContainer.innerHTML = "";
         }
 
-        // NO BANNER FALLBACK
-        if (!banners || banners.length === 0) {
-
-            heroSlider.innerHTML = `
-                <div class="hero-slide"
-                    style="background-image:url('banner1.jpg');">
-
-                    <div class="hero-overlay">
-                        <a href="movies-list.html"
-                           class="hero-play-btn">
-
-                            <i class="fa-solid fa-play"></i>
-                            PLAY
-
-                        </a>
-                    </div>
-
-                </div>
-            `;
-
-            return;
+        if (bannerSection) {
+            bannerSection.style.display = "none";
         }
 
-        // RENDER BANNERS
-        heroSlider.innerHTML = banners.map(banner => {
+        if (bannerTimer) {
+            clearInterval(bannerTimer);
+            bannerTimer = null;
+        }
 
-            const targetLink = banner.movie_id
-                ? `movie-details.html?id=${encodeURIComponent(banner.movie_id)}`
-                : (banner.link || "movies-list.html");
+        return;
+    }
 
-            return `
-                <div class="hero-slide"
-                    style="background-image:url('${banner.image_url || "banner1.jpg"}');">
+    // SHOW BANNER SECTION
+    if (bannerSection) {
+        bannerSection.style.display = "";
+    }
 
-                    <div class="hero-overlay">
+    // RENDER BANNERS
+    validBanners.forEach((banner, index) => {
 
-                        <a href="${targetLink}"
-                           class="hero-play-btn">
+        const slide = document.createElement("div");
 
-                            <i class="fa-solid fa-play"></i>
-                            PLAY
+        slide.className = "hero-slide";
 
-                        </a>
+        const imageUrl =
+            banner.image_url || banner.movie.poster_url;
 
-                    </div>
+        slide.style.backgroundImage =
+            `url(${JSON.stringify(imageUrl)})`;
 
-                </div>
-            `;
+        const overlay = document.createElement("div");
 
-        }).join("");
+        overlay.className = "hero-overlay";
+
+        const playButton = document.createElement("a");
+
+        playButton.href =
+            `movie-details.html?id=${encodeURIComponent(banner.movie.id)}`;
+
+        playButton.className = "hero-play-btn";
+
+        playButton.innerHTML =
+            '<i class="fa-solid fa-play"></i> PLAY';
+
+        overlay.appendChild(playButton);
+
+        slide.appendChild(overlay);
+
+        heroSlider.appendChild(slide);
 
         // DOTS
-        if (dotsContainer && banners.length > 1) {
+        if (dotsContainer && validBanners.length > 1) {
 
-            dotsContainer.innerHTML = banners.map((_, idx) => `
-                <span class="hero-dot ${idx === 0 ? "active" : ""}"></span>
-            `).join("");
+            const dot = document.createElement("span");
+
+            dot.className =
+                `hero-dot ${index === 0 ? "active" : ""}`;
+
+            dotsContainer.appendChild(dot);
 
         }
 
-        bannerIndex = 0;
+    });
 
-        heroSlider.style.transform = "translateX(0%)";
+    bannerIndex = 0;
 
-    } catch (error) {
+    heroSlider.style.transform = "translateX(0%)";
 
-        console.error("Banner Load Error:", error);
+} catch (error) {
 
+    console.error("Banner Load Error:", error);
+
+    heroSlider.innerHTML = "";
+
+    if (dotsContainer) {
+        dotsContainer.innerHTML = "";
     }
+
+    if (bannerSection) {
+        bannerSection.style.display = "none";
+    }
+
+}
 
 }
 
@@ -194,60 +257,58 @@ async function loadBanners() {
 
 function displayMovies(section, movies) {
 
-    const container = document.getElementById(section);
+const container = document.getElementById(section);
 
-    if (!container) return;
+if (!container) return;
 
-    container.innerHTML = "";
+container.innerHTML = "";
 
-    // Horizontal slider class
-    container.className = "home-scroll";
+container.className = "home-scroll";
 
-    if (!movies || movies.length === 0) {
+if (!movies || movies.length === 0) {
 
-        container.innerHTML = `
-            <p class="empty-text">No Movies Found</p>
-        `;
+    container.innerHTML = `
+        <p class="empty-text">No Movies Found</p>
+    `;
 
-        return;
-    }
+    return;
+}
 
-    // Maximum 9 movies
-    movies.slice(0, 9).forEach(movie => {
+movies.slice(0, 9).forEach(movie => {
 
-        const card = document.createElement("div");
+    const card = document.createElement("div");
 
-        card.className = "movie-card";
+    card.className = "movie-card";
 
-        card.onclick = () => {
+    card.onclick = () => {
 
-            window.location.href =
-                "movie-details.html?id=" +
-                encodeURIComponent(movie.id);
+        window.location.href =
+            "movie-details.html?id=" +
+            encodeURIComponent(movie.id);
 
-        };
+    };
 
-        card.innerHTML = `
+    card.innerHTML = `
 
-            <img
-                src="${movie.poster_url || "logo-192.png"}"
-                alt="${movie.title || "Movie"}"
-                loading="lazy"
-            >
+        <img
+            src="${movie.poster_url || "logo-192.png"}"
+            alt="${movie.title || "Movie"}"
+            loading="lazy"
+        >
 
-            <h3>${movie.title || "Movie"}</h3>
+        <h3>${movie.title || "Movie"}</h3>
 
-            <p>${movie.category || "Movie"}</p>
+        <p>${movie.category || "Movie"}</p>
 
-            <button type="button" data-lang="watchNow">
-                ▶ Watch Now
-            </button>
+        <button type="button" data-lang="watchNow">
+            ▶ Watch Now
+        </button>
 
-        `;
+    `;
 
-        container.appendChild(card);
+    container.appendChild(card);
 
-    });
+});
 
 }
 
@@ -257,37 +318,38 @@ function displayMovies(section, movies) {
 
 function autoSlider() {
 
-    const heroSlider = document.getElementById("heroSlider");
+const heroSlider = document.getElementById("heroSlider");
 
-    if (!heroSlider) return;
+if (!heroSlider) return;
 
-    if (bannerTimer) {
-        clearInterval(bannerTimer);
-    }
+if (bannerTimer) {
+    clearInterval(bannerTimer);
+    bannerTimer = null;
+}
 
-    bannerTimer = setInterval(() => {
+const slides = heroSlider.querySelectorAll(".hero-slide");
 
-        const slides = heroSlider.querySelectorAll(".hero-slide");
+if (slides.length <= 1) return;
 
-        if (slides.length <= 1) return;
+bannerTimer = setInterval(() => {
 
-        bannerIndex = (bannerIndex + 1) % slides.length;
+    bannerIndex = (bannerIndex + 1) % slides.length;
 
-        heroSlider.style.transform =
-            `translateX(-${bannerIndex * 100}%)`;
+    heroSlider.style.transform =
+        `translateX(-${bannerIndex * 100}%)`;
 
-        const dots = document.querySelectorAll(".hero-dot");
+    const dots = document.querySelectorAll(".hero-dot");
 
-        dots.forEach((dot, idx) => {
+    dots.forEach((dot, idx) => {
 
-            dot.classList.toggle(
-                "active",
-                idx === bannerIndex
-            );
+        dot.classList.toggle(
+            "active",
+            idx === bannerIndex
+        );
 
-        });
+    });
 
-    }, 4000);
+}, 4000);
 
 }
 
@@ -297,7 +359,7 @@ function autoSlider() {
 
 window.openProfile = function () {
 
-    window.location.href = "profile.html";
+window.location.href = "profile.html";
 
 };
 
@@ -307,58 +369,58 @@ window.openProfile = function () {
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    requestAnimationFrame(async () => {
+requestAnimationFrame(async () => {
 
-        // PROFILE AVATAR
-        const headerProfile =
-            document.getElementById("headerProfile");
+    // PROFILE AVATAR
+    const headerProfile =
+        document.getElementById("headerProfile");
 
-        if (headerProfile) {
+    if (headerProfile) {
 
-            const isLoggedIn =
-                localStorage.getItem("isLoggedIn");
+        const isLoggedIn =
+            localStorage.getItem("isLoggedIn");
 
-            const userAvatar =
-                localStorage.getItem("userAvatar");
+        const userAvatar =
+            localStorage.getItem("userAvatar");
 
-            headerProfile.src =
-                (isLoggedIn === "true" && userAvatar)
-                    ? userAvatar
-                    : "default-profile.png";
+        headerProfile.src =
+            (isLoggedIn === "true" && userAvatar)
+                ? userAvatar
+                : "default-profile.png";
 
-        }
+    }
 
-        const profileBtn =
-            document.querySelector(".profile");
+    const profileBtn =
+        document.querySelector(".profile");
 
-        if (profileBtn) {
+    if (profileBtn) {
 
-            profileBtn.onclick = window.openProfile;
+        profileBtn.onclick = window.openProfile;
 
-        }
+    }
 
-        // LOAD DATA
-        await loadMovies();
+    // LOAD DATA
+    await loadMovies();
 
-        await loadBanners();
+    await loadBanners();
 
-        // HERO SLIDER
-        autoSlider();
+    // HERO SLIDER
+    autoSlider();
 
-        // LANGUAGE
-        try {
+    // LANGUAGE
+    try {
 
-            applyLanguage();
+        applyLanguage();
 
-        } catch (error) {
+    } catch (error) {
 
-            console.error(
-                "Language translation error:",
-                error
-            );
+        console.error(
+            "Language translation error:",
+            error
+        );
 
-        }
+    }
 
-    });
+});
 
 });
