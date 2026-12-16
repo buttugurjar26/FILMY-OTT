@@ -262,6 +262,20 @@ const en = {
     cancel: "Cancel",
     noMovies: "No Movies Found",
 
+    // Subscription
+    subTagline: "YOUR ENTERTAINMENT. YOUR HAPPINESS.",
+    freeForever: "FREE FOREVER PLAN",
+    subHappiness: "Happiness Should Never Come With a Subscription! ❤️",
+    subDescription: "Your entertainment is now absolutely FREE! 🎉",
+    subForever: "/ Forever",
+    subFeature1: "No subscription fees.",
+    subFeature2: "No payment hassles.",
+    subFeature3: "Choose your favourite entertainment and enjoy!",
+    subActive: "FREE PLAN",
+    subPromise: "Our Promise – Entertainment for Everyone, Without Any Cost!",
+    subFooterTitle: "Your Own Entertainment Family.",
+    subFooterDescription: "One App, Countless Stories, Endless Happiness!",
+
     // Contact Us
     contactUsTitle: "Contact Us",
     contactUsDesc: "Need help, have a question, or want to share feedback? You can contact us anytime using the email address or Instagram profile below. We will do our best to respond as soon as possible.",
