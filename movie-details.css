@@ -9,13 +9,13 @@
 
 
 /* =========================================
-   MOVIE MEDIA (POSTER, VIDEO & DRIVE IFRAME)
+   MOVIE MEDIA (POSTER & VIDEO FIX)
 ========================================= */
 
 .movie-media {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    min-height: 300px;
+    aspect-ratio: 16 / 9;
+    max-height: 420px;
     overflow: hidden;
     border-radius: 20px;
     background: #000;
@@ -26,7 +26,6 @@
     justify-content: center;
 }
 
-
 .movie-media img {
     width: 100%;
     height: 100%;
@@ -36,27 +35,11 @@
 
 /* Trailer Video Element */
 .movie-media video#trailerVideo {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     background: #000;
     display: none;
-    border-radius: 20px;
-}
-
-/* Google Drive Preview Frame */
-.movie-media iframe#cloudPlayerFrame {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    transform: none;
-    border: none;
-    margin: 0;
-    padding: 0;
-    background: #000;
     border-radius: 20px;
 }
 
@@ -633,22 +616,10 @@
         padding: 15px;
     }
 
-        .movie-media {
+    .movie-media {
         border-radius: 17px;
-        aspect-ratio: 4 / 3;
-        min-height: 290px;
+        max-height: 230px;
     }
-
-    .movie-media video#trailerVideo,
-    .movie-media iframe#cloudPlayerFrame {
-        border-radius: 17px;
-    }
-
-    .movie-media iframe#cloudPlayerFrame {
-        height: 100% !important;
-        transform: none;
-    }
-
 
     .movie-details h1 {
         font-size: 23px;
@@ -783,70 +754,4 @@
         height: 145px;
     }
 
-}
-
-
-/* =========================================
-   HEADER & BOTTOM NAV FIX FOR MOVIE DETAILS
-========================================= */
-.header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
-    background: linear-gradient(180deg, #FFE89C, #FFD54F);
-    border-bottom: 1.5px solid #5B3500;
-}
-
-.header .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.header .brand img {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    object-fit: cover;
-    border: 1.5px solid #5B3500;
-}
-
-.header .brand h2 {
-    font-size: 16px;
-    color: #5B3500;
-    font-weight: 800;
-}
-
-.header .brand p {
-    font-size: 11px;
-    color: #5B3500;
-}
-
-.header .profile img {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1.5px solid #5B3500;
-    cursor: pointer;
-}
-
-.bottom-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: #5B3500;
-    font-size: 10px;
-    font-weight: bold;
-    gap: 2px;
-}
-
-.bottom-nav a i {
-    font-size: 18px;
-}
-
-.bottom-nav a.active {
-    color: #3E2723;
 }
