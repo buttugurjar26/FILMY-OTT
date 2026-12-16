@@ -1,6 +1,4 @@
-/* =================================
-   FILMY OTT PREMIUM SPLASH SCREEN
-================================= */
+/* FILMY OTT PREMIUM SPLASH SCREEN */
 
 * {
     margin: 0;
@@ -11,7 +9,13 @@
 
 body {
     min-height: 100vh;
-    background: linear-gradient(135deg, #fff8e1, #d4af37, #b8860b);
+    background: linear-gradient(
+        135deg,
+        #fff8e1,
+        #d4af37,
+        #b8860b
+    );
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,39 +28,42 @@ body {
     width: 100%;
     height: 100vh;
     min-height: 500px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     text-align: center;
     padding: 12px;
     overflow: hidden;
 }
 
-/* =================================
-   LOGO
-================================= */
+/* LOGO */
 
 .splash-logo {
     width: 170px;
     height: 170px;
+
     object-fit: cover;
     border-radius: 40px;
+
     border: 2px solid #D4AF37;
     background: #fff8e1;
     padding: 6px;
+
     box-shadow: 0 0 18px rgba(212,175,55,0.6);
+
     animation: logoAnimation 2s ease-in-out infinite;
 }
 
-/* =================================
-   FILMY TITLE
-================================= */
+/* FILMY TITLE */
 
 .filmy-title {
     display: flex;
     justify-content: center;
     align-items: center;
+
     gap: 10px;
     margin-top: 18px;
 }
@@ -64,163 +71,209 @@ body {
 .filmy-text {
     font-size: 38px;
     font-weight: 1000;
-    letter-spacing: 4px;
-    color: #5d4037;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    letter-spacing: 3px;
+
+    color: #d6a52c;
+
+    background: linear-gradient(
+        180deg,
+        #fff1a8 0%,
+        #e6b83f 35%,
+        #b77b13 65%,
+        #f8d96b 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(2px 3px 2px #68400b);
 }
 
-/* GOLDEN ARROWS */
+/* GOLDEN DECORATIVE MARKS */
 
-.side-arrows {
+.gold-marks {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: 2px;
-    color: #ffe27a;
-    text-shadow: 0 1px 3px #8b6415;
+    gap: 3px;
 }
 
-.side-arrows span:first-child {
-    font-size: 24px;
-}
-
-.side-arrows span:nth-child(2) {
-    font-size: 18px;
-}
-
-.side-arrows span:nth-child(3) {
-    font-size: 12px;
-}
-
-/* LEFT SIDE ARROWS */
-
-.left-arrows {
-    flex-direction: row-reverse;
-}
-
-/* =================================
-   OTT TITLE
-================================= */
-
-.ott-title {
-    font-size: 35px;
-    font-weight: 1000;
-    letter-spacing: 8px;
-    color: #5d4037;
-    margin-top: -2px;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-}
-
-/* =================================
-   TAGLINE
-================================= */
-
-.tagline {
-    margin-top: 12px;
-    color: #fff8e1;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-shadow: 0 1px 3px #79520d;
-}
-
-/* =================================
-   CHOCOLATE STRIP
-================================= */
-
-.chocolate-strip {
-    width: 85%;
-    max-width: 300px;
-    height: 9px;
-    margin-top: 12px;
-    border-radius: 10px;
+.gold-marks span {
+    display: block;
+    height: 4px;
+    border-radius: 5px;
 
     background: linear-gradient(
         90deg,
-        #4e281b,
-        #8b451f,
-        #4e281b
+        #fff2a8,
+        #e7b93e,
+        #a96d0c
     );
 
-    border: 1px solid #ffe27a;
-    box-shadow: 0 2px 7px rgba(70,30,10,0.4);
+    box-shadow: 0 1px 3px rgba(100,60,0,0.5);
 }
 
-/* =================================
-   POWERED BY
-================================= */
+.gold-marks span:nth-child(1) {
+    width: 32px;
+}
+
+.gold-marks span:nth-child(2) {
+    width: 23px;
+}
+
+.gold-marks span:nth-child(3) {
+    width: 14px;
+}
+
+.left-marks {
+    transform: scaleX(-1);
+}
+
+/* OTT */
+
+.ott-title {
+    margin-top: -2px;
+
+    font-size: 36px;
+    font-weight: 1000;
+    letter-spacing: 7px;
+
+    color: #e94b0c;
+
+    text-shadow:
+        1px 2px 0 #a52d08,
+        2px 4px 3px rgba(70,25,0,0.5);
+}
+
+/* TAGLINE CHOCOLATE STRIP */
+
+.tagline-strip {
+    width: 90%;
+    max-width: 320px;
+
+    min-height: 43px;
+    margin-top: 12px;
+    padding: 7px 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #713b22,
+        #35170d,
+        #512817
+    );
+
+    border: 2px solid #e5bd58;
+    border-radius: 25px;
+
+    box-shadow:
+        0 3px 6px rgba(60,25,5,0.4),
+        inset 0 1px 2px rgba(255,255,255,0.2);
+
+    color: #fff8e1;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.star {
+    color: #f5c542;
+    font-size: 20px;
+    text-shadow: 0 1px 3px #9b6500;
+}
+
+/* POWERED BY */
 
 .powered-title {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 12px;
-    margin-top: 20px;
 
-    color: #fff2a8;
+    margin-top: 17px;
+
+    color: #5d2e1e;
     font-size: 16px;
     font-weight: bold;
-    letter-spacing: 2px;
-
-    text-shadow: 0 1px 3px #79520d;
 }
 
-.powered-title span:first-child,
-.powered-title span:last-child {
-    color: #ffe27a;
-    font-size: 19px;
+.powered-line {
+    width: 38px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f8df83,
+        #b8860b
+    );
 }
 
-/* =================================
-   CREATOR NAME
-================================= */
+.powered-line:last-child {
+    transform: scaleX(-1);
+}
+
+/* CREATOR NAME */
 
 .creator-name {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
-    margin-top: 14px;
+
+    gap: 9px;
+    margin-top: 13px;
     white-space: nowrap;
 }
 
-/* NAME LETTERS */
+/* CREATOR LETTERS */
 
 .creator-letters {
     display: flex;
     justify-content: center;
     align-items: baseline;
 
-    color: #5d2e1e;
+    color: #a9431b;
     font-weight: 1000;
-    text-shadow: 0 3px 5px rgba(0,0,0,0.2);
 }
 
 /* LRG BIG */
 
 .creator-big {
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 1000;
-    color: #5d2e1e;
+    color: #a9431b;
+
+    text-shadow: 0 2px 3px rgba(70,25,0,0.3);
 }
 
 /* ujjar26 SMALL */
 
 .creator-small {
-    font-size: 25px;
+    font-size: 23px;
     font-weight: 900;
-    color: #70452b;
+    color: #a9431b;
+
+    text-shadow: 0 2px 3px rgba(70,25,0,0.3);
 }
 
-/* CREATOR ANIMATION */
+/* ANIMATION BASE */
 
 .creator-letters span {
     display: inline-block;
     opacity: 0;
-    will-change: transform, opacity;
 
     animation-duration: 0.9s;
     animation-timing-function: cubic-bezier(.2,.8,.3,1.2);
     animation-fill-mode: forwards;
+
+    will-change: transform, opacity;
 }
 
 /* LR FROM TOP */
@@ -258,37 +311,7 @@ body {
     animation-delay: 1.9s;
 }
 
-/* =================================
-   CREATOR GOLDEN ARROWS
-================================= */
-
-.creator-arrows {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    color: #ffe27a;
-    text-shadow: 0 1px 3px #8b6415;
-}
-
-.creator-arrows span:first-child {
-    font-size: 22px;
-}
-
-.creator-arrows span:nth-child(2) {
-    font-size: 16px;
-}
-
-.creator-arrows span:nth-child(3) {
-    font-size: 11px;
-}
-
-.creator-left {
-    flex-direction: row-reverse;
-}
-
-/* =================================
-   ANIMATION KEYFRAMES
-================================= */
+/* KEYFRAMES */
 
 @keyframes fromTop {
     from {
@@ -355,9 +378,7 @@ body {
     }
 }
 
-/* =================================
-   LOGO PULSE ANIMATION
-================================= */
+/* LOGO ANIMATION */
 
 @keyframes logoAnimation {
     0%, 100% {
@@ -369,9 +390,7 @@ body {
     }
 }
 
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 600px) {
 
@@ -388,8 +407,14 @@ body {
         font-size: 30px;
     }
 
-    .tagline {
-        font-size: 13px;
+    .tagline-strip {
+        min-height: 39px;
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .star {
+        font-size: 17px;
     }
 
     .creator-big {
@@ -397,34 +422,46 @@ body {
     }
 
     .creator-small {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .creator-name {
-        gap: 5px;
+        gap: 6px;
     }
 
-    .powered-title {
-        font-size: 14px;
+    .gold-marks span:nth-child(1) {
+        width: 25px;
+    }
+
+    .gold-marks span:nth-child(2) {
+        width: 18px;
+    }
+
+    .gold-marks span:nth-child(3) {
+        width: 11px;
     }
 
 }
 
-/* SMALL HEIGHT SCREENS */
+/* SMALL HEIGHT SCREEN */
 
 @media(max-height: 650px) {
 
     .splash-logo {
-        width: 115px;
-        height: 115px;
+        width: 110px;
+        height: 110px;
     }
 
     .filmy-title {
-        margin-top: 10px;
+        margin-top: 9px;
+    }
+
+    .tagline-strip {
+        margin-top: 7px;
     }
 
     .powered-title {
-        margin-top: 12px;
+        margin-top: 10px;
     }
 
     .creator-name {
