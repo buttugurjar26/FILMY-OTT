@@ -1,5 +1,5 @@
 /* =====================================
-   FILMY OTT PREMIUM GOLDEN 3D SPLASH
+   FILMY OTT PREMIUM GOLDEN SPLASH
 ===================================== */
 
 * {
@@ -15,10 +15,10 @@ body {
     background:
         radial-gradient(
             ellipse at 50% 42%,
-            #fffce9 0%,
-            #f9e8a8 30%,
-            #e9c45b 65%,
-            #bd8818 100%
+            #fff8dc 0%,
+            #f8e6a5 35%,
+            #e9c65c 70%,
+            #c99a25 100%
         );
 
     display: flex;
@@ -44,9 +44,7 @@ body {
     overflow: hidden;
 }
 
-/* =====================================
-   LOGO - PREMIUM 3D
-===================================== */
+/* LOGO */
 
 .splash-logo {
     width: 140px;
@@ -55,22 +53,18 @@ body {
     object-fit: contain;
     border-radius: 35px;
 
-    border: 3px solid #e8c45c;
+    border: 2px solid #d6ad43;
     background: #fff4cf;
     padding: 5px;
 
     box-shadow:
-        0 2px 0 #fff2b5,
-        0 5px 0 #a87516,
-        0 8px 14px rgba(90, 50, 0, 0.4),
-        0 0 20px rgba(255, 220, 100, 0.8);
+        0 3px 8px rgba(90, 50, 0, 0.25),
+        0 0 15px rgba(255, 220, 100, 0.5);
 
     animation: logoAnimation 2s ease-in-out infinite;
 }
 
-/* =====================================
-   FILMY TITLE - GOLDEN METALLIC 3D
-===================================== */
+/* FILMY TITLE */
 
 .filmy-title {
     display: flex;
@@ -82,19 +76,18 @@ body {
 }
 
 .filmy-text {
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 1000;
     letter-spacing: 3px;
 
     background: linear-gradient(
         180deg,
-        #fffde0 0%,
-        #ffe98a 15%,
-        #e7b638 35%,
-        #a86b0b 55%,
-        #f9d86b 72%,
-        #b77a13 88%,
-        #fff0a8 100%
+        #fff9d8,
+        #f6d66d,
+        #d69b24,
+        #9c6510,
+        #f4d36c,
+        #b77b16
     );
 
     -webkit-background-clip: text;
@@ -102,15 +95,11 @@ body {
     -webkit-text-fill-color: transparent;
 
     filter:
-        drop-shadow(0 1px 0 #fff3b0)
-        drop-shadow(0 2px 0 #b47b13)
-        drop-shadow(0 4px 0 #81500b)
-        drop-shadow(0 6px 4px rgba(65, 35, 0, 0.55));
+        drop-shadow(1px 2px 0 #81500b)
+        drop-shadow(2px 3px 2px rgba(70, 40, 0, .3));
 }
 
-/* =====================================
-   GOLDEN DECORATIVE LINES
-===================================== */
+/* GOLD DECORATIVE LINES */
 
 .gold-marks {
     width: 34px;
@@ -130,17 +119,12 @@ body {
     background: linear-gradient(
         180deg,
         #fffbd0,
-        #ffe36b 25%,
-        #d49b22 55%,
-        #9a620b 75%,
-        #f9d66a
+        #ffe36b,
+        #d49b22,
+        #9a620b
     );
 
-    box-shadow:
-        0 1px 0 #fff3b0,
-        0 2px 0 #a66c0c,
-        0 4px 4px rgba(70, 40, 0, 0.45),
-        0 0 6px rgba(255, 224, 120, 0.7);
+    box-shadow: 0 1px 2px rgba(70, 40, 0, 0.3);
 }
 
 .gold-marks span:nth-child(1) {
@@ -163,25 +147,22 @@ body {
     align-items: flex-start;
 }
 
-/* =====================================
-   OTT TITLE - GOLDEN METALLIC 3D
-===================================== */
+/* OTT TITLE - ORIGINAL ORANGE */
 
 .ott-title {
     margin-top: -9px;
 
-    font-size: 35px;
+    font-size: 37px;
     font-weight: 1000;
     letter-spacing: 7px;
 
     background: linear-gradient(
         180deg,
-        #fff5c4 0%,
-        #ffdc73 20%,
-        #e6a52d 42%,
-        #a85c0a 60%,
-        #f5c85c 78%,
-        #fff0a5 100%
+        #ffdb91,
+        #f47a25,
+        #d8460c,
+        #8d2608,
+        #f58b37
     );
 
     -webkit-background-clip: text;
@@ -189,15 +170,11 @@ body {
     -webkit-text-fill-color: transparent;
 
     filter:
-        drop-shadow(0 1px 0 #fff0a0)
-        drop-shadow(0 2px 0 #a75c0a)
-        drop-shadow(0 4px 0 #713907)
-        drop-shadow(0 6px 4px rgba(70, 30, 0, 0.5));
+        drop-shadow(1px 2px 0 #8c3209)
+        drop-shadow(2px 3px 2px rgba(70, 25, 0, .3));
 }
 
-/* =====================================
-   CHOCOLATE TAGLINE STRIP
-===================================== */
+/* CHOCOLATE TAGLINE STRIP */
 
 .tagline-strip {
     width: 250px;
@@ -220,42 +197,34 @@ body {
         #65391f 100%
     );
 
-    border: 2px solid #f5d77a;
+    border: 2px solid #e4bd5e;
     border-radius: 25px;
 
     box-shadow:
         0 2px 0 #9b6415,
-        0 5px 9px rgba(65, 30, 0, 0.45),
-        inset 0 2px 3px rgba(255, 245, 190, 0.4),
-        inset 0 -3px 4px rgba(0, 0, 0, 0.4),
-        0 0 9px rgba(255, 220, 100, 0.45);
+        0 5px 9px rgba(65, 30, 0, 0.35),
+        inset 0 2px 3px rgba(255, 245, 190, 0.3),
+        inset 0 -3px 4px rgba(0, 0, 0, 0.3);
 
-    color: #fff2b5;
+    color: #fff4d0;
 
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: bold;
     letter-spacing: 0.4px;
 
-    text-shadow:
-        0 1px 0 #a46b13,
-        0 2px 2px #1c0b03;
+    text-shadow: 0 1px 2px #1c0b03;
 }
 
 /* STARS */
 
 .star {
-    color: #ffe36b;
+    color: #f5cf58;
     font-size: 18px;
 
-    text-shadow:
-        0 1px 0 #a66b08,
-        0 2px 2px #593400,
-        0 0 8px #ffd84c;
+    text-shadow: 0 1px 3px #593400;
 }
 
-/* =====================================
-   POWERED BY - GOLDEN 3D
-===================================== */
+/* POWERED BY */
 
 .powered-title {
     display: flex;
@@ -265,36 +234,27 @@ body {
     gap: 9px;
     margin-top: 8px;
 
-    color: #a76a13;
-    font-size: 15px;
+    color: #713c18;
+    font-size: 16px;
     font-weight: 900;
     letter-spacing: 1px;
 
-    text-shadow:
-        0 1px 0 #fff5bd,
-        0 2px 0 #e1b64b,
-        0 3px 3px rgba(70, 35, 0, 0.5);
+    text-shadow: 0 1px 2px rgba(70, 35, 0, 0.3);
 }
 
 .powered-line {
     width: 30px;
-    height: 3px;
+    height: 2px;
 
     background: linear-gradient(
-        180deg,
-        #fff5c2,
-        #e8bd4d,
-        #9d6410
+        90deg,
+        transparent,
+        #f9e29a,
+        #b77b16
     );
-
-    box-shadow:
-        0 1px 0 #fff0a0,
-        0 2px 3px rgba(80, 45, 0, 0.4);
 }
 
-/* =====================================
-   CREATOR NAME
-===================================== */
+/* CREATOR NAME */
 
 .creator-name {
     display: flex;
@@ -315,23 +275,20 @@ body {
     font-weight: 1000;
 }
 
-/* =====================================
-   LRG - GOLDEN 3D
-===================================== */
+/* LRG */
 
 .creator-big {
-    font-size: 35px;
+    font-size: 37px;
     font-weight: 1000;
 
     background: linear-gradient(
         180deg,
-        #fffbd5 0%,
-        #ffe47e 15%,
-        #e9b63e 32%,
-        #a96812 52%,
-        #75400a 65%,
-        #e4b64d 82%,
-        #fff0a0 100%
+        #fff2b0,
+        #edc45a,
+        #bd791c,
+        #86420e,
+        #e8b94d,
+        #9c5b12
     );
 
     -webkit-background-clip: text;
@@ -339,29 +296,24 @@ body {
     -webkit-text-fill-color: transparent;
 
     filter:
-        drop-shadow(0 1px 0 #fff0a0)
-        drop-shadow(0 2px 0 #b77a16)
-        drop-shadow(0 4px 0 #78430b)
-        drop-shadow(0 6px 4px rgba(65, 30, 0, 0.55));
+        drop-shadow(1px 2px 0 #713c0b)
+        drop-shadow(2px 3px 2px rgba(70, 30, 0, .3));
 }
 
-/* =====================================
-   UJJAR26 - GOLDEN 3D
-===================================== */
+/* UJJAR26 */
 
 .creator-small {
-    font-size: 29px;
+    font-size: 30px;
     font-weight: 1000;
 
     background: linear-gradient(
         180deg,
-        #fffbd5 0%,
-        #ffe68b 18%,
-        #e8b849 38%,
-        #a86c16 58%,
-        #75420c 70%,
-        #e6ba56 88%,
-        #fff0aa 100%
+        #fff3bd,
+        #f0ca6b,
+        #c58a2d,
+        #8d5119,
+        #e8bd61,
+        #a76a20
     );
 
     -webkit-background-clip: text;
@@ -369,15 +321,11 @@ body {
     -webkit-text-fill-color: transparent;
 
     filter:
-        drop-shadow(0 1px 0 #fff0a0)
-        drop-shadow(0 2px 0 #b77a16)
-        drop-shadow(0 4px 0 #78430b)
-        drop-shadow(0 6px 4px rgba(65, 30, 0, 0.55));
+        drop-shadow(1px 2px 0 #713c0b)
+        drop-shadow(2px 3px 2px rgba(70, 30, 0, .3));
 }
 
-/* =====================================
-   CREATOR ANIMATION
-===================================== */
+/* CREATOR ANIMATION */
 
 .creator-letters span {
     display: inline-block;
@@ -415,9 +363,7 @@ body {
     animation-delay: 1.9s;
 }
 
-/* =====================================
-   ANIMATION KEYFRAMES
-===================================== */
+/* ANIMATION KEYFRAMES */
 
 @keyframes fromTop {
     from {
@@ -478,9 +424,7 @@ body {
     }
 }
 
-/* =====================================
-   LOGO ANIMATION
-===================================== */
+/* LOGO ANIMATION */
 
 @keyframes logoAnimation {
     0%, 100% {
@@ -491,9 +435,7 @@ body {
     }
 }
 
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 600px) {
 
@@ -503,17 +445,17 @@ body {
     }
 
     .filmy-text {
-        font-size: 32px;
+        font-size: 34px;
     }
 
     .ott-title {
-        font-size: 31px;
+        font-size: 33px;
     }
 
     .tagline-strip {
         width: 250px;
         min-height: 39px;
-        font-size: 13px;
+        font-size: 14px;
         gap: 7px;
     }
 
@@ -522,11 +464,11 @@ body {
     }
 
     .creator-big {
-        font-size: 33px;
+        font-size: 35px;
     }
 
     .creator-small {
-        font-size: 29px;
+        font-size: 30px;
     }
 
     .creator-name {
@@ -550,13 +492,11 @@ body {
     }
 
     .powered-title {
-        font-size: 14px;
+        font-size: 15px;
     }
 }
 
-/* =====================================
-   SMALL HEIGHT SCREEN
-===================================== */
+/* SMALL HEIGHT SCREEN */
 
 @media(max-height: 650px) {
 
