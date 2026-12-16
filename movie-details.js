@@ -94,80 +94,29 @@ function getMoviePlayerUrl(rawUrl) {
 // =========================================
 
 function getWistiaMediaId(rawUrl) {
+    if (!rawUrl) return null;
 
-    const cleanUrl = String(rawUrl || "").trim();
-
-    if (!cleanUrl) return "";
+    const value = String(rawUrl).trim();
 
     // Direct Wistia Media ID
-    if (/^[a-zA-Z0-9]{8,20}$/.test(cleanUrl)) {
-        return cleanUrl;
+    if (/^[a-zA-Z0-9]{8,20}$/.test(value)) {
+        return value;
     }
 
-    try {
+    // Wistia URL formats
+    const patterns = [
+        /fast\.wistia\.com\/embed\/medias\/([a-zA-Z0-9]+)/,
+        /fast\.wistia\.net\/embed\/iframe\/([a-zA-Z0-9]+)/,
+        /wistia\.com\/medias\/([a-zA-Z0-9]+)/,
+        /wistia\.com\/embed\/([a-zA-Z0-9]+)/
+    ];
 
-        const url = new URL(cleanUrl);
-
-        const hostname = url.hostname.toLowerCase();
-
-        if (
-            hostname.includes("wistia.com") ||
-            hostname.includes("wistia.net")
-        ) {
-
-            // Example:
-            // https://fast.wistia.com/embed/medias/VIDEO_ID
-
-            const mediaMatch = url.pathname.match(
-                /\/medias\/([a-zA-Z0-9]+)/i
-            );
-
-            if (mediaMatch && mediaMatch[1]) {
-                return mediaMatch[1];
-            }
-
-            // Example:
-            // https://fast.wistia.com/embed/VIDEO_ID.js
-
-            const embedMatch = url.pathname.match(
-                /\/embed\/([a-zA-Z0-9]+)\.js/i
-            );
-
-            if (embedMatch && embedMatch[1]) {
-                return embedMatch[1];
-            }
-
-            // Example:
-            // https://account.wistia.com/medias/VIDEO_ID
-
-            const pathMatch = url.pathname.match(
-                /\/medias\/([a-zA-Z0-9]+)/i
-            );
-
-            if (pathMatch && pathMatch[1]) {
-                return pathMatch[1];
-            }
-
-            // Example:
-            // https://account.wistia.com/VIDEO_ID
-
-            const finalMatch = url.pathname.match(
-                /^\/([a-zA-Z0-9]{8,20})\/?$/
-            );
-
-            if (finalMatch && finalMatch[1]) {
-                return finalMatch[1];
-            }
-
-        }
-
-    } catch (error) {
-
-        console.error("Invalid Wistia URL:", error);
-
+    for (const pattern of patterns) {
+        const match = value.match(pattern);
+        if (match) return match[1];
     }
 
-    return "";
+    return null;
 }
 
 // =========================================
