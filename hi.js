@@ -263,6 +263,20 @@ const hi = {
     cancel: "रद्द करें",
     noMovies: "कोई फिल्म नहीं मिली",
 
+    // Subscription
+    subTagline: "आपका मनोरंजन। आपकी खुशियाँ।",
+    freeForever: "हमेशा के लिए FREE PLAN",
+    subHappiness: "खुशियों का कोई सब्सक्रिप्शन नहीं होता! ❤️",
+    subDescription: "आपका मनोरंजन अब बिल्कुल FREE! 🎉",
+    subForever: "/ हमेशा के लिए",
+    subFeature1: "कोई सब्सक्रिप्शन फीस नहीं।",
+    subFeature2: "पेमेंट का कोई झंझट नहीं।",
+    subFeature3: "अपना पसंदीदा मनोरंजन चुनिए और आनंद लीजिए!",
+    subActive: "FREE PLAN",
+    subPromise: "हमारा वादा – मनोरंजन सबके लिए, बिना किसी कीमत के!",
+    subFooterTitle: "आपका अपना Entertainment परिवार।",
+    subFooterDescription: "एक ऐप, ढेरों कहानियाँ, अनगिनत खुशियाँ!",
+
     // Contact Us
     contactUsTitle: "संपर्क करें",
     contactUsDesc: "यदि आपको सहायता चाहिए, कोई प्रश्न है या आप अपनी प्रतिक्रिया साझा करना चाहते हैं, तो नीचे दिए गए ईमेल या Instagram के माध्यम से कभी भी हमसे संपर्क कर सकते हैं। हम जल्द से जल्द उत्तर देने की पूरी कोशिश करेंगे।",
