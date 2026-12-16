@@ -1,17 +1,16 @@
 // FILMY OTT SPLASH CONTROL
 
-
 // Splash Screen Timer
 
-setTimeout(function(){
-
+setTimeout(function() {
 
     // Redirect to Home Page
-
     window.location.href = "home.html";
 
+}, 5000);
 
-},3000);
+
+// PROFILE AVATAR
 
 const headerProfile = document.getElementById("headerProfile");
 
