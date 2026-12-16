@@ -1,16 +1,26 @@
+import { supabase } from "./supabase.js";
 import { applyLanguage } from "./language.js";
 
 // ===============================
-// FILMY OTT ADMIN LOGIN
+// FILMY OTT SECURE ADMIN LOGIN
 // ===============================
 
-// DOM Load होते ही भाषा लागू करें
 document.addEventListener("DOMContentLoaded", () => {
     applyLanguage();
+
+    const loginBtn = document.getElementById("loginBtn");
+
+    if (loginBtn) {
+        loginBtn.addEventListener("click", window.adminLogin);
+    }
 });
 
+// ===============================
 // ADMIN LOGIN FUNCTION
-window.adminLogin = function () {
+// ===============================
+
+window.adminLogin = async function () {
+
     const emailInput = document.getElementById("adminEmail");
     const passwordInput = document.getElementById("adminPassword");
     const error = document.getElementById("error");
@@ -18,35 +28,60 @@ window.adminLogin = function () {
     if (!emailInput || !passwordInput) return;
 
     const email = emailInput.value.trim();
-    const password = passwordInput.value.trim();
+    const password = passwordInput.value;
 
-    const adminEmail = "lrgujjars26@gmail.com";
-    const adminPassword = "lekhi0007";
+    if (error) {
+        error.innerText = "";
+    }
 
-    if (email === adminEmail && password === adminPassword) {
-        // Remove User Session
+    if (!email || !password) {
+        if (error) {
+            error.innerText = "Please enter email and password";
+            error.style.color = "red";
+        }
+        return;
+    }
+
+    try {
+
+        const { data, error: loginError } =
+            await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+        if (loginError) {
+            throw loginError;
+        }
+
+        if (!data.user || !data.session) {
+            throw new Error("Login failed. Please try again.");
+        }
+
+        // Remove normal user session data
         localStorage.removeItem("userId");
         localStorage.removeItem("userName");
         localStorage.removeItem("userEmail");
         localStorage.removeItem("isLoggedIn");
 
-        // Create Admin Session
+        // Maintain existing Admin Panel compatibility
         localStorage.setItem("adminLoggedIn", "true");
         localStorage.setItem("isAdmin", "true");
 
         window.location.href = "admin.html";
-    } else {
+
+    } catch (err) {
+
+        console.error("Admin Login Error:", err);
+
+        localStorage.removeItem("adminLoggedIn");
+        localStorage.removeItem("isAdmin");
+
         if (error) {
             error.innerText = "Invalid Email or Password";
             error.style.color = "red";
         }
-    }
-};
 
-// Event listener for login button click
-document.addEventListener("DOMContentLoaded", () => {
-    const loginBtn = document.getElementById("loginBtn");
-    if (loginBtn) {
-        loginBtn.addEventListener("click", window.adminLogin);
     }
-});
+
+};
