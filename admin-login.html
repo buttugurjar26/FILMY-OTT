@@ -1,41 +1,91 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Login | FILMY OTT</title><link rel="stylesheet" href="home.css">
-<link rel="stylesheet" href="admin-login.css?v=11"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"></head><body><header class="header">
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Login | FILMY OTT</title>
+
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="admin-login.css?v=12">
+
+<link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    rel="stylesheet"
+>
+
+</head><body><!-- HEADER -->
+<header class="header">
+
     <div class="brand">
         <img src="logo-192.png" alt="FILMY OTT Logo">
+
         <div>
             <h2>FILMY OTT</h2>
             <p>Premium Entertainment</p>
         </div>
-    </div><a href="settings.html" class="custom-back-btn">
-    <i class="fa-solid fa-arrow-left"></i>
-    <span data-lang="back">Back</span>
-</a>
+    </div>
 
-</header><section class="admin-login-section">
+    <a href="settings.html" class="custom-back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span data-lang="back">Back</span>
+    </a>
+
+</header>
+
+
+<!-- ADMIN LOGIN -->
+<section class="admin-login-section">
+
     <div class="admin-login-card">
+
         <img src="logo-192.png" alt="FILMY OTT">
+
         <h2>FILMY OTT</h2>
-        <p data-lang="adminLogin">Admin Login</p>    <input
-        type="email"
-        id="adminEmail"
-        placeholder="Enter Email"
-        autocomplete="username"
-    >
 
-    <input
-        type="password"
-        id="adminPassword"
-        placeholder="Enter Password"
-        autocomplete="current-password"
-    >
+        <p data-lang="adminLogin">Admin Login</p>
 
-    <button type="button" id="loginBtn">
-        <span data-lang="login">Login</span>
-    </button>
 
-    <p id="error"></p>
-</div>
+        <!-- EMAIL -->
+        <input
+            type="email"
+            id="adminEmail"
+            placeholder="Enter Email"
+            autocomplete="username"
+        >
 
-</section><script type="module" src="admin-login.js?v=11"></script></body>
+
+        <!-- PASSWORD -->
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter Password"
+            autocomplete="current-password"
+        >
+
+
+        <!-- LOGIN BUTTON -->
+        <button type="button" id="loginBtn">
+            <span data-lang="login">Login</span>
+        </button>
+
+
+        <!-- FORGOT PASSWORD -->
+        <button
+            type="button"
+            id="adminForgotPassword"
+            class="forgot-password-btn"
+        >
+            Forgot Password?
+        </button>
+
+
+        <!-- ERROR MESSAGE -->
+        <p id="error"></p>
+
+    </div>
+
+</section>
+
+
+<!-- ADMIN LOGIN JS -->
+<script type="module" src="admin-login.js?v=12"></script>
+
+</body>
 </html>
