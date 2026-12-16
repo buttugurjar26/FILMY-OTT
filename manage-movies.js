@@ -119,6 +119,33 @@ window.location.href =
 };
 
 // =================================
+// VERIFY MOVIE DELETION
+// =================================
+
+async function verifyMovieDeletion(movieId) {
+
+const { data, error } = await supabase
+    .from("movies")
+    .select("id")
+    .eq("id", movieId)
+    .maybeSingle();
+
+if (error) {
+
+    console.error("Deletion Verification Error:", error);
+
+    throw new Error(
+        "Could not verify deletion: " + error.message
+    );
+
+}
+
+// No record found means Movie is deleted
+return data === null;
+
+}
+
+// =================================
 // SECURE DELETE MOVIE
 // =================================
 
@@ -132,10 +159,13 @@ if (!ok) return;
 
 const buttons = document.querySelectorAll(".delete-btn");
 
-buttons.forEach(button => button.disabled = true);
+buttons.forEach(button => {
+    button.disabled = true;
+});
 
 try {
 
+    // Check Admin Session
     const { data: sessionData, error: sessionError } =
         await supabase.auth.getSession();
 
@@ -149,6 +179,7 @@ try {
 
     }
 
+    // Call Secure Edge Function
     const { data, error } = await supabase.functions.invoke(
         "admin-delete-movie",
         {
@@ -161,39 +192,37 @@ try {
     console.log("Delete Function Response:", data);
     console.log("Delete Function Error:", error);
 
-    if (error) {
+    let deletionSuccessful = false;
 
-        let errorMessage = error.message || "Unknown error";
+    // Check Edge Function Response
+    if (!error && data && data.success === true) {
 
-        if (error.context) {
+        deletionSuccessful = true;
 
-            try {
+    } else {
 
-                const response = await error.context.json();
-
-                errorMessage =
-                    response.message || response.error || errorMessage;
-
-            } catch (e) {
-
-                console.log("Could not read error response:", e);
-
-            }
-
-        }
-
-        throw new Error(errorMessage);
-
-    }
-
-    if (!data || data.success !== true) {
-
-        throw new Error(
-            data?.message || "Server did not confirm deletion"
+        console.warn(
+            "Edge Function did not confirm deletion. Checking database..."
         );
 
+        // Verify actual database record
+        deletionSuccessful = await verifyMovieDeletion(movieId);
+
     }
 
+    // If Movie still exists
+    if (!deletionSuccessful) {
+
+        const message =
+            data?.message ||
+            error?.message ||
+            "Movie still exists in database.";
+
+        throw new Error(message);
+
+    }
+
+    // Remove Movie from local list
     allMovies = allMovies.filter(
         movie => String(movie.id) !== String(movieId)
     );
@@ -206,13 +235,18 @@ try {
 
     console.error("Movie Delete Error:", error);
 
-    alert("❌ Movie Delete Failed: " + error.message);
+    alert(
+        "❌ Movie Delete Failed: " +
+        (error.message || "Unknown error")
+    );
 
     await loadMovies();
 
 } finally {
 
-    buttons.forEach(button => button.disabled = false);
+    buttons.forEach(button => {
+        button.disabled = false;
+    });
 
 }
 
