@@ -8,6 +8,41 @@ import { applyLanguage } from "./language.js";
 let allRelatedMovies = [];
 let isViewMoreExpanded = false;
 
+// =========================================
+// SAVE WATCH HISTORY
+// =========================================
+
+function saveWatchHistory(id) {
+
+    let history = [];
+
+    try {
+
+        history = JSON.parse(
+            localStorage.getItem("watchHistory")
+        ) || [];
+
+    } catch (error) {
+
+        history = [];
+
+    }
+
+    // Remove duplicate movie ID
+    history = history.filter(
+        movieId => String(movieId) !== String(id)
+    );
+
+    // Add latest watched movie at first position
+    history.unshift(id);
+
+    localStorage.setItem(
+        "watchHistory",
+        JSON.stringify(history)
+    );
+
+}
+
 const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 const userId = localStorage.getItem("userId") || "guest_user";
 
@@ -473,6 +508,8 @@ function playMovie(rawUrl) {
 
         return;
     }
+
+    saveWatchHistory(movieId);
 
     const wistiaId = getWistiaMediaId(rawUrl);
 
