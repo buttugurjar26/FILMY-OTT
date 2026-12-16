@@ -1,0 +1,234 @@
+/* =====================================
+   FILMY OTT SUBSCRIPTION PAGE
+   PREMIUM CREAM + GOLD
+===================================== */
+
+body {
+    background: #FFF4C2;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #5B3500;
+}
+
+/* HEADER */
+
+.subscription-header {
+    height: 58px;
+    background: linear-gradient(180deg, #FFE066, #FFD54F);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 15px;
+    border-bottom: 1px solid #D4AF37;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.subscription-header h2 {
+    font-size: 19px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.back-btn {
+    border: none;
+    background: transparent;
+    color: #5B3500;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* MAIN CONTAINER */
+
+.subscription-container {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px 15px 40px;
+}
+
+/* WELCOME */
+
+.subscription-welcome {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.crown-icon {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #FFD54F, #D4AF37);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #5B3500;
+    box-shadow: 0 5px 15px rgba(91, 53, 0, 0.2);
+}
+
+.subscription-welcome h1 {
+    font-size: 27px;
+    margin: 12px 0 5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.tagline {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #8A5A00;
+}
+
+/* FREE PLAN CARD */
+
+.free-plan-card {
+    background: linear-gradient(145deg, #FFFDF0, #FFF1B5);
+    border: 2px solid #D4AF37;
+    border-radius: 22px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(91, 53, 0, 0.15);
+}
+
+/* BADGE */
+
+.free-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #6D3F00, #3E2723);
+    color: #FFFDF8;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid #D4AF37;
+}
+
+/* HEADING */
+
+.free-plan-card h2 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 23px 0 12px;
+    color: #5B3500;
+}
+
+.plan-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #795515;
+}
+
+/* PRICE */
+
+.plan-price {
+    font-size: 55px;
+    font-weight: 900;
+    color: #6D3F00;
+    margin: 20px 0;
+}
+
+.plan-price span {
+    font-size: 27px;
+    vertical-align: top;
+}
+
+.plan-price small {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* FEATURES */
+
+.plan-features {
+    text-align: left;
+    margin: 25px 0;
+}
+
+.plan-features div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 5px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.plan-features i {
+    color: #B8860B;
+    font-size: 17px;
+    margin-top: 2px;
+}
+
+/* FREE BUTTON */
+
+.free-plan-button {
+    background: linear-gradient(135deg, #6D3F00, #3E2723);
+    color: white;
+    border: 1px solid #D4AF37;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* NOTE */
+
+.plan-note {
+    margin-top: 22px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.6;
+    color: #795515;
+}
+
+/* FOOTER */
+
+.subscription-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 10px;
+}
+
+.subscription-footer h3 {
+    font-size: 18px;
+}
+
+.subscription-footer p {
+    font-size: 13px;
+    color: #795515;
+}
+
+.subscription-footer strong {
+    display: block;
+    margin-top: 15px;
+    font-size: 20px;
+    color: #6D3F00;
+}
+
+/* MOBILE */
+
+@media (max-width: 360px) {
+
+    .free-plan-card {
+        padding: 20px 14px;
+    }
+
+    .free-plan-card h2 {
+        font-size: 19px;
+    }
+
+    .plan-price {
+        font-size: 48px;
+    }
+
+}
