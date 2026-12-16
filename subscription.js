@@ -1,11 +1,5 @@
-// =====================================
-// FILMY OTT SUBSCRIPTION PAGE
-// =====================================
-
-// Page initialization
+import { applyLanguage } from "./language.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    console.log("FILMY OTT Subscription Page Loaded");
-
+    applyLanguage();
 });
