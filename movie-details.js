@@ -49,7 +49,7 @@ const userId = localStorage.getItem("userId") || "guest_user";
 const getLikeKey = (id) => `filmy_ott_like_${userId}__${id}`;
 const getRatingKey = (id) => `filmy_ott_user_rating_${userId}_${id}`;
 const getProgressKey = (id) => `filmy_ott_progress_${userId}_${id}`;
-
+const getViewKey = (id) => `filmy_ott_view_${userId}_${id}`;
 function getMyListArray() {
     return JSON.parse(localStorage.getItem("myList")) || [];
 }
@@ -600,7 +600,7 @@ function setupWatchButton() {
 }
 
 // =========================================
-// VIEWS & TRAILER
+// VIEWS - ONE VIEW PER USER EVERY 48 HOURS
 // =========================================
 
 async function triggerViewCount() {
@@ -609,51 +609,57 @@ async function triggerViewCount() {
 
     if (!movieId) return;
 
+    const viewKey = getViewKey(movieId);
+    const now = Date.now();
+
+    const lastView = Number(
+        localStorage.getItem(viewKey) || 0
+    );
+
+    const fortyEightHours = 48 * 60 * 60 * 1000;
+
+    // Already counted within 48 hours
+    if (lastView && now - lastView < fortyEightHours) {
+        return;
+    }
+
+    const pendingKey = viewKey + "_pending";
+
+    if (localStorage.getItem(pendingKey) === "true") {
+        return;
+    }
+
+    localStorage.setItem(pendingKey, "true");
+
     try {
 
         const queryId = !isNaN(movieId)
             ? Number(movieId)
             : movieId;
 
-        const {
-            data: updatedViews,
-            error
-        } = await supabase.rpc(
+        const { data, error } = await supabase.rpc(
             "increment_views",
             {
                 movie_id_param: String(queryId)
             }
         );
 
-        if (!error && updatedViews !== null && updatedViews !== undefined) {
+        if (error) throw error;
 
-            if (viewCountElem) {
-                viewCountElem.textContent =
-                    Number(updatedViews).toLocaleString();
-            }
+        localStorage.setItem(viewKey, String(now));
 
-        } else {
-
-            const currentViews =
-                Number(window.currentMovie?.views || 0) + 1;
-
-            window.currentMovie.views = currentViews;
-
-            await supabase
-                .from("movies")
-                .update({ views: currentViews })
-                .eq("id", queryId);
-
-            if (viewCountElem) {
-                viewCountElem.textContent =
-                    currentViews.toLocaleString();
-            }
-
+        if (data !== null && data !== undefined && viewCountElem) {
+            viewCountElem.textContent =
+                Number(data).toLocaleString();
         }
 
     } catch (err) {
 
-        console.error("View count increment error:", err);
+        console.error("View count error:", err);
+
+    } finally {
+
+        localStorage.removeItem(pendingKey);
 
     }
 
@@ -818,11 +824,11 @@ function setupTrailerButton() {
             };
 
             video.play()
-                .then(() => {
+    .then(() => {
 
-                    triggerViewCount();
+        // Trailer views will not be counted
 
-                })
+    })
                 .catch(err => {
 
                     console.log("Autoplay Error:", err);
