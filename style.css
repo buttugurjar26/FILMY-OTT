@@ -1,5 +1,5 @@
 /* =====================================
-   FILMY OTT PREMIUM SPLASH SCREEN
+   FILMY OTT PREMIUM 3D SPLASH SCREEN
 ===================================== */
 
 * {
@@ -11,12 +11,12 @@
 
 body {
     min-height: 100vh;
-    background: linear-gradient(
-        135deg,
-        #fff8e1,
-        #d4af37,
-        #b8860b
-    );
+    background:
+        radial-gradient(ellipse at 50% 40%,
+            #fff8dc 0%,
+            #f8e6a5 35%,
+            #e9c65c 70%,
+            #c99a25 100%);
 
     display: flex;
     justify-content: center;
@@ -37,66 +37,65 @@ body {
     align-items: center;
 
     text-align: center;
-    padding: 12px;
+    padding: 10px;
     overflow: hidden;
 }
 
-/* =====================================
-   LOGO
-===================================== */
+/* LOGO */
 
 .splash-logo {
-    width: 170px;
-    height: 170px;
+    width: 140px;
+    height: 140px;
 
     object-fit: contain;
-    border-radius: 40px;
+    border-radius: 35px;
 
-    border: 2px solid #D4AF37;
-    background: #fff8e1;
-    padding: 6px;
+    border: 2px solid #d6ad43;
+    background: #fff4cf;
+    padding: 5px;
 
-    box-shadow: 0 0 18px rgba(212,175,55,0.6);
+    box-shadow:
+        0 5px 12px rgba(100, 65, 10, 0.25),
+        0 0 15px rgba(255, 240, 180, 0.7);
 
     animation: logoAnimation 2s ease-in-out infinite;
 }
 
-/* =====================================
-   FILMY TITLE
-===================================== */
+/* FILMY TITLE */
 
 .filmy-title {
     display: flex;
     justify-content: center;
     align-items: center;
 
-    gap: 12px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 5px;
 }
 
 .filmy-text {
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 1000;
     letter-spacing: 3px;
 
     background: linear-gradient(
         180deg,
-        #fff3b0 0%,
-        #e9bd45 35%,
-        #bd831b 70%,
-        #f8d96b 100%
+        #fff9d8 0%,
+        #f6d66d 18%,
+        #d69b24 42%,
+        #9c6510 58%,
+        #f4d36c 78%,
+        #b77b16 100%
     );
 
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 
-    filter: drop-shadow(2px 3px 2px #68400b);
+    filter: drop-shadow(1px 2px 0 #81500b)
+            drop-shadow(2px 4px 2px rgba(70, 40, 0, 0.4));
 }
 
-/* =====================================
-   GOLDEN THREE LINES
-===================================== */
+/* GOLDEN DECORATIVE LINES */
 
 .gold-marks {
     width: 34px;
@@ -105,11 +104,8 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-
     gap: 3px;
 }
-
-/* EACH GOLD LINE */
 
 .gold-marks span {
     display: block;
@@ -118,159 +114,157 @@ body {
 
     background: linear-gradient(
         90deg,
-        #fff4b5,
-        #f5cf55,
-        #c18a19
+        #fff5bd,
+        #e6b83e,
+        #a66b0b
     );
 
     box-shadow:
-        0 1px 2px rgba(90,50,0,0.4),
-        0 0 3px rgba(255,225,120,0.5);
+        0 1px 2px rgba(70, 40, 0, 0.5),
+        0 0 4px rgba(255, 230, 140, 0.6);
 }
-
-/* FIRST LINE BIG */
 
 .gold-marks span:nth-child(1) {
     width: 32px;
 }
 
-/* SECOND LINE SMALL */
-
 .gold-marks span:nth-child(2) {
     width: 23px;
 }
-
-/* THIRD LINE SMALLEST */
 
 .gold-marks span:nth-child(3) {
     width: 14px;
 }
 
-/* LEFT SIDE MARKS */
-
 .left-marks {
     align-items: flex-end;
 }
-
-/* RIGHT SIDE MARKS */
 
 .gold-marks:not(.left-marks) {
     align-items: flex-start;
 }
 
-/* =====================================
-   OTT TITLE
-===================================== */
+/* OTT TITLE */
 
 .ott-title {
-    margin-top: -2px;
+    margin-top: -7px;
 
-    font-size: 36px;
+    font-size: 35px;
     font-weight: 1000;
     letter-spacing: 7px;
 
-    color: #ed4b0c;
+    background: linear-gradient(
+        180deg,
+        #ffdb91 0%,
+        #f47a25 30%,
+        #d8460c 60%,
+        #8d2608 85%,
+        #f58b37 100%
+    );
 
-    text-shadow:
-        1px 2px 0 #a52d08,
-        2px 4px 3px rgba(70,25,0,0.5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(1px 2px 0 #8c3209)
+            drop-shadow(2px 4px 2px rgba(70, 25, 0, 0.4));
 }
 
-/* =====================================
-   TAGLINE CHOCOLATE STRIP
-===================================== */
+/* CHOCOLATE TAGLINE STRIP */
 
 .tagline-strip {
-    width: 90%;
-    max-width: 320px;
+    width: 250px;
+    max-width: 90%;
 
-    min-height: 43px;
-    margin-top: 12px;
-    padding: 7px 12px;
+    min-height: 39px;
+    margin-top: 5px;
+    padding: 6px 10px;
 
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 
     background: linear-gradient(
         180deg,
-        #713b22,
-        #35170d,
-        #512817
+        #75452c 0%,
+        #482314 45%,
+        #2d130b 55%,
+        #65391f 100%
     );
 
-    border: 2px solid #e5bd58;
+    border: 2px solid #e4bd5e;
     border-radius: 25px;
 
     box-shadow:
-        0 3px 6px rgba(60,25,5,0.4),
-        inset 0 1px 2px rgba(255,255,255,0.2);
+        0 3px 7px rgba(60, 25, 5, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.25),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.3);
 
-    color: #fff8e1;
+    color: #fff4d0;
 
-    font-size: 14px;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: 0.5px;
-}
+    letter-spacing: 0.4px;
 
-/* STARS */
+    text-shadow: 1px 2px 2px #160900;
+}
 
 .star {
-    color: #f5c542;
-    font-size: 20px;
+    color: #f5cf58;
+    font-size: 18px;
 
-    text-shadow: 0 1px 3px #9b6500;
+    text-shadow:
+        0 1px 2px #8b5700,
+        0 0 4px rgba(255, 220, 100, 0.5);
 }
 
-/* =====================================
-   POWERED BY
-===================================== */
+/* POWERED BY */
 
 .powered-title {
     display: flex;
     justify-content: center;
     align-items: center;
 
-    gap: 12px;
-    margin-top: 17px;
+    gap: 9px;
+    margin-top: 8px;
 
-    color: #5d2e1e;
-    font-size: 16px;
-    font-weight: bold;
+    color: #713c18;
+    font-size: 15px;
+    font-weight: 900;
     letter-spacing: 1px;
+
+    text-shadow:
+        0 1px 0 #fff0b5,
+        1px 2px 2px rgba(80, 40, 0, 0.35);
 }
 
-/* GOLDEN LINES */
-
 .powered-line {
-    width: 38px;
+    width: 30px;
     height: 2px;
 
     background: linear-gradient(
         90deg,
         transparent,
-        #f8df83,
-        #b8860b
+        #f9e29a,
+        #b77b16
     );
+
+    box-shadow: 0 1px 2px rgba(80, 40, 0, 0.3);
 }
 
-/* =====================================
-   CREATOR NAME
-===================================== */
+/* CREATOR NAME */
 
 .creator-name {
     display: flex;
     justify-content: center;
     align-items: center;
 
-    gap: 9px;
-    margin-top: 13px;
+    gap: 7px;
+    margin-top: 5px;
 
     white-space: nowrap;
 }
-
-/* NAME LETTERS */
 
 .creator-letters {
     display: flex;
@@ -280,29 +274,55 @@ body {
     font-weight: 1000;
 }
 
-/* LRG BIG */
+/* LRG */
 
 .creator-big {
-    font-size: 36px;
+    font-size: 35px;
     font-weight: 1000;
-    color: #a9431b;
 
-    text-shadow: 0 2px 3px rgba(70,25,0,0.3);
+    background: linear-gradient(
+        180deg,
+        #fff2b0 0%,
+        #edc45a 22%,
+        #bd791c 48%,
+        #86420e 65%,
+        #e8b94d 85%,
+        #9c5b12 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(1px 2px 0 #713c0b)
+            drop-shadow(2px 4px 2px rgba(70, 30, 0, 0.4));
 }
 
-/* ujjar26 SMALL */
+/* UJJAR26 */
 
 .creator-small {
-    font-size: 23px;
-    font-weight: 900;
-    color: #a9431b;
+    font-size: 27px;
+    font-weight: 1000;
 
-    text-shadow: 0 2px 3px rgba(70,25,0,0.3);
+    background: linear-gradient(
+        180deg,
+        #fff3bd 0%,
+        #f0ca6b 22%,
+        #c58a2d 48%,
+        #8d5119 68%,
+        #e8bd61 88%,
+        #a76a20 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(1px 2px 0 #713c0b)
+            drop-shadow(2px 4px 2px rgba(70, 30, 0, 0.4));
 }
 
-/* =====================================
-   CREATOR ANIMATION
-===================================== */
+/* CREATOR ANIMATION */
 
 .creator-letters span {
     display: inline-block;
@@ -315,51 +335,38 @@ body {
     will-change: transform, opacity;
 }
 
-/* LR FROM TOP */
-
 .anim-lr {
     animation-name: fromTop;
     animation-delay: 0.3s;
 }
-
-/* G FROM BOTTOM */
 
 .anim-g {
     animation-name: fromBottom;
     animation-delay: 0.7s;
 }
 
-/* uj FROM RIGHT */
-
 .anim-uj {
     animation-name: fromRight;
     animation-delay: 1.1s;
 }
-
-/* jar FROM LEFT */
 
 .anim-jar {
     animation-name: fromLeft;
     animation-delay: 1.5s;
 }
 
-/* 26 ZOOM FROM INSIDE */
-
 .anim-26 {
     animation-name: zoomInside;
     animation-delay: 1.9s;
 }
 
-/* =====================================
-   ANIMATION KEYFRAMES
-===================================== */
+/* ANIMATION KEYFRAMES */
 
 @keyframes fromTop {
     from {
         opacity: 0;
         transform: translateY(-150px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -371,7 +378,6 @@ body {
         opacity: 0;
         transform: translateY(150px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -383,7 +389,6 @@ body {
         opacity: 0;
         transform: translateX(150px);
     }
-
     to {
         opacity: 1;
         transform: translateX(0);
@@ -395,7 +400,6 @@ body {
         opacity: 0;
         transform: translateX(-150px);
     }
-
     to {
         opacity: 1;
         transform: translateX(0);
@@ -407,35 +411,28 @@ body {
         opacity: 0;
         transform: scale(0);
     }
-
     70% {
         opacity: 1;
         transform: scale(1.5);
     }
-
     100% {
         opacity: 1;
         transform: scale(1);
     }
 }
 
-/* =====================================
-   LOGO ANIMATION
-===================================== */
+/* LOGO ANIMATION */
 
 @keyframes logoAnimation {
     0%, 100% {
         transform: scale(1);
     }
-
     50% {
-        transform: scale(1.06);
+        transform: scale(1.04);
     }
 }
 
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 600px) {
 
@@ -449,10 +446,11 @@ body {
     }
 
     .ott-title {
-        font-size: 30px;
+        font-size: 31px;
     }
 
     .tagline-strip {
+        width: 250px;
         min-height: 39px;
         font-size: 12px;
         gap: 7px;
@@ -463,15 +461,15 @@ body {
     }
 
     .creator-big {
-        font-size: 32px;
+        font-size: 33px;
     }
 
     .creator-small {
-        font-size: 21px;
+        font-size: 26px;
     }
 
     .creator-name {
-        gap: 6px;
+        gap: 5px;
     }
 
     .gold-marks {
@@ -505,18 +503,18 @@ body {
     }
 
     .filmy-title {
-        margin-top: 9px;
+        margin-top: 4px;
     }
 
     .tagline-strip {
-        margin-top: 7px;
+        margin-top: 4px;
     }
 
     .powered-title {
-        margin-top: 10px;
+        margin-top: 6px;
     }
 
     .creator-name {
-        margin-top: 8px;
+        margin-top: 4px;
     }
 }
