@@ -1,170 +1,247 @@
 /* FILMY OTT GLOBAL STYLE */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  }
+
+body {
+min-height: 100vh;
+background: linear-gradient(
+135deg,
+#fff8e1,
+#d4af37,
+#b8860b
+);
+display: flex;
+justify-content: center;
+align-items: center;
+overflow: hidden;
 }
-
-
-body{
-
-    min-height:100vh;
-
-    background:
-    linear-gradient(
-        135deg,
-        #fff8e1,
-        #d4af37,
-        #b8860b
-    );
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    overflow:hidden;
-
-}
-
-
 
 /* SPLASH SCREEN */
 
-.splash-screen{
-
-    width:100%;
-
-    height:100vh;
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    align-items:center;
-
-    text-align:center;
-
+.splash-screen {
+width: 100%;
+height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
 }
 
+/* PREMIUM LOGO */
 
+.splash-logo {
+width: 170px;
+height: 170px;
+object-fit: cover;
+border-radius: 40px;
+border: 2px solid #D4AF37;
+background: #fff8e1;
+padding: 6px;
 
-/* PREMIUM ROUNDED LOGO */
-
-.splash-logo{
-
-    width:170px;
-
-    height:170px;
-
-    object-fit:cover;
-
-    border-radius:40px;
-
-    border:2px solid #D4AF37;
-
-    background:#fff8e1;
-
-    padding:6px;
-
-    box-shadow:
+box-shadow:
     0 0 18px rgba(212,175,55,0.6);
 
-    animation:
-    logoAnimation 2s ease-in-out infinite;
+animation: logoAnimation 2s ease-in-out infinite;
 
 }
 
+/* FILMY OTT TITLE */
 
+.splash-screen h1 {
+margin-top: 25px;
+font-size: 38px;
+letter-spacing: 3px;
+color: #5d4037;
+font-weight: 900;
+}
 
-/* TITLE */
+/* POWERED BY */
 
-.splash-screen h1{
+.powered-text {
+margin-top: 18px;
+color: #fff8e1;
+font-size: 16px;
+font-weight: bold;
+letter-spacing: 2px;
+}
 
-    margin-top:25px;
+/* CREATOR NAME */
 
-    font-size:38px;
+.creator-name {
+display: flex;
+justify-content: center;
+align-items: center;
+margin-top: 12px;
 
-    letter-spacing:3px;
+font-size: 36px;
+font-weight: 1000;
+letter-spacing: 2px;
 
-    color:#5d4037;
+color: #5d4037;
 
-    font-weight:900;
+white-space: nowrap;
+text-shadow: 0 3px 5px rgba(0,0,0,0.2);
 
 }
 
+.creator-name span {
+display: inline-block;
+opacity: 0;
+animation-duration: 1.1s;
+animation-timing-function: cubic-bezier(.2,.8,.3,1.2);
+animation-fill-mode: forwards;
+}
 
+/* LR - FROM TOP */
 
-/* POWER TEXT */
+.anim-lr {
+animation-name: fromTop;
+animation-delay: 0.3s;
+}
 
-.splash-screen p{
+/* GU - FROM BOTTOM */
 
-    margin-top:10px;
+.anim-gu {
+animation-name: fromBottom;
+animation-delay: 0.55s;
+}
 
-    color:#fff8e1;
+/* JJ - FROM RIGHT */
 
-    font-size:16px;
+.anim-jj {
+animation-name: fromRight;
+animation-delay: 0.8s;
+}
 
-    letter-spacing:1px;
+/* AR - FROM LEFT */
+
+.anim-ar {
+animation-name: fromLeft;
+animation-delay: 1.05s;
+}
+
+/* 26 - ZOOM FROM INSIDE */
+
+.anim-26 {
+animation-name: zoomInside;
+animation-delay: 1.3s;
+}
+
+/* ANIMATIONS */
+
+@keyframes fromTop {
+0% {
+opacity: 0;
+transform: translateY(-120px);
+}
+
+100% {
+    opacity: 1;
+    transform: translateY(0);
+}
 
 }
 
+@keyframes fromBottom {
+0% {
+opacity: 0;
+transform: translateY(120px);
+}
 
+100% {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+}
+
+@keyframes fromRight {
+0% {
+opacity: 0;
+transform: translateX(120px);
+}
+
+100% {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+}
+
+@keyframes fromLeft {
+0% {
+opacity: 0;
+transform: translateX(-120px);
+}
+
+100% {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+}
+
+@keyframes zoomInside {
+0% {
+opacity: 0;
+transform: scale(0);
+}
+
+70% {
+    opacity: 1;
+    transform: scale(1.4);
+}
+
+100% {
+    opacity: 1;
+    transform: scale(1);
+}
+
+}
 
 /* LOGO ANIMATION */
 
-@keyframes logoAnimation{
-
-
-0%{
-
-transform:scale(1);
-
+@keyframes logoAnimation {
+0% {
+transform: scale(1);
 }
 
-
-50%{
-
-transform:scale(1.08);
-
+50% {
+    transform: scale(1.08);
 }
 
-
-100%{
-
-transform:scale(1);
-
+100% {
+    transform: scale(1);
 }
 
-
 }
-
-
 
 /* MOBILE RESPONSIVE */
 
-@media(max-width:600px){
+@media(max-width:600px) {
 
-
-.splash-logo{
-
-width:140px;
-
-height:140px;
-
+.splash-logo {
+    width: 140px;
+    height: 140px;
 }
 
-
-.splash-screen h1{
-
-font-size:32px;
-
+.splash-screen h1 {
+    font-size: 32px;
 }
 
+.creator-name {
+    font-size: 29px;
+    letter-spacing: 1px;
+}
+
+.powered-text {
+    font-size: 14px;
+}
 
 }
