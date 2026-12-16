@@ -1,219 +1,434 @@
-/* FILMY OTT GLOBAL STYLE */
+/* =================================
+   FILMY OTT PREMIUM SPLASH SCREEN
+================================= */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-  }
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
 body {
-min-height: 100vh;
-background: linear-gradient(135deg, #fff8e1, #d4af37, #b8860b);
-display: flex;
-justify-content: center;
-align-items: center;
-overflow: hidden;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff8e1, #d4af37, #b8860b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
 /* SPLASH SCREEN */
 
 .splash-screen {
-width: 100%;
-height: 100vh;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 12px;
+    overflow: hidden;
 }
 
-/* LOGO */
+/* =================================
+   LOGO
+================================= */
 
 .splash-logo {
-width: 170px;
-height: 170px;
-object-fit: cover;
-border-radius: 40px;
-border: 2px solid #D4AF37;
-background: #fff8e1;
-padding: 6px;
-box-shadow: 0 0 18px rgba(212,175,55,0.6);
-animation: logoAnimation 2s ease-in-out infinite;
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 40px;
+    border: 2px solid #D4AF37;
+    background: #fff8e1;
+    padding: 6px;
+    box-shadow: 0 0 18px rgba(212,175,55,0.6);
+    animation: logoAnimation 2s ease-in-out infinite;
 }
 
-/* FILMY OTT TITLE */
+/* =================================
+   FILMY TITLE
+================================= */
 
-.splash-screen h1 {
-margin-top: 25px;
-font-size: 38px;
-letter-spacing: 3px;
-color: #5d4037;
-font-weight: 900;
+.filmy-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
 }
 
-/* POWERED BY */
-
-.powered-text {
-display: block;
-margin-top: 18px;
-color: #fff8e1;
-font-size: 16px;
-font-weight: bold;
-letter-spacing: 2px;
+.filmy-text {
+    font-size: 38px;
+    font-weight: 1000;
+    letter-spacing: 4px;
+    color: #5d4037;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-/* CREATOR NAME */
+/* GOLDEN ARROWS */
+
+.side-arrows {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #ffe27a;
+    text-shadow: 0 1px 3px #8b6415;
+}
+
+.side-arrows span:first-child {
+    font-size: 24px;
+}
+
+.side-arrows span:nth-child(2) {
+    font-size: 18px;
+}
+
+.side-arrows span:nth-child(3) {
+    font-size: 12px;
+}
+
+/* LEFT SIDE ARROWS */
+
+.left-arrows {
+    flex-direction: row-reverse;
+}
+
+/* =================================
+   OTT TITLE
+================================= */
+
+.ott-title {
+    font-size: 35px;
+    font-weight: 1000;
+    letter-spacing: 8px;
+    color: #5d4037;
+    margin-top: -2px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* =================================
+   TAGLINE
+================================= */
+
+.tagline {
+    margin-top: 12px;
+    color: #fff8e1;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 3px #79520d;
+}
+
+/* =================================
+   CHOCOLATE STRIP
+================================= */
+
+.chocolate-strip {
+    width: 85%;
+    max-width: 300px;
+    height: 9px;
+    margin-top: 12px;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        90deg,
+        #4e281b,
+        #8b451f,
+        #4e281b
+    );
+
+    border: 1px solid #ffe27a;
+    box-shadow: 0 2px 7px rgba(70,30,10,0.4);
+}
+
+/* =================================
+   POWERED BY
+================================= */
+
+.powered-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+
+    color: #fff2a8;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow: 0 1px 3px #79520d;
+}
+
+.powered-title span:first-child,
+.powered-title span:last-child {
+    color: #ffe27a;
+    font-size: 19px;
+}
+
+/* =================================
+   CREATOR NAME
+================================= */
 
 .creator-name {
-display: flex;
-justify-content: center;
-align-items: center;
-margin-top: 12px;
-font-size: 36px;
-font-weight: 1000;
-letter-spacing: 2px;
-color: #5d4037;
-white-space: nowrap;
-text-shadow: 0 3px 5px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    white-space: nowrap;
 }
 
-.creator-name span {
-display: inline-block;
-opacity: 0;
-will-change: transform, opacity;
-animation-duration: 0.9s;
-animation-timing-function: cubic-bezier(.2,.8,.3,1.2);
-animation-fill-mode: both;
+/* NAME LETTERS */
+
+.creator-letters {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+
+    color: #5d2e1e;
+    font-weight: 1000;
+    text-shadow: 0 3px 5px rgba(0,0,0,0.2);
+}
+
+/* LRG BIG */
+
+.creator-big {
+    font-size: 38px;
+    font-weight: 1000;
+    color: #5d2e1e;
+}
+
+/* ujjar26 SMALL */
+
+.creator-small {
+    font-size: 25px;
+    font-weight: 900;
+    color: #70452b;
+}
+
+/* CREATOR ANIMATION */
+
+.creator-letters span {
+    display: inline-block;
+    opacity: 0;
+    will-change: transform, opacity;
+
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(.2,.8,.3,1.2);
+    animation-fill-mode: forwards;
 }
 
 /* LR FROM TOP */
 
 .anim-lr {
-animation-name: fromTop;
-animation-delay: 0.3s;
+    animation-name: fromTop;
+    animation-delay: 0.3s;
 }
 
-/* GU FROM BOTTOM */
+/* G FROM BOTTOM */
 
-.anim-gu {
-animation-name: fromBottom;
-animation-delay: 0.7s;
+.anim-g {
+    animation-name: fromBottom;
+    animation-delay: 0.7s;
 }
 
-/* JJ FROM RIGHT */
+/* uj FROM RIGHT */
 
-.anim-jj {
-animation-name: fromRight;
-animation-delay: 1.1s;
+.anim-uj {
+    animation-name: fromRight;
+    animation-delay: 1.1s;
 }
 
-/* AR FROM LEFT */
+/* jar FROM LEFT */
 
-.anim-ar {
-animation-name: fromLeft;
-animation-delay: 1.5s;
+.anim-jar {
+    animation-name: fromLeft;
+    animation-delay: 1.5s;
 }
 
 /* 26 ZOOM FROM INSIDE */
 
 .anim-26 {
-animation-name: zoomInside;
-animation-delay: 1.9s;
+    animation-name: zoomInside;
+    animation-delay: 1.9s;
 }
 
-/* KEYFRAMES */
+/* =================================
+   CREATOR GOLDEN ARROWS
+================================= */
+
+.creator-arrows {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: #ffe27a;
+    text-shadow: 0 1px 3px #8b6415;
+}
+
+.creator-arrows span:first-child {
+    font-size: 22px;
+}
+
+.creator-arrows span:nth-child(2) {
+    font-size: 16px;
+}
+
+.creator-arrows span:nth-child(3) {
+    font-size: 11px;
+}
+
+.creator-left {
+    flex-direction: row-reverse;
+}
+
+/* =================================
+   ANIMATION KEYFRAMES
+================================= */
 
 @keyframes fromTop {
-from {
-opacity: 0;
-transform: translateY(-150px);
-}
-to {
-opacity: 1;
-transform: translateY(0);
-}
+    from {
+        opacity: 0;
+        transform: translateY(-150px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes fromBottom {
-from {
-opacity: 0;
-transform: translateY(150px);
-}
-to {
-opacity: 1;
-transform: translateY(0);
-}
+    from {
+        opacity: 0;
+        transform: translateY(150px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes fromRight {
-from {
-opacity: 0;
-transform: translateX(150px);
-}
-to {
-opacity: 1;
-transform: translateX(0);
-}
+    from {
+        opacity: 0;
+        transform: translateX(150px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 @keyframes fromLeft {
-from {
-opacity: 0;
-transform: translateX(-150px);
-}
-to {
-opacity: 1;
-transform: translateX(0);
-}
+    from {
+        opacity: 0;
+        transform: translateX(-150px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 @keyframes zoomInside {
-0% {
-opacity: 0;
-transform: scale(0);
-}
-70% {
-opacity: 1;
-transform: scale(1.5);
-}
-100% {
-opacity: 1;
-transform: scale(1);
-}
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
-/* LOGO ANIMATION */
+/* =================================
+   LOGO PULSE ANIMATION
+================================= */
 
 @keyframes logoAnimation {
-0%, 100% {
-transform: scale(1);
-}
-50% {
-transform: scale(1.08);
-}
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
 }
 
-/* MOBILE RESPONSIVE */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
-@media(max-width:600px) {
+@media(max-width: 600px) {
 
-.splash-logo {
-    width: 140px;
-    height: 140px;
+    .splash-logo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .filmy-text {
+        font-size: 32px;
+    }
+
+    .ott-title {
+        font-size: 30px;
+    }
+
+    .tagline {
+        font-size: 13px;
+    }
+
+    .creator-big {
+        font-size: 32px;
+    }
+
+    .creator-small {
+        font-size: 22px;
+    }
+
+    .creator-name {
+        gap: 5px;
+    }
+
+    .powered-title {
+        font-size: 14px;
+    }
+
 }
 
-.splash-screen h1 {
-    font-size: 32px;
-}
+/* SMALL HEIGHT SCREENS */
 
-.creator-name {
-    font-size: 29px;
-    letter-spacing: 1px;
-}
+@media(max-height: 650px) {
 
-.powered-text {
-    font-size: 14px;
-}
+    .splash-logo {
+        width: 115px;
+        height: 115px;
+    }
+
+    .filmy-title {
+        margin-top: 10px;
+    }
+
+    .powered-title {
+        margin-top: 12px;
+    }
+
+    .creator-name {
+        margin-top: 8px;
+    }
 
 }
