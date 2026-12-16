@@ -6,82 +6,105 @@ import { applyLanguage } from "./language.js";
 // ===============================
 
 document.addEventListener("DOMContentLoaded", () => {
-    applyLanguage();
+applyLanguage();
 
-    const loginBtn = document.getElementById("loginBtn");
+const loginBtn = document.getElementById("loginBtn");
 
-    if (loginBtn) {
-        loginBtn.addEventListener("click", window.adminLogin);
-    }
+if (loginBtn) {
+    loginBtn.addEventListener("click", window.adminLogin);
+}
+
+const forgotBtn = document.getElementById("adminForgotPassword");
+
+if (forgotBtn) {
+    forgotBtn.addEventListener("click", window.adminForgotPassword);
+}
+
 });
 
 // ===============================
-// ADMIN LOGIN FUNCTION
+// ADMIN LOGIN
 // ===============================
 
 window.adminLogin = async function () {
 
-    const emailInput = document.getElementById("adminEmail");
-    const passwordInput = document.getElementById("adminPassword");
-    const error = document.getElementById("error");
+const emailInput = document.getElementById("adminEmail");
+const passwordInput = document.getElementById("adminPassword");
+const error = document.getElementById("error");
 
-    if (!emailInput || !passwordInput) return;
+const email = emailInput.value.trim();
+const password = passwordInput.value;
 
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+if (error) error.innerText = "";
+
+if (!email || !password) {
+    if (error) error.innerText = "Please enter email and password";
+    return;
+}
+
+try {
+    const { data, error: loginError } =
+        await supabase.auth.signInWithPassword({ email, password });
+
+    if (loginError) throw loginError;
+
+    if (!data.user || !data.session) {
+        throw new Error("Login failed");
+    }
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("isLoggedIn");
+
+    localStorage.setItem("adminLoggedIn", "true");
+    localStorage.setItem("isAdmin", "true");
+
+    window.location.href = "admin.html";
+
+} catch (err) {
+    console.error("Admin Login Error:", err);
+
+    localStorage.removeItem("adminLoggedIn");
+    localStorage.removeItem("isAdmin");
 
     if (error) {
-        error.innerText = "";
+        error.innerText = "Invalid Email or Password";
+        error.style.color = "red";
     }
+}
 
-    if (!email || !password) {
-        if (error) {
-            error.innerText = "Please enter email and password";
-            error.style.color = "red";
-        }
-        return;
-    }
+};
 
-    try {
+// ===============================
+// ADMIN FORGOT PASSWORD
+// ===============================
 
-        const { data, error: loginError } =
-            await supabase.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
+window.adminForgotPassword = async function () {
 
-        if (loginError) {
-            throw loginError;
-        }
+const emailInput = document.getElementById("adminEmail");
 
-        if (!data.user || !data.session) {
-            throw new Error("Login failed. Please try again.");
-        }
+const email = emailInput.value.trim();
 
-        // Remove normal user session data
-        localStorage.removeItem("userId");
-        localStorage.removeItem("userName");
-        localStorage.removeItem("userEmail");
-        localStorage.removeItem("isLoggedIn");
+if (!email) {
+    alert("Please enter your Admin email first.");
+    emailInput.focus();
+    return;
+}
 
-        // Maintain existing Admin Panel compatibility
-        localStorage.setItem("adminLoggedIn", "true");
-        localStorage.setItem("isAdmin", "true");
+try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo:
+            "https://buttugurjar26.github.io/FILMY-OTT/reset-password.html?role=admin"
+    });
 
-        window.location.href = "admin.html";
+    if (error) throw error;
 
-    } catch (err) {
+    alert("Password reset link sent. Please check your email.");
 
-        console.error("Admin Login Error:", err);
-
-        localStorage.removeItem("adminLoggedIn");
-        localStorage.removeItem("isAdmin");
-
-        if (error) {
-            error.innerText = "Invalid Email or Password";
-            error.style.color = "red";
-        }
-
-    }
+} catch (err) {
+    console.error("Admin Reset Error:", err);
+    alert("Reset link failed: " + err.message);
+}
 
 };
