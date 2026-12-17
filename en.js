@@ -77,6 +77,8 @@ const en = {
     back: "Back",
     videoNotSupported: "Your browser does not support the video tag.",
     loadingVideo: "Loading Video...",
+    watchAgain: "Watch Again",
+    noWatchHistory: "No Watch History Found",
 
     // Search
     searchPlaceholder: "Search Movies, Web Series...",
