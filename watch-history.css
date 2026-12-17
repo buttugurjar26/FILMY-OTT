@@ -1,193 +1,52 @@
-/* ===========================
-   WATCH HISTORY
-=========================== */
+/* =========================== BUTTONS =========================== */
+.watchBtn, .removeBtn{
+display:block;
 
-.movies{
+width:calc(100% - 16px);
 
-    padding:15px;
+margin:6px auto;
 
+box-sizing:border-box;
+
+text-align:center;
+
+border:none;
+
+border-radius:8px;
+
+padding:8px 4px;
+
+font-size:13px;
+
+font-weight:bold;
+
+cursor:pointer;
 }
-
-.movies h2{
-
-    color:#5b3500;
-
-    margin-bottom:15px;
-
-    font-size:22px;
-
-    font-weight:bold;
-
-}
-
-/* ===========================
-   MOVIE GRID
-=========================== */
-
-.movie-row{
-
-    display:grid;
-
-    grid-template-columns:repeat(3,1fr);
-
-    gap:12px;
-
-}
-
-/* ===========================
-   MOVIE CARD
-=========================== */
-
-.movie-card{
-
-    background:#fff;
-
-    border:2px solid #D4AF37;
-
-    border-radius:14px;
-
-    overflow:hidden;
-
-    box-shadow:0 4px 12px rgba(212,175,55,.25);
-
-    cursor:pointer;
-
-    transition:.3s;
-
-}
-
-.movie-card:hover{
-
-    transform:translateY(-4px);
-
-}
-
-/* ===========================
-   POSTER
-=========================== */
-
-.movie-card img{
-
-    width:100%;
-
-    aspect-ratio:2/3;
-
-    object-fit:cover;
-
-    display:block;
-
-}
-
-/* ===========================
-   TITLE
-=========================== */
-
-.movie-card h3{
-
-    padding:8px;
-
-    font-size:14px;
-
-    color:#5b3500;
-
-    text-align:center;
-
-    height:40px;
-
-    overflow:hidden;
-
-}
-
-/* ===========================
-   BUTTONS
-=========================== */
-
-.watchBtn,
-.removeBtn{
-
-    width:calc(100% - 12px);
-
-    margin:6px;
-
-    border:none;
-
-    border-radius:8px;
-
-    padding:8px;
-
-    font-size:13px;
-
-    font-weight:bold;
-
-    cursor:pointer;
-
-}
-
 .watchBtn{
+background:#D4AF37;
 
-    background:#D4AF37;
-
-    color:#fff;
-
+color:#fff;
 }
-
 .removeBtn{
+background:#c62828;
 
-    background:#c62828;
-
-    color:#fff;
-
+color:#fff;
 }
-
-/* ===========================
-   EMPTY MESSAGE
-=========================== */
-
-.empty{
-
-    grid-column:1/-1;
-
-    text-align:center;
-
-    padding:40px 20px;
-
-    color:#5b3500;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-}
-
-/* ===========================
-   MOBILE
-=========================== */
-
+/* =========================== MOBILE =========================== */
 @media(max-width:480px){
-
 .movie-row{
+grid-template-columns:repeat(3,1fr);
 
-    grid-template-columns:repeat(3,1fr);
-
-    gap:10px;
-
+gap:10px;
 }
-
 .movie-card h3{
+font-size:12px;
 
-    font-size:12px;
-
-    height:34px;
-
+height:34px;
 }
+.watchBtn, .removeBtn{
+font-size:11px;
 
-.watchBtn,
-.removeBtn{
-
-    font-size:11px;
-
-    padding:7px;
-
+padding:7px 2px;
 }
-
 }
