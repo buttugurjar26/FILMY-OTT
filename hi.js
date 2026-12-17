@@ -77,6 +77,8 @@ const hi = {
     back: "वापस",
     videoNotSupported: "आपका ब्राउज़र वीडियो टैग को सपोर्ट नहीं करता।",
     loadingVideo: "वीडियो लोड हो रहा है...",
+    watchAgain: "अभी देखें",
+    noWatchHistory: "कोई वॉच हिस्ट्री नहीं मिली",
 
     // Search
     searchPlaceholder: "फिल्में, वेब सीरीज़ खोजें...",
