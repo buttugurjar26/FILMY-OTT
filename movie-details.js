@@ -17,30 +17,23 @@ function saveWatchHistory(id) {
     let history = [];
 
     try {
-
         history = JSON.parse(
             localStorage.getItem("watchHistory")
         ) || [];
-
     } catch (error) {
-
         history = [];
-
     }
 
-    // Remove duplicate movie ID
     history = history.filter(
         movieId => String(movieId) !== String(id)
     );
 
-    // Add latest watched movie at first position
     history.unshift(id);
 
     localStorage.setItem(
         "watchHistory",
         JSON.stringify(history)
     );
-
 }
 
 const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
@@ -50,6 +43,7 @@ const getLikeKey = (id) => `filmy_ott_like_${userId}__${id}`;
 const getRatingKey = (id) => `filmy_ott_user_rating_${userId}_${id}`;
 const getProgressKey = (id) => `filmy_ott_progress_${userId}_${id}`;
 const getViewKey = (id) => `filmy_ott_view_${userId}_${id}`;
+
 function getMyListArray() {
     return JSON.parse(localStorage.getItem("myList")) || [];
 }
@@ -146,29 +140,37 @@ async function loadMovie() {
         window.currentMovie = movie;
 
         const poster = document.getElementById("moviePoster");
+
         if (poster && movie.poster_url) {
             poster.src = movie.poster_url;
         }
 
         const title = document.getElementById("movieName");
+
         if (title) title.textContent = movie.title || "Movie Name";
 
         const category = document.getElementById("movieCategory");
+
         if (category) category.textContent = movie.category || "Category";
 
         const year = document.getElementById("movieYear");
+
         if (year) year.textContent = movie.movieyear || "2026";
 
         const duration = document.getElementById("movieDuration");
+
         if (duration) duration.textContent = movie.duration || "0h 0m";
 
         const quality = document.getElementById("movieQuality");
+
         if (quality) quality.textContent = movie.quality || "HD";
 
         const language = document.getElementById("movieLanguage");
+
         if (language) language.textContent = movie.language || "Hindi";
 
         const rating = document.getElementById("movieRating");
+
         if (rating) {
             rating.textContent = "⭐ " + Number(movie.rating || 0).toFixed(1);
         }
@@ -181,6 +183,7 @@ async function loadMovie() {
         }
 
         const likeCount = document.getElementById("likeCount");
+
         if (likeCount) likeCount.textContent = movie.likes || 0;
 
         const viewCount = document.getElementById("viewCount");
@@ -307,7 +310,7 @@ async function fetchAndRenderCast(movie) {
 }
 
 // =========================================
-// VIDEO PLAYER - WISTIA + GOOGLE DRIVE
+// VIDEO PLAYER - WISTIA + GOOGLE DRIVE + VIOO
 // =========================================
 
 // Extract Wistia Media ID
@@ -318,7 +321,6 @@ function getWistiaMediaId(rawUrl) {
 
     const value = String(rawUrl).trim();
 
-    // Direct Wistia Media ID
     if (/^[a-zA-Z0-9]{8,20}$/.test(value)) {
         return value;
     }
@@ -375,8 +377,6 @@ function getGoogleDriveEmbedUrl(rawUrl) {
 
     }
 
-    // Direct Google Drive File ID
-
     if (!fileId && /^[a-zA-Z0-9_-]{20,}$/.test(value)) {
         fileId = value;
     }
@@ -384,6 +384,25 @@ function getGoogleDriveEmbedUrl(rawUrl) {
     if (!fileId) return null;
 
     return `https://drive.google.com/file/d/${fileId}/preview`;
+}
+
+
+// Vioo Link Converter
+
+function getViooEmbedUrl(rawUrl) {
+
+    if (!rawUrl) return null;
+
+    const value = String(rawUrl).trim();
+
+    const match = value.match(
+        /vioo\.cc\/(?:embed|v)\/([a-zA-Z0-9_-]+)/i
+    );
+
+    if (!match) return null;
+
+    return `https://vioo.cc/embed/${match[1]}`;
+
 }
 
 
@@ -434,8 +453,6 @@ function loadWistiaPlayer(mediaId) {
 
     hideOtherPlayers();
 
-    // Create Wistia Container
-
     const container = document.createElement("div");
 
     container.id = "wistiaPlayerContainer";
@@ -449,8 +466,6 @@ function loadWistiaPlayer(mediaId) {
 
     mediaArea.appendChild(container);
 
-    // Create Wistia Player
-
     const player = document.createElement("wistia-player");
 
     player.setAttribute("media-id", mediaId);
@@ -461,8 +476,6 @@ function loadWistiaPlayer(mediaId) {
     player.style.height = "100%";
 
     container.appendChild(player);
-
-    // Load Wistia Player Script
 
     if (!document.getElementById("wistia-player-script")) {
 
@@ -475,8 +488,6 @@ function loadWistiaPlayer(mediaId) {
         document.head.appendChild(script1);
 
     }
-
-    // Load Media Embed Script
 
     const embedScriptId = "wistia-embed-" + mediaId;
 
@@ -557,7 +568,47 @@ function playMovie(rawUrl) {
         return;
     }
 
-    alert("Wistia ya Google Drive ka valid video link nahi mila.");
+    // VIOO PLAYER
+
+    const viooUrl = getViooEmbedUrl(rawUrl);
+
+    if (viooUrl) {
+
+        const mediaArea = document.querySelector(".movie-media");
+
+        const viooFrame =
+            document.getElementById("cloudPlayerFrame");
+
+        if (!mediaArea || !viooFrame) {
+
+            alert("Movie player area not found.");
+
+            return;
+        }
+
+        hideOtherPlayers();
+
+        viooFrame.src = viooUrl;
+
+        viooFrame.style.display = "block";
+        viooFrame.style.width = "100%";
+        viooFrame.style.height = "auto";
+        viooFrame.style.aspectRatio = "16 / 9";
+        viooFrame.style.border = "none";
+
+        viooFrame.setAttribute(
+            "allow",
+            "autoplay; fullscreen; encrypted-media; picture-in-picture"
+        );
+
+        viooFrame.setAttribute("allowfullscreen", "");
+
+        triggerViewCount();
+
+        return;
+    }
+
+    alert("Wistia, Google Drive ya Vioo ka valid video link nahi mila.");
 
 }
 
@@ -618,7 +669,6 @@ async function triggerViewCount() {
 
     const fortyEightHours = 48 * 60 * 60 * 1000;
 
-    // Already counted within 48 hours
     if (lastView && now - lastView < fortyEightHours) {
         return;
     }
@@ -733,8 +783,6 @@ function setupTrailerButton() {
 
         if (video && videoSource && poster) {
 
-            // Hide Full Movie Players
-
             const driveFrame =
                 document.getElementById("cloudPlayerFrame");
 
@@ -753,8 +801,6 @@ function setupTrailerButton() {
                 wistiaContainer.remove();
             }
 
-            // Load Trailer
-
             videoSource.src = movie.trailer_url;
 
             video.load();
@@ -772,9 +818,7 @@ function setupTrailerButton() {
             video.addEventListener("loadedmetadata", function () {
 
                 if (savedTime > 0 && savedTime < video.duration - 5) {
-
                     video.currentTime = savedTime;
-
                 }
 
                 const totalSeconds = Math.floor(video.duration);
@@ -818,21 +862,15 @@ function setupTrailerButton() {
             };
 
             video.onended = function () {
-
                 localStorage.removeItem(progressKey);
-
             };
 
             video.play()
-    .then(() => {
-
-        // Trailer views will not be counted
-
-    })
+                .then(() => {
+                    // Trailer views will not be counted
+                })
                 .catch(err => {
-
                     console.log("Autoplay Error:", err);
-
                 });
 
         }
@@ -1235,9 +1273,7 @@ function setupComments() {
             };
 
             if (isValidUUID) {
-
                 insertPayload.user_id = currentUserId;
-
             }
 
             const { error } = await supabase
@@ -1331,9 +1367,7 @@ function setupComments() {
                 if (profiles) {
 
                     profiles.forEach(p => {
-
                         profilesMap[p.id] = p;
-
                     });
 
                 }
