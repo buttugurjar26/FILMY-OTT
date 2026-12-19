@@ -1,0 +1,23 @@
+{
+  "name": "FILMY OTT",
+  "short_name": "FILMY OTT",
+  "description": "Premium Entertainment",
+  "start_url": "./home.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF4C2",
+  "theme_color": "#FFD54F",
+  "icons": [
+    {
+      "src": "./logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
