@@ -2,7 +2,7 @@
   "name": "FILMY OTT",
   "short_name": "FILMY OTT",
   "description": "Premium Entertainment",
-  "start_url": "./home.html",
+  "start_url": "./index.html"
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
