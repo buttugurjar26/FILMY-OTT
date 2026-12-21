@@ -51,7 +51,6 @@ try {
         .from("movie_requests")
         .insert({
             user_id: user.id,
-            user_email: user.email || null,
             movie_name: movieName,
             cast_name: castName || null,
             message: message || null,
@@ -64,8 +63,7 @@ try {
         alert(
             "Request Failed!\n\n" +
             "Message: " + error.message +
-            "\nCode: " + (error.code || "N/A") +
-            "\nDetails: " + (error.details || "N/A")
+            "\nCode: " + (error.code || "N/A")
         );
         return;
     }
