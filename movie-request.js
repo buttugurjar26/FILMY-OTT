@@ -5,106 +5,107 @@ import { applyLanguage } from "./language.js";
 // DOM READY & INITIALIZATION
 // =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("movieRequestForm");
-    if (!form) return;
+const form = document.getElementById("movieRequestForm");
+if (!form) return;
 
-    form.addEventListener("submit", handleMovieRequest);
+form.addEventListener("submit", handleMovieRequest);
 
-    // Dynamic Language Application
-    if (typeof applyLanguage === "function") {
-        applyLanguage();
-    }
+if (typeof applyLanguage === "function") {
+    applyLanguage();
+}
+
 });
 
 // =========================================
 // HANDLE MOVIE REQUEST SUBMISSION
 // =========================================
 async function handleMovieRequest(e) {
-    e.preventDefault();
+e.preventDefault();
 
-    const form = e.target;
-    const button = document.getElementById("requestButton") || form.querySelector("button");
+const form = e.target;
+const button = document.getElementById("requestButton") || form.querySelector("button");
 
-    // 1. Auth & Login Check
-    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-    
-    // Check Supabase Active Session
-    const {
-        data: { user },
-        error: userError
-    } = await supabase.auth.getUser();
+const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 
-    if (!isLoggedIn || userError || !user) {
-        alert("❌ Please login to send a movie request.");
-        window.location.href = "login.html";
+const {
+    data: { user },
+    error: userError
+} = await supabase.auth.getUser();
+
+if (!isLoggedIn || userError || !user) {
+    alert("❌ Please login to send a movie request.");
+    window.location.href = "login.html";
+    return;
+}
+
+const movieName = document.getElementById("movieName")?.value.trim();
+const castName = document.getElementById("castName")?.value.trim();
+const message = document.getElementById("requestMessage")?.value.trim();
+
+if (!movieName) {
+    alert("Please enter a movie or web series name.");
+    return;
+}
+
+if (button) {
+    button.disabled = true;
+    button.style.opacity = "0.7";
+    button.style.cursor = "not-allowed";
+    button.innerHTML = "⌛ Sending...";
+}
+
+try {
+    const { data, error } = await supabase
+        .from("movie_requests")
+        .insert([
+            {
+                user_id: user.id,
+                user_email: user.email || null,
+                movie_name: movieName,
+                cast_name: castName || null,
+                message: message || null,
+                status: "Pending"
+            }
+        ])
+        .select();
+
+    if (error) {
+        console.error("Movie Request Database Error:", error);
+
+        alert(
+            "❌ Movie Request Failed!\n\n" +
+            "Error: " + (error.message || "Unknown error") +
+            "\nCode: " + (error.code || "N/A") +
+            "\nDetails: " + (error.details || "N/A")
+        );
+
         return;
     }
 
-    // 2. Get Form Values
-    const movieName = document.getElementById("movieName")?.value.trim();
-    const castName = document.getElementById("castName")?.value.trim();
-    const message = document.getElementById("requestMessage")?.value.trim();
+    console.log("Movie Request Success:", data);
 
-    // 3. Validation
-    if (!movieName) {
-        alert("Please enter a movie or web series name.");
-        return;
-    }
+    alert("✅ Movie request successfully sent!");
+    form.reset();
 
-    // 4. Update Button Loading State
+} catch (err) {
+    console.error("Unexpected Request Error:", err);
+
+    alert(
+        "❌ Something went wrong!\n\n" +
+        (err.message || "Please try again later.")
+    );
+
+} finally {
     if (button) {
-        button.disabled = true;
-        button.style.opacity = "0.7";
-        button.style.cursor = "not-allowed";
-        button.innerHTML = `⌛ Sending...`;
-    }
+        button.disabled = false;
+        button.style.opacity = "1";
+        button.style.cursor = "pointer";
+        button.innerHTML = `🎬 <span data-lang="sendRequest">Send Request</span>`;
 
-    try {
-        // 5. Insert Request into Supabase Database
-        const { error } = await supabase
-            .from("movie_requests")
-            .insert([
-                {
-                    user_id: user.id,
-                    user_email: user.email || null,
-                    movie_name: movieName,
-                    cast_name: castName || null,
-                    message: message || null,
-                    status: "Pending"
-                }
-            ]);
-
-        // 6. Handle Database Response Error
-        if (error) {
-            console.error("Movie request error:", error);
-
-            if (error.code === "42501") {
-                alert("❌ Session expired. Please login again.");
-                window.location.href = "login.html";
-            } else {
-                alert("❌ Request send nahi ho saki. Please try again.");
-            }
-            return;
-        }
-
-        // 7. Success Action
-        alert("✅ Movie request successfully sent!");
-        form.reset();
-
-    } catch (err) {
-        console.error("Unexpected Request Error:", err);
-        alert("❌ Something went wrong. Please try again later.");
-    } finally {
-        // 8. Restore Button State
-        if (button) {
-            button.disabled = false;
-            button.style.opacity = "1";
-            button.style.cursor = "pointer";
-            button.innerHTML = `🎬 <span data-lang="sendRequest">Send Request</span>`;
-            
-            if (typeof applyLanguage === "function") {
-                applyLanguage();
-            }
+        if (typeof applyLanguage === "function") {
+            applyLanguage();
         }
     }
+}
+
 }
