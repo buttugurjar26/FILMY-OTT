@@ -128,3 +128,12 @@
         font-size: 9px !important;
     }
 }
+
+
+/* GOLDEN THEME ALL MOVIES HEADING ICON */
+.movies h2 .all-movies-heading-icon {
+    color: #5B3500 !important;
+    font-size: 20px !important;
+    margin-right: 5px;
+    vertical-align: middle;
+}
