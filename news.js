@@ -13,12 +13,14 @@ async function loadNews() {
 .order("created_at", { ascending: false });
 
     if (error) {
-        newsList.innerHTML = "<p>❌ Failed to Load News.</p>";
+        newsList.innerHTML = '<p data-lang="newsLoadFailed">Failed to Load News.</p>';
+        applyLanguage();
         return;
     }
 
     if (!data || data.length === 0) {
-        newsList.innerHTML = "<p>No News Available.</p>";
+        newsList.innerHTML = '<p data-lang="noNewsAvailable">No News Available</p>';
+        applyLanguage();
         return;
     }
 
