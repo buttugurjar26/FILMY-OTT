@@ -64,10 +64,10 @@ async function loadNotifications() {
                         ${notification.title}
                     </div>
                     <div class="notification-message">
-                        🎬 ${notification.message}
+                        <i class="fa-solid fa-film" aria-hidden="true"></i> ${notification.message}
                     </div>
                     <div class="notification-date">
-                        📅 ${date}
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i> ${date}
                     </div>
                 </div>
                 <div class="notification-status">
