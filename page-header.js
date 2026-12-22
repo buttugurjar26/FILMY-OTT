@@ -33,6 +33,10 @@
   if (!page) return;
   const install = () => {
     const oldHeader = document.querySelector("body > header.header, body > header.page-title-header");
+    if (file === "login.html") {
+      if (oldHeader) oldHeader.remove();
+      return;
+    }
     const header = document.createElement("header");
     header.className = "page-title-header";
     header.setAttribute("aria-label", page[0]);
