@@ -1,27 +1,27 @@
 /* Shared Admin-style page title header for FILMY OTT User App */
 (() => {
   const pages = {
-    "home.html": ["HOME", "fa-house"],
-    "movie-details.html": ["MOVIE DETAILS", "fa-circle-info"],
-    "movies-list.html": ["MOVIES", "fa-film"],
-    "my-list.html": ["MY LIST", "fa-heart"],
-    "search.html": ["SEARCH", "fa-magnifying-glass"],
-    "profile.html": ["PROFILE", "fa-user"],
-    "settings.html": ["SETTINGS", "fa-gear"],
-    "edit-profile.html": ["EDIT PROFILE", "fa-user-pen"],
-    "watch-history.html": ["WATCH HISTORY", "fa-clock-rotate-left"],
-    "subscription.html": ["SUBSCRIPTION", "fa-crown"],
-    "notifications.html": ["NOTIFICATIONS", "fa-bell"],
-    "movie-request.html": ["MOVIE REQUEST", "fa-clapperboard"],
-    "news.html": ["NEWS & UPDATES", "fa-newspaper"],
-    "contact.html": ["CONTACT US", "fa-envelope"],
-    "privacy.html": ["PRIVACY POLICY", "fa-shield-halved"],
-    "rate-app.html": ["RATE APP", "fa-star"],
-    "version.html": ["VERSION", "fa-code-branch"],
-    "login.html": ["LOGIN", "fa-right-to-bracket"],
-    "signup.html": ["SIGN UP", "fa-user-plus"],
-    "forgot-password.html": ["FORGOT PASSWORD", "fa-key"],
-    "reset-password.html": ["RESET PASSWORD", "fa-lock"]
+    "home.html": ["HOME", "fa-house", "home"],
+    "movie-details.html": ["MOVIE DETAILS", "fa-circle-info", "movieDetails"],
+    "movies-list.html": ["MOVIES", "fa-film", "movies"],
+    "my-list.html": ["MY LIST", "fa-heart", "myList"],
+    "search.html": ["SEARCH", "fa-magnifying-glass", "search"],
+    "profile.html": ["PROFILE", "fa-user", "profile"],
+    "settings.html": ["SETTINGS", "fa-gear", "settings"],
+    "edit-profile.html": ["EDIT PROFILE", "fa-user-pen", "editProfile"],
+    "watch-history.html": ["WATCH HISTORY", "fa-clock-rotate-left", "watchHistory"],
+    "subscription.html": ["SUBSCRIPTION", "fa-crown", "subscription"],
+    "notifications.html": ["NOTIFICATIONS", "fa-bell", "notifications"],
+    "movie-request.html": ["MOVIE REQUEST", "fa-clapperboard", "movieRequest"],
+    "news.html": ["NEWS & UPDATES", "fa-newspaper", "newsUpdates"],
+    "contact.html": ["CONTACT US", "fa-envelope", "contactUs"],
+    "privacy.html": ["PRIVACY POLICY", "fa-shield-halved", "privacyPolicy"],
+    "rate-app.html": ["RATE APP", "fa-star", "rateApp"],
+    "version.html": ["VERSION", "fa-code-branch", "version"],
+    "login.html": ["LOGIN", "fa-right-to-bracket", "login"],
+    "signup.html": ["SIGN UP", "fa-user-plus", "createAccount"],
+    "forgot-password.html": ["FORGOT PASSWORD", "fa-key", "forgotPassword"],
+    "reset-password.html": ["RESET PASSWORD", "fa-lock", "resetPassword"]
   };
   const file = location.pathname.split("/").pop() || "home.html";
   const page = pages[file];
@@ -37,6 +37,7 @@
     icon.setAttribute("aria-hidden", "true");
     const title = document.createElement("span");
     title.textContent = page[0];
+    if (page[2]) title.setAttribute("data-lang", page[2]);
     h1.append(icon, title);
     header.appendChild(h1);
     if (oldHeader) oldHeader.replaceWith(header);
