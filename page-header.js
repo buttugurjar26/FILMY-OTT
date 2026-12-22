@@ -17,7 +17,7 @@
     "watch-history.html": ["WATCH HISTORY", "fa-clock-rotate-left", "watchHistory"],
     "subscription.html": ["SUBSCRIPTION", "fa-crown", "subscription"],
     "notifications.html": ["NOTIFICATIONS", "fa-bell", "notifications"],
-    "movie-request.html": ["MOVIE REQUEST", "fa-clapperboard", "movieRequest"],
+    "movie-request.html": ["MOVIE REQUEST", "fa-film", "movieRequest"],
     "news.html": ["NEWS & UPDATES", "fa-newspaper", "newsUpdates"],
     "contact.html": ["CONTACT US", "fa-envelope", "contactUs"],
     "privacy.html": ["PRIVACY POLICY", "fa-shield-halved", "privacyPolicy"],
