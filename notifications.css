@@ -179,3 +179,7 @@ body {
     font-size: 18px !important;
     margin-top: 40px !important;
 }
+
+
+/* Font Awesome icons replacing notification emojis */
+.notification-message i, .notification-date i { display:inline-block; width:16px; margin-right:4px; color:#8B6508; font-size:12px; text-align:center; }
