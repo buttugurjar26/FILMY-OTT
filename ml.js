@@ -270,6 +270,24 @@ const ml = {
     contactUsDesc: "നിങ്ങൾക്ക് സഹായം ആവശ്യമുണ്ടെങ്കിൽ, എന്തെങ്കിലും ചോദിക്കാനുണ്ടെങ്കിൽ അല്ലെങ്കിൽ നിങ്ങളുടെ അഭിപ്രായം പങ്കിടാൻ ആഗ്രഹിക്കുന്നുവെങ്കിൽ, താഴെ നൽകിയിരിക്കുന്ന ഇമെയിൽ വിലാസത്തിലൂടെയോ Instagram വഴിയോ ഞങ്ങളെ എപ്പോൾ വേണമെങ്കിലും ബന്ധപ്പെടാം. കഴിയുന്നത്ര വേഗത്തിൽ മറുപടി നൽകാൻ ഞങ്ങൾ ശ്രമിക്കും.",
     email: "ഇമെയിൽ",
     instagram: "ഇൻസ്റ്റാഗ്രാം",
+    // Additional translations and missing language strings
+    myListEmpty: "എന്റെ പട്ടിക ശൂന്യമാണ്",
+    noNewsAvailable: "വാർത്തകളൊന്നും ലഭ്യമല്ല",
+    newsLoadFailed: "വാർത്തകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
+    watchAgain: "വീണ്ടും കാണുക",
+    noWatchHistory: "കാണൽ ചരിത്രമൊന്നും കണ്ടെത്തിയില്ല",
+    yourEntertainmentYourHappiness: "നിങ്ങളുടെ വിനോദം. നിങ്ങളുടെ സന്തോഷം.",
+    freeForeverPlan: "എന്നേക്കും സൗജന്യ പ്ലാൻ",
+    happinessShouldNeverComeWithASubscription: "സന്തോഷത്തിന് ഒരിക്കലും സബ്സ്ക്രിപ്ഷൻ ആവശ്യമാകരുത്! ❤️",
+    yourEntertainmentIsNowAbsolutelyFree: "ഇനി നിങ്ങളുടെ വിനോദം പൂർണ്ണമായും സൗജന്യം! 🎉",
+    forever: "/ എന്നേക്കും",
+    noSubscriptionFees: "സബ്സ്ക്രിപ്ഷൻ ഫീസ് ഇല്ല.",
+    noPaymentHassless: "പണമടയ്ക്കാനുള്ള ബുദ്ധിമുട്ടുകളില്ല.",
+    chooseYourFavouriteEntertainmentAndEnjoy: "നിങ്ങൾക്ക് ഇഷ്ടമുള്ള വിനോദം തിരഞ്ഞെടുത്ത് ആസ്വദിക്കൂ!",
+    freePlan: "സൗജന്യ പ്ലാൻ",
+    ourPromiseEntertainmentForEveryoneWithotAnyCost: "ഞങ്ങളുടെ വാഗ്ദാനം – എല്ലാവർക്കും യാതൊരു ചെലവുമില്ലാതെ വിനോദം!",
+    yourOwnEntertainmentFamily: "നിങ്ങളുടെ സ്വന്തം വിനോദ കുടുംബം.",
+    oneAppCountlessStoriesEndlessHappiness: "ഒരു ആപ്പ്, എണ്ണമറ്റ കഥകൾ, അനന്തമായ സന്തോഷം!",
 
 };
 
