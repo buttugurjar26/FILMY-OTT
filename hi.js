@@ -288,6 +288,13 @@ const hi = {
     email: "ईमेल",
     instagram: "इंस्टाग्राम",
 
+    // Movie rating reviews
+    ratingReviewPlaceholder: "अपनी समीक्षा लिखें (वैकल्पिक)...",
+    submitRatingReview: "रेटिंग और समीक्षा सेव करें",
+    ratingSaved: "आपकी रेटिंग और समीक्षा सेव हो गई है।",
+    noWrittenReviews: "अभी कोई लिखित समीक्षा नहीं है।",
+    userReviews: "यूज़र समीक्षाएँ",
+
 };
 
 export default hi;
