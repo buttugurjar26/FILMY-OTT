@@ -267,6 +267,24 @@ const ta = {
     contactUsDesc: "உதவி தேவைப்பட்டால், கேள்விகள் இருந்தால் அல்லது உங்கள் கருத்தைப் பகிர விரும்பினால், கீழே உள்ள மின்னஞ்சல் அல்லது Instagram மூலம் எங்களை எப்போது வேண்டுமானாலும் தொடர்பு கொள்ளலாம். விரைவில் பதிலளிக்க முயற்சிப்போம்.",
     email: "மின்னஞ்சல்",
     instagram: "Instagram",
+    // Additional translations and missing language strings
+    myListEmpty: "எனது பட்டியல் காலியாக உள்ளது",
+    noNewsAvailable: "செய்திகள் எதுவும் கிடைக்கவில்லை",
+    newsLoadFailed: "செய்திகளை ஏற்ற முடியவில்லை.",
+    watchAgain: "மீண்டும் பார்க்கவும்",
+    noWatchHistory: "பார்த்த வரலாறு எதுவும் இல்லை",
+    yourEntertainmentYourHappiness: "உங்கள் பொழுதுபோக்கு. உங்கள் மகிழ்ச்சி.",
+    freeForeverPlan: "என்றும் இலவசத் திட்டம்",
+    happinessShouldNeverComeWithASubscription: "மகிழ்ச்சிக்கு ஒருபோதும் சந்தா தேவையில்லை! ❤️",
+    yourEntertainmentIsNowAbsolutelyFree: "இப்போது உங்கள் பொழுதுபோக்கு முற்றிலும் இலவசம்! 🎉",
+    forever: "/ என்றென்றும்",
+    noSubscriptionFees: "சந்தா கட்டணம் இல்லை.",
+    noPaymentHassless: "கட்டணச் சிக்கல்கள் இல்லை.",
+    chooseYourFavouriteEntertainmentAndEnjoy: "உங்களுக்குப் பிடித்த பொழுதுபோக்கைத் தேர்ந்தெடுத்து மகிழுங்கள்!",
+    freePlan: "இலவசத் திட்டம்",
+    ourPromiseEntertainmentForEveryoneWithotAnyCost: "எங்கள் உறுதி – அனைவருக்கும் எந்தச் செலவும் இன்றி பொழுதுபோக்கு!",
+    yourOwnEntertainmentFamily: "உங்களுக்கான சொந்த பொழுதுபோக்குக் குடும்பம்.",
+    oneAppCountlessStoriesEndlessHappiness: "ஒரே செயலி, எண்ணற்ற கதைகள், முடிவில்லா மகிழ்ச்சி!",
 
 };
 
