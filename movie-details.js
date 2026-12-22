@@ -141,7 +141,7 @@ async function loadMovie() {
 
         // Show Coming Soon instead of Watch Movie for upcoming titles
         const watchBtn = document.getElementById("watchBtn");
-        if (watchBtn && movie.coming_soon === true) {
+        if (watchBtn && movie.coming_soon === true && movie.is_upcoming_movie === true) {
             watchBtn.disabled = true;
             watchBtn.classList.add("coming-soon-watch-button");
             watchBtn.innerHTML = '<i class="fa-solid fa-clock"></i><span>Coming Soon</span>';
@@ -634,7 +634,7 @@ function setupWatchButton() {
 
     watchBtn.addEventListener("click", function () {
 
-        if (window.currentMovie && window.currentMovie.coming_soon === true) return;
+        if (window.currentMovie && window.currentMovie.coming_soon === true && window.currentMovie.is_upcoming_movie === true) return;
 
         if (!checkAuth("watch full movie")) return;
 
