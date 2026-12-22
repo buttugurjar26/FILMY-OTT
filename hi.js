@@ -2,7 +2,7 @@ const hi = {
 
     // App
     appName: "FILMY OTT",
-    premiumEntertainment: "Premium Entertainment",
+    premiumEntertainment: "प्रीमियम मनोरंजन",
 
     // Navigation
     home: "होम",
@@ -277,7 +277,7 @@ const hi = {
     noSubscriptionFees: "कोई सब्सक्रिप्शन फीस नहीं।",
     noPaymentHassless: "पेमेंट का कोई झंझट नहीं।",
     chooseYourFavouriteEntertainmentAndEnjoy: "अपना पसंदीदा मनोरंजन चुनिए और आनंद लीजिए!",
-    freePlan: "FREE PLAN",
+    freePlan: "मुफ्त प्लान",
     ourPromiseEntertainmentForEveryoneWithotAnyCost: "हमारा वादा – मनोरंजन सबके लिए, बिना किसी कीमत के!",
     yourOwnEntertainmentFamily: "आपका अपना Entertainment परिवार।",
     oneAppCountlessStoriesEndlessHappiness: "एक ऐप, ढेरों कहानियाँ, अनगिनत खुशियाँ!",
