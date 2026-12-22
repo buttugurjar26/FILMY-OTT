@@ -2,7 +2,7 @@
 (() => {
   const themeLink = document.createElement("link");
   themeLink.rel = "stylesheet";
-  themeLink.href = "golden-theme.css?v=2";
+  themeLink.href = "golden-theme.css?v=20261222-2";
   document.head.appendChild(themeLink);
 
   const pages = {
