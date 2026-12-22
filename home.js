@@ -159,7 +159,8 @@ try {
             };
 
         })
-        .filter(Boolean);
+        .filter(Boolean)
+        .slice(0, 7);
 
     console.log("VALID HOME BANNERS:", validBanners);
 
@@ -238,7 +239,9 @@ try {
 
     bannerIndex = 0;
 
-    heroSlider.style.transform = "translateX(0%)";
+    // Reset to the first real slide; only rendered slides are used by autoplay.
+    heroSlider.style.transition = "transform 0.6s ease";
+    heroSlider.style.transform = "translate3d(0, 0, 0)";
 
 } catch (error) {
 
@@ -343,7 +346,7 @@ bannerTimer = setInterval(() => {
     bannerIndex = (bannerIndex + 1) % slides.length;
 
     heroSlider.style.transform =
-        `translateX(-${bannerIndex * 100}%)`;
+        `translate3d(-${bannerIndex * 100}%, 0, 0)`;
 
     const dots = document.querySelectorAll(".hero-dot");
 
