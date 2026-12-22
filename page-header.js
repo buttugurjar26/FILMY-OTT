@@ -35,6 +35,8 @@
     "reset-password.html": ["RESET PASSWORD", "fa-lock", "resetPassword"]
   };
   const file = location.pathname.split("/").pop() || "home.html";
+  // Keep authentication form pages clean without the shared page title header.
+  if (file === "forgot-password.html" || file === "signup.html") return;
   const page = pages[file];
   if (!page) return;
   const install = () => {
