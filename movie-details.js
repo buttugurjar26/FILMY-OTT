@@ -212,7 +212,8 @@ async function loadMovie() {
 
         updateLikeButtonUI();
         updateListButtonUI();
-        loadUserRating();
+        await loadUserRating();
+        await loadPublicMovieRatings();
 
     } catch (error) {
 
@@ -1185,78 +1186,144 @@ function setupShareButton() {
 
 // Rating
 
-function setupRating() {
-
-    const stars = document.querySelectorAll(".stars i");
-
-    const message = document.getElementById("ratingMessage");
-
-    stars.forEach(star => {
-
-        star.addEventListener("click", async function () {
-
-            if (!checkAuth("rate movies")) return;
-
-            const rate = Number(star.dataset.rate);
-
-            const userRatingKey = getRatingKey(movieId);
-
-            stars.forEach(item => {
-
-                item.classList.toggle(
-                    "active",
-                    Number(item.dataset.rate) <= rate
-                );
-
-            });
-
-            if (message) {
-
-                message.textContent =
-                    "You rated this movie " + rate + " out of 5.";
-
-            }
-
-            localStorage.setItem(userRatingKey, rate);
-
-            const queryId = !isNaN(movieId)
-                ? Number(movieId)
-                : movieId;
-
-            await supabase
-                .from("movies")
-                .update({ rating: rate })
-                .eq("id", queryId);
-
-        });
-
-    });
-
+async function getAuthenticatedUserId() {
+    try {
+        const { data, error } = await supabase.auth.getUser();
+        if (error) throw error;
+        return data?.user?.id || null;
+    } catch (error) {
+        console.error("Could not verify rating user:", error);
+        return null;
+    }
 }
 
-
-function loadUserRating() {
-
-    if (!isLoggedIn) return;
-
-    const savedUserRating =
-        localStorage.getItem(getRatingKey(movieId));
-
-    if (!savedUserRating) return;
-
-    const rateNum = Number(savedUserRating);
-
+function setupRating() {
     const stars = document.querySelectorAll(".stars i");
+    const message = document.getElementById("ratingMessage");
+    const reviewInput = document.getElementById("movieReviewInput");
+    const submitButton = document.getElementById("submitMovieRating");
 
     stars.forEach(star => {
-
-        star.classList.toggle(
-            "active",
-            Number(star.dataset.rate) <= rateNum
-        );
-
+        star.addEventListener("click", function () {
+            if (!checkAuth("rate movies")) return;
+            const rate = Number(star.dataset.rate);
+            stars.forEach(item => item.classList.toggle("active", Number(item.dataset.rate) <= rate));
+            if (message) message.textContent = "Selected rating: " + rate + " / 5";
+        });
     });
 
+    if (submitButton) {
+        submitButton.addEventListener("click", async function () {
+            if (!checkAuth("submit a movie rating")) return;
+            const selected = [...stars].filter(s => s.classList.contains("active"));
+            const rating = selected.length ? Math.max(...selected.map(s => Number(s.dataset.rate))) : 0;
+            const review = reviewInput ? reviewInput.value.trim() : "";
+            if (!rating) {
+                if (message) message.textContent = "Please select a star rating first.";
+                return;
+            }
+            const currentUserId = await getAuthenticatedUserId();
+            if (!currentUserId) {
+                if (message) message.textContent = "Please login again to submit your rating.";
+                return;
+            }
+            submitButton.disabled = true;
+            const originalText = submitButton.textContent;
+            submitButton.textContent = "Saving...";
+            try {
+                const { error } = await supabase.from("movie_ratings").upsert({
+                    movie_id: String(movieId),
+                    user_id: currentUserId,
+                    rating,
+                    review: review || null,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: "movie_id,user_id" });
+                if (error) throw error;
+                if (message) message.textContent = "Your rating and review have been saved.";
+                await loadUserRating();
+                await loadPublicMovieRatings();
+            } catch (error) {
+                console.error("Movie rating save error:", error);
+                if (message) message.textContent = "Rating could not be saved: " + error.message;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = originalText;
+            }
+        });
+    }
+}
+
+async function loadUserRating() {
+    if (!isLoggedIn) return;
+    const currentUserId = await getAuthenticatedUserId();
+    if (!currentUserId) return;
+    const { data, error } = await supabase
+        .from("movie_ratings")
+        .select("rating,review")
+        .eq("movie_id", String(movieId))
+        .eq("user_id", currentUserId)
+        .maybeSingle();
+    if (error) {
+        console.error("Load user movie rating error:", error);
+        return;
+    }
+    if (!data) return;
+    const rateNum = Number(data.rating || 0);
+    document.querySelectorAll(".stars i").forEach(star => {
+        star.classList.toggle("active", Number(star.dataset.rate) <= rateNum);
+    });
+    const reviewInput = document.getElementById("movieReviewInput");
+    if (reviewInput) reviewInput.value = data.review || "";
+    const message = document.getElementById("ratingMessage");
+    if (message) message.textContent = "Your rating: " + rateNum + " / 5";
+}
+
+async function loadPublicMovieRatings() {
+    const summary = document.getElementById("publicRatingSummary");
+    const reviewList = document.getElementById("movieReviewsList");
+    if (!summary) return;
+    const { data, error } = await supabase
+        .from("movie_ratings")
+        .select("rating,review,created_at")
+        .eq("movie_id", String(movieId))
+        .order("created_at", { ascending: false });
+    if (error) {
+        console.error("Load public movie ratings error:", error);
+        summary.textContent = "Public rating unavailable.";
+        return;
+    }
+    const rows = data || [];
+    const average = rows.length
+        ? rows.reduce((total, item) => total + Number(item.rating || 0), 0) / rows.length
+        : 0;
+    summary.textContent = rows.length
+        ? "Public Rating: " + average.toFixed(1) + " / 5 (" + rows.length + (rows.length === 1 ? " rating)" : " ratings)")
+        : "No movie rating found";
+    const movieRating = document.getElementById("movieRating");
+    if (movieRating) movieRating.innerHTML = '<i class="fa-solid fa-star movie-rating-icon"></i> ' + average.toFixed(1);
+    if (reviewList) {
+        const reviews = rows.filter(item => item.review && item.review.trim());
+        reviewList.replaceChildren();
+        if (!reviews.length) {
+            const empty = document.createElement("p");
+            empty.className = "movie-reviews-empty";
+            empty.textContent = "No written reviews yet.";
+            reviewList.appendChild(empty);
+        } else {
+            reviews.forEach(item => {
+                const card = document.createElement("article");
+                card.className = "movie-review-card";
+                const starsLine = document.createElement("strong");
+                starsLine.textContent = "★".repeat(Math.max(0, Math.min(5, Number(item.rating)))) + " (" + item.rating + "/5)";
+                const text = document.createElement("p");
+                text.textContent = item.review;
+                const date = document.createElement("small");
+                date.textContent = item.created_at ? new Date(item.created_at).toLocaleDateString() : "";
+                card.append(starsLine, text, date);
+                reviewList.appendChild(card);
+            });
+        }
+    }
 }
 
 // =========================================
