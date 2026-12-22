@@ -2,7 +2,7 @@ const te = {
 
     // App
     appName: "FILMY OTT",
-    premiumEntertainment: "Premium Entertainment",
+    premiumEntertainment: "ప్రీమియం వినోదం",
 
     // Navigation
     home: "హోమ్",
