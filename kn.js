@@ -264,6 +264,25 @@ const kn = {
     contactUsDesc: "ನಿಮಗೆ ಸಹಾಯ ಬೇಕಿದ್ದರೆ, ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ ಅಥವಾ ನಿಮ್ಮ ಅಭಿಪ್ರಾಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಬಯಸಿದರೆ, ಕೆಳಗಿನ ಇಮೇಲ್ ಅಥವಾ Instagram ಮೂಲಕ ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಬಹುದು. ಸಾಧ್ಯವಾದಷ್ಟು ಬೇಗ ಪ್ರತಿಕ್ರಿಯಿಸಲು ನಾವು ಪ್ರಯತ್ನಿಸುತ್ತೇವೆ.",
     email: "ಇಮೇಲ್",
     instagram: "Instagram",
+    // Additional translations and missing language strings
+    myListEmpty: "ನನ್ನ ಪಟ್ಟಿ ಖಾಲಿಯಾಗಿದೆ",
+    noNewsAvailable: "ಯಾವುದೇ ಸುದ್ದಿ ಲಭ್ಯವಿಲ್ಲ",
+    newsLoadFailed: "ಸುದ್ದಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    watchAgain: "ಮತ್ತೆ ವೀಕ್ಷಿಸಿ",
+    noWatchHistory: "ವೀಕ್ಷಣೆ ಇತಿಹಾಸ ಕಂಡುಬಂದಿಲ್ಲ",
+    adminLogin: "ನಿರ್ವಾಹಕರ ಲಾಗಿನ್",
+    yourEntertainmentYourHappiness: "ನಿಮ್ಮ ಮನರಂಜನೆ. ನಿಮ್ಮ ಸಂತೋಷ.",
+    freeForeverPlan: "ಶಾಶ್ವತ ಉಚಿತ ಯೋಜನೆ",
+    happinessShouldNeverComeWithASubscription: "ಸಂತೋಷಕ್ಕೆ ಎಂದಿಗೂ ಚಂದಾದಾರಿಕೆ ಅಗತ್ಯವಿರಬಾರದು! ❤️",
+    yourEntertainmentIsNowAbsolutelyFree: "ಈಗ ನಿಮ್ಮ ಮನರಂಜನೆ ಸಂಪೂರ್ಣ ಉಚಿತ! 🎉",
+    forever: "/ ಶಾಶ್ವತವಾಗಿ",
+    noSubscriptionFees: "ಚಂದಾದಾರಿಕೆ ಶುಲ್ಕವಿಲ್ಲ.",
+    noPaymentHassless: "ಪಾವತಿಯ ತೊಂದರೆಗಳಿಲ್ಲ.",
+    chooseYourFavouriteEntertainmentAndEnjoy: "ನಿಮ್ಮ ಮೆಚ್ಚಿನ ಮನರಂಜನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಆನಂದಿಸಿ!",
+    freePlan: "ಉಚಿತ ಯೋಜನೆ",
+    ourPromiseEntertainmentForEveryoneWithotAnyCost: "ನಮ್ಮ ಭರವಸೆ – ಎಲ್ಲರಿಗೂ ಯಾವುದೇ ವೆಚ್ಚವಿಲ್ಲದೆ ಮನರಂಜನೆ!",
+    yourOwnEntertainmentFamily: "ನಿಮ್ಮದೇ ಆದ ಮನರಂಜನಾ ಕುಟುಂಬ.",
+    oneAppCountlessStoriesEndlessHappiness: "ಒಂದು ಆಪ್, ಅಸಂಖ್ಯಾತ ಕಥೆಗಳು, ಅಂತ್ಯವಿಲ್ಲದ ಸಂತೋಷ!",
 
 };
 
