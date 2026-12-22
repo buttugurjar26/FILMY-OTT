@@ -28,7 +28,10 @@ try {
     displayMovies(
         "comingSoonMovies",
         allMovies
-            .filter(movie => movie.coming_soon === true)
+            .filter(movie =>
+                movie.coming_soon === true &&
+                movie.is_upcoming_movie === true
+            )
             .slice(0, 9)
     );
 
