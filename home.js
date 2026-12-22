@@ -49,9 +49,9 @@ try {
     );
 
     // MOST WATCHED
-    const mostWatched = [...allMovies].sort(
-        (a, b) => (Number(b.views) || 0) - (Number(a.views) || 0)
-    );
+    const mostWatched = allMovies
+        .filter(movie => movie.coming_soon !== true && (Number(movie.views) || 0) > 0)
+        .sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
 
     displayMovies(
         "mostWatchedMovies",
@@ -71,10 +71,11 @@ try {
     );
 
     // LATEST MOVIES
-    const latestMovies = [...allMovies].sort(
-        (a, b) =>
-            new Date(b.created_at) - new Date(a.created_at)
-    );
+    const latestMovies = allMovies
+        .filter(movie => movie.coming_soon !== true)
+        .sort((a, b) =>
+            new Date(b.created_at || 0) - new Date(a.created_at || 0)
+        );
 
     displayMovies(
         "latestMovies",
