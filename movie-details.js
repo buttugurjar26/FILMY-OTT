@@ -167,8 +167,13 @@ async function loadMovie() {
         if (year) year.textContent = movie.movieyear || "2026";
 
         const duration = document.getElementById("movieDuration");
+        const isUpcomingMovie = movie.coming_soon === true && movie.is_upcoming_movie === true;
 
-        if (duration) duration.textContent = movie.duration || "0h 0m";
+        if (duration) {
+            const runtimeText = (movie.duration || "").trim();
+            duration.textContent = runtimeText;
+            duration.style.display = (!isUpcomingMovie && runtimeText) ? "" : "none";
+        }
 
         const quality = document.getElementById("movieQuality");
 
