@@ -31,7 +31,7 @@ async function loadNews() {
             <h3>${item.title}</h3>
             <p>${item.description}</p>
             <span class="news-date">
-                📅 ${new Date(item.created_at).toLocaleDateString()}
+                📅 ${new Date(item.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
             </span>
         </div>
         `;
