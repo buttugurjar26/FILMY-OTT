@@ -489,6 +489,14 @@ function loadWistiaPlayer(mediaId) {
     player.style.width = "100%";
     player.style.height = "100%";
 
+    // Count only after Wistia confirms that playback has started.
+    player.addEventListener("play", () => {
+        if (window.currentMovie &&
+            window.currentMovie.is_upcoming_movie !== true) {
+            triggerViewCount();
+        }
+    }, { once: true });
+
     container.appendChild(player);
 
     if (!document.getElementById("wistia-player-script")) {
@@ -544,8 +552,6 @@ function playMovie(rawUrl) {
 
         loadWistiaPlayer(wistiaId);
 
-        triggerViewCount();
-
         return;
     }
 
@@ -576,8 +582,6 @@ function playMovie(rawUrl) {
         driveFrame.style.height = "auto";
         driveFrame.style.aspectRatio = "16 / 9";
         driveFrame.style.border = "none";
-
-        triggerViewCount();
 
         return;
     }
@@ -616,8 +620,6 @@ function playMovie(rawUrl) {
         );
 
         viooFrame.setAttribute("allowfullscreen", "");
-
-        triggerViewCount();
 
         return;
     }
@@ -676,7 +678,6 @@ function setupWatchButton() {
 async function triggerTrailerViewCount() {
     const viewCountElem = document.getElementById("viewCount");
     if (!movieId || !window.currentMovie ||
-        window.currentMovie.coming_soon !== true ||
         window.currentMovie.is_upcoming_movie !== true) return;
 
     // Keep trailer views separate from full-movie view cooldown.
@@ -712,7 +713,8 @@ async function triggerViewCount() {
 
     const viewCountElem = document.getElementById("viewCount");
 
-    if (!movieId) return;
+    if (!movieId || !window.currentMovie ||
+        window.currentMovie.is_upcoming_movie === true) return;
 
     const viewKey = getViewKey(movieId);
     const now = Date.now();
@@ -840,7 +842,6 @@ function setupTrailerButton() {
             video.dataset.trailerViewTracking = "true";
             video.addEventListener("play", function () {
                 if (window.currentMovie &&
-                    window.currentMovie.coming_soon === true &&
                     window.currentMovie.is_upcoming_movie === true) {
                     triggerTrailerViewCount();
                 }
