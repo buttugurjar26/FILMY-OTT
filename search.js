@@ -31,7 +31,8 @@ async function loadMovies() {
             throw error;
         }
 
-        allMovies = (data || []).filter(movie => movie.is_upcoming_movie !== true && movie.coming_soon !== true);
+        // Hide only records marked as Coming Soon by BOTH flags. A single incorrect flag must not hide a regular movie.
+        allMovies = (data || []).filter(movie => !(movie.is_upcoming_movie === true && movie.coming_soon === true));
         filterMovies();
     } catch (error) {
         console.log("Search Load Error:", error);
