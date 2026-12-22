@@ -286,6 +286,13 @@ const ta = {
     yourOwnEntertainmentFamily: "உங்களுக்கான சொந்த பொழுதுபோக்குக் குடும்பம்.",
     oneAppCountlessStoriesEndlessHappiness: "ஒரே செயலி, எண்ணற்ற கதைகள், முடிவில்லா மகிழ்ச்சி!",
 
+    // Movie rating reviews
+    ratingReviewPlaceholder: "உங்கள் மதிப்பாய்வை எழுதுங்கள் (விருப்பம்)...",
+    submitRatingReview: "மதிப்பீடு மற்றும் மதிப்பாய்வைச் சேமிக்கவும்",
+    ratingSaved: "உங்கள் மதிப்பீடும் மதிப்பாய்வும் சேமிக்கப்பட்டன.",
+    noWrittenReviews: "இன்னும் எழுதப்பட்ட மதிப்பாய்வுகள் இல்லை.",
+    userReviews: "பயனர் மதிப்பாய்வுகள்",
+
 };
 
 export default ta;
