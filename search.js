@@ -31,7 +31,7 @@ async function loadMovies() {
             throw error;
         }
 
-        allMovies = data || [];
+        allMovies = (data || []).filter(movie => movie.is_upcoming_movie !== true && movie.coming_soon !== true);
         filterMovies();
     } catch (error) {
         console.log("Search Load Error:", error);
