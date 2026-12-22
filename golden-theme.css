@@ -261,3 +261,14 @@ input:focus,textarea:focus,select:focus {
   text-align:center !important;
 }
 .version-card li { align-items:flex-start !important; }
+
+
+/* LOGIN PAGE: NO HEADER, FULL VIEWPORT LAYOUT */
+body:has(.login) {
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+.login {
+  min-height:100vh !important;
+  padding-top:28px !important;
+}
