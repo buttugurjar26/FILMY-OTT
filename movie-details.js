@@ -1554,33 +1554,64 @@ function setupDetailsTabs() {
 async function loadRelatedMovies(category) {
 
     const container = document.getElementById("relatedMovies");
-
-    if (!container || !category) return;
+    const section = document.querySelector(".related-movies");
+    if (!container) return;
 
     try {
+        const queryId = !isNaN(movieId) ? Number(movieId) : movieId;
 
-        const queryId = !isNaN(movieId)
-            ? Number(movieId)
-            : movieId;
-
-        const { data } = await supabase
+        // Load available movies, then prioritize same-category titles.
+        const { data, error } = await supabase
             .from("movies")
-            .select("id,title,poster_url")
-            .eq("category", category)
+            .select("id,title,poster_url,category")
             .neq("id", queryId);
 
-        allRelatedMovies = data || [];
+        if (error) throw error;
 
+        const availableMovies = data || [];
+        const currentTitle = String(window.currentMovie?.title || "").toLowerCase()
+            .replace(/[^a-z0-9\\s]/g, " ")
+            .split(/\\s+/).filter(word => word.length > 2);
+
+        const sameCategory = availableMovies.filter(movie =>
+            category && String(movie.category || "").toLowerCase() === String(category).toLowerCase()
+        );
+
+        // If the category has fewer than 9 movies, fill remaining slots
+        // with titles sharing meaningful words with the current movie title.
+        const selectedIds = new Set(sameCategory.map(movie => String(movie.id)));
+        const similarTitles = availableMovies
+            .filter(movie => !selectedIds.has(String(movie.id)))
+            .map(movie => {
+                const titleWords = String(movie.title || "").toLowerCase()
+                    .replace(/[^a-z0-9\\s]/g, " ")
+                    .split(/\\s+/).filter(word => word.length > 2);
+                const score = titleWords.filter(word => currentTitle.includes(word)).length;
+                return { movie, score };
+            })
+            .filter(item => item.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .map(item => item.movie);
+
+        allRelatedMovies = [...sameCategory, ...similarTitles];
+        isViewMoreExpanded = false;
+
+        if (section) section.style.display = allRelatedMovies.length ? "" : "none";
         renderRelatedMovies();
 
-    } catch (e) {}
-
+    } catch (error) {
+        console.error("Related Movies Load Error:", error);
+        allRelatedMovies = [];
+        if (section) section.style.display = "none";
+    }
 }
 
 
 function renderRelatedMovies() {
 
     const container = document.getElementById("relatedMovies");
+    const viewMoreContainer = document.querySelector(".view-more-container");
+    const viewMoreBtn = document.getElementById("viewMoreBtn");
 
     if (!container) return;
 
@@ -1589,19 +1620,19 @@ function renderRelatedMovies() {
         : allRelatedMovies.slice(0, 9);
 
     container.innerHTML = moviesToShow.map(m => `
-
         <div class="movie-card" onclick="openMovie('${m.id}')">
-
-            <img
-            src="${m.poster_url || 'logo-192.png'}"
-            alt="${m.title}">
-
-            <h3>${m.title}</h3>
-
+            <img src="${m.poster_url || 'logo-192.png'}" alt="${m.title || 'Movie'}">
+            <h3>${m.title || 'Untitled Movie'}</h3>
         </div>
-
     `).join("");
 
+    if (viewMoreContainer) {
+        viewMoreContainer.style.display =
+            (!isViewMoreExpanded && allRelatedMovies.length > 9) ? "flex" : "none";
+    }
+    if (viewMoreBtn) {
+        viewMoreBtn.textContent = isViewMoreExpanded ? "Show Less" : "View More →";
+    }
 }
 
 
@@ -1609,23 +1640,15 @@ function renderRelatedMovies() {
 
 function setupViewMoreButton() {
 
-    const viewMoreBtn =
-        document.getElementById("viewMoreBtn");
+    const viewMoreBtn = document.getElementById("viewMoreBtn");
+    if (!viewMoreBtn) return;
 
-    if (viewMoreBtn) {
-
-        viewMoreBtn.addEventListener("click", () => {
-
-            isViewMoreExpanded = true;
-
-            renderRelatedMovies();
-
-        });
-
-    }
+    viewMoreBtn.addEventListener("click", () => {
+        isViewMoreExpanded = !isViewMoreExpanded;
+        renderRelatedMovies();
+    });
 
 }
-
 
 // Open Movie
 
