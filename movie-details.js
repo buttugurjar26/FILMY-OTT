@@ -670,6 +670,44 @@ function setupWatchButton() {
 // VIEWS - ONE VIEW PER USER EVERY 48 HOURS
 // =========================================
 
+// =========================================
+// COMING SOON TRAILER VIEWS - COUNT ON REAL PLAY
+// =========================================
+async function triggerTrailerViewCount() {
+    const viewCountElem = document.getElementById("viewCount");
+    if (!movieId || !window.currentMovie ||
+        window.currentMovie.coming_soon !== true ||
+        window.currentMovie.is_upcoming_movie !== true) return;
+
+    // Keep trailer views separate from full-movie view cooldown.
+    const viewKey = `filmy_ott_trailer_view_${userId}_${movieId}`;
+    const now = Date.now();
+    const lastView = Number(localStorage.getItem(viewKey) || 0);
+    const fortyEightHours = 48 * 60 * 60 * 1000;
+    if (lastView && now - lastView < fortyEightHours) return;
+
+    const pendingKey = viewKey + "_pending";
+    if (localStorage.getItem(pendingKey) === "true") return;
+    localStorage.setItem(pendingKey, "true");
+
+    try {
+        const queryId = !isNaN(movieId) ? Number(movieId) : movieId;
+        const { data, error } = await supabase.rpc("increment_views", {
+            movie_id_param: String(queryId)
+        });
+        if (error) throw error;
+
+        localStorage.setItem(viewKey, String(now));
+        if (data !== null && data !== undefined && viewCountElem) {
+            viewCountElem.textContent = Number(data).toLocaleString();
+        }
+    } catch (err) {
+        console.error("Trailer view count error:", err);
+    } finally {
+        localStorage.removeItem(pendingKey);
+    }
+}
+
 async function triggerViewCount() {
 
     const viewCountElem = document.getElementById("viewCount");
@@ -797,6 +835,18 @@ function setupTrailerButton() {
 
         const videoSource = document.getElementById("videoSource");
 
+        // Count a Coming Soon trailer view only when the video actually starts.
+        if (video && video.dataset.trailerViewTracking !== "true") {
+            video.dataset.trailerViewTracking = "true";
+            video.addEventListener("play", function () {
+                if (window.currentMovie &&
+                    window.currentMovie.coming_soon === true &&
+                    window.currentMovie.is_upcoming_movie === true) {
+                    triggerTrailerViewCount();
+                }
+            });
+        }
+
         if (video && videoSource && poster) {
 
             const driveFrame =
@@ -858,7 +908,7 @@ function setupTrailerButton() {
 
             video.play()
                 .then(() => {
-                    // Trailer views will not be counted
+                    // View is counted by the actual video play event above.
                 })
                 .catch(err => {
                     console.log("Autoplay Error:", err);
