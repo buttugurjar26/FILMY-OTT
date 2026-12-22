@@ -21,6 +21,8 @@ async function loadNews() {
     if (!data || data.length === 0) {
         newsList.innerHTML = '<p data-lang="noNewsAvailable">No News Available</p>';
         applyLanguage();
+        const emptyNews = newsList.querySelector("[data-lang='noNewsAvailable']");
+        if (emptyNews && localStorage.getItem("language") === "hi") emptyNews.textContent = "कोई समाचार उपलब्ध नहीं है";
         return;
     }
 
