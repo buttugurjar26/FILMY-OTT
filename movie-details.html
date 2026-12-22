@@ -162,6 +162,11 @@
                 <i class="fa-solid fa-star" data-rate="5"></i>
             </div>
             <p id="ratingMessage" data-lang="tapToRate">Tap a star to give rating</p>
+            <p id="publicRatingSummary" class="public-rating-summary">No movie rating found</p>
+            <textarea id="movieReviewInput" class="movie-review-input" rows="4" placeholder="Write your review (optional)..."></textarea>
+            <button type="button" id="submitMovieRating" class="movie-rating-submit">Save Rating & Review</button>
+            <h3 class="movie-reviews-heading">User Reviews</h3>
+            <div id="movieReviewsList" class="movie-reviews-list"></div>
         </div>
 
         <!-- TAB CONTENT: COMMENTS -->
@@ -219,7 +224,7 @@
     </nav>
 
     <!-- SCRIPT -->
-    <script type="module" src="movie-details.js?v=20261223-3"></script>
+    <script type="module" src="movie-details.js?v=20261223-rating1"></script>
     <script src="page-header.js?v=1"></script>
 </body>
 </html>
