@@ -23,6 +23,8 @@ async function loadMyList() {
             </div>
         `;
         applyLanguage();
+        const emptyLabel = container.querySelector("[data-lang='myListEmpty']");
+        if (emptyLabel && localStorage.getItem("language") === "hi") emptyLabel.textContent = "मेरी सूची खाली है";
         return;
     }
 
@@ -64,6 +66,9 @@ async function loadMyList() {
                     </h2>
                 </div>
             `;
+            applyLanguage();
+            const emptyLabel = container.querySelector("[data-lang='myListEmpty']");
+            if (emptyLabel && localStorage.getItem("language") === "hi") emptyLabel.textContent = "मेरी सूची खाली है";
         } else {
             container.innerHTML = moviesHTML;
         }
