@@ -288,7 +288,7 @@ container.className = "home-scroll";
 if (!movies || movies.length === 0) {
 
     container.innerHTML = `
-        <p class="empty-text">No Movies Found</p>
+        <p class="empty-text" data-lang="noMovies">No Movies Found</p>
     `;
 
     return;
