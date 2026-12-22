@@ -1,1 +1,8 @@
 @import url("login.css");
+
+/* Authentication pages: completely hide the shared top header. */
+body.auth-no-header > header,
+body.auth-no-header .header,
+body.auth-no-header .page-title-header {
+  display: none !important;
+}
