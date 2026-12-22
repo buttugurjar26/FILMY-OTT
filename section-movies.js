@@ -15,8 +15,8 @@ const sectionConfig = {
     sort: (a,b) => (a.title || "").localeCompare(b.title || "", undefined, {sensitivity:"base"})
   },
   "most-watched.html": {
-    filter: m => m.coming_soon !== true && (Number(m.views) || 0) > 0,
-    sort: (a,b) => (Number(b.views)||0) - (Number(a.views)||0)
+    filter: m => (Number(String(m.views ?? 0).replace(/,/g, "")) || 0) > 0,
+    sort: (a,b) => (Number(String(b.views ?? 0).replace(/,/g, "")) || 0) - (Number(String(a.views ?? 0).replace(/,/g, "")) || 0)
   },
   "top-rated.html": {
     filter: m => m.rating && Number(m.rating) > 0,
