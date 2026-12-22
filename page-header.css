@@ -1,4 +1,7 @@
 /* FILMY OTT - SHARED PAGE HEADER (MATCHES ADMIN APP) */
+/* Hide the legacy header before JavaScript replaces it, preventing refresh flash. */
+body > header.header { visibility:hidden !important; }
+body > header.page-title-header { visibility:visible !important; }
 .page-title-header {
   width: 100%;
   min-height: 85px;
