@@ -18,10 +18,11 @@ async function loadMyList() {
         container.innerHTML = `
             <div class="empty-list" style="grid-column: 1 / -1; width: 100%;">
                 <h2 style="text-align:center; color:#5b3500; font-size:16px;">
-                    <i class="fa-regular fa-bookmark empty-list-icon" aria-hidden="true"></i><span>My List Is Empty</span>
+                    <i class="fa-regular fa-bookmark empty-list-icon" aria-hidden="true"></i><span data-lang="myListEmpty">My List Is Empty</span>
                 </h2>
             </div>
         `;
+        applyLanguage();
         return;
     }
 
@@ -59,7 +60,7 @@ async function loadMyList() {
             container.innerHTML = `
                 <div class="empty-list" style="grid-column: 1 / -1; width: 100%;">
                     <h2 style="text-align:center; color:#5b3500; font-size:16px;">
-                        <i class="fa-regular fa-bookmark empty-list-icon" aria-hidden="true"></i><span>My List Is Empty</span>
+                        <i class="fa-regular fa-bookmark empty-list-icon" aria-hidden="true"></i><span data-lang="myListEmpty">My List Is Empty</span>
                     </h2>
                 </div>
             `;
