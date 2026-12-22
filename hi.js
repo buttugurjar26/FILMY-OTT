@@ -9,6 +9,9 @@ const hi = {
     movies: "फिल्में",
     search: "खोजें",
     myList: "मेरी सूची",
+    myListEmpty: "मेरी सूची खाली है",
+    noNewsAvailable: "कोई समाचार उपलब्ध नहीं है",
+    newsLoadFailed: "समाचार लोड नहीं हो सके।",
     settings: "सेटिंग्स",
 
     // Home
