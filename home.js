@@ -32,7 +32,8 @@ try {
                 movie.coming_soon === true &&
                 movie.is_upcoming_movie === true
             )
-            .slice(0, 9)
+            .sort((a, b) => (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" }))
+            .slice(0, 20)
     );
 
     // FEATURED
@@ -40,7 +41,8 @@ try {
         "featuredMovies",
         allMovies
             .filter(movie => movie.featured === true)
-            .slice(0, 9)
+            .sort((a, b) => (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" }))
+            .slice(0, 20)
     );
 
     // TRENDING
@@ -48,7 +50,8 @@ try {
         "trendingMovies",
         allMovies
             .filter(movie => movie.trending === true)
-            .slice(0, 9)
+            .sort((a, b) => (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" }))
+            .slice(0, 20)
     );
 
     // MOST WATCHED
@@ -58,7 +61,7 @@ try {
 
     displayMovies(
         "mostWatchedMovies",
-        mostWatched.slice(0, 9)
+        mostWatched.slice(0, 20)
     );
 
     // TOP RATED
@@ -70,7 +73,7 @@ try {
 
     displayMovies(
         "topRatedMovies",
-        topRated.slice(0, 9)
+        topRated.slice(0, 20)
     );
 
     // LATEST MOVIES
@@ -82,7 +85,7 @@ try {
 
     displayMovies(
         "latestMovies",
-        latestMovies.slice(0, 9)
+        latestMovies.slice(0, 20)
     );
 
 } catch (error) {
@@ -278,7 +281,7 @@ if (!movies || movies.length === 0) {
     return;
 }
 
-movies.slice(0, 9).forEach(movie => {
+movies.slice(0, 20).forEach(movie => {
 
     const card = document.createElement("div");
 
