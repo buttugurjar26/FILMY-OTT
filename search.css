@@ -251,3 +251,8 @@
     margin-right: 5px;
     vertical-align: middle;
 }
+
+
+/* Monochrome category icons */
+.category-scroll button i { color: #5B3500 !important; margin-right: 5px; }
+.category-scroll button.active i { color: #FFFDF8 !important; }
