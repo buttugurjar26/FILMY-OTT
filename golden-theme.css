@@ -272,3 +272,84 @@ body:has(.login) {
   min-height:100vh !important;
   padding-top:28px !important;
 }
+
+
+/* SETTINGS + CONTACT: MATCH ADMIN GOLD MAIN-PANEL DESIGN */
+.settings {
+  width:100% !important;
+  max-width:1100px !important;
+  margin:0 auto !important;
+  padding:22px 4% 100px !important;
+  box-sizing:border-box !important;
+}
+.settings .item {
+  width:100% !important;
+  min-height:58px !important;
+  margin:0 0 15px !important;
+  padding:16px 20px !important;
+  border-radius:16px !important;
+  background:linear-gradient(180deg,#FFD54F 0%,#FFC107 50%,#E5A900 100%) !important;
+  border:1.5px solid #8B6508 !important;
+  box-shadow:0 5px 15px rgba(91,53,0,.20) !important;
+  color:#5B3500 !important;
+}
+.settings .setting-left,
+.settings .setting-left span,
+.settings .setting-left i,
+.settings .item > i,
+.settings .setting-value {
+  color:#5B3500 !important;
+}
+.settings .custom-select-btn {
+  background:#FFF8DC !important;
+  border:1.5px solid #8B6508 !important;
+  color:#5B3500 !important;
+}
+.settings .about-box {
+  width:100% !important;
+  margin:20px auto 0 !important;
+  padding:20px !important;
+  border-radius:18px !important;
+}
+.contact-section {
+  display:block !important;
+  width:92% !important;
+  max-width:1100px !important;
+  margin:25px auto !important;
+  padding:22px !important;
+  box-sizing:border-box !important;
+  border-radius:18px !important;
+  background:linear-gradient(180deg,#FFD54F 0%,#FFC107 50%,#E5A900 100%) !important;
+  border:1.5px solid #8B6508 !important;
+  box-shadow:0 5px 15px rgba(91,53,0,.20) !important;
+}
+.contact-section p {
+  color:#4E342E !important;
+  line-height:1.6 !important;
+}
+.contact-section .contact-details,
+.contact-section .contact-item {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.contact-section .contact-item {
+  display:flex !important;
+  align-items:center !important;
+  gap:15px !important;
+  padding:16px 4px !important;
+  border-bottom:1px solid rgba(91,53,0,.25) !important;
+}
+.contact-section .contact-item:last-child {
+  border-bottom:0 !important;
+}
+.contact-section .contact-item i,
+.contact-section .contact-item h3,
+.contact-section .contact-item a {
+  color:#4E342E !important;
+}
+@media(max-width:600px) {
+  .settings { padding:18px 4% 100px !important; }
+  .settings .item { padding:15px 14px !important; }
+  .contact-section { width:92% !important; padding:18px 15px !important; }
+}
