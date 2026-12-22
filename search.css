@@ -242,3 +242,12 @@
         font-size: 9px !important;
     }
 }
+
+
+/* GOLDEN THEME SEARCH RESULTS HEADING ICON */
+.movies h2 .section-heading-icon {
+    color: #5B3500 !important;
+    font-size: 18px !important;
+    margin-right: 5px;
+    vertical-align: middle;
+}
