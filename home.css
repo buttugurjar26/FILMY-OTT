@@ -564,7 +564,8 @@ color: #FFFDF8 !important;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    touch-action: pan-x;
+    /* Allow both vertical page scrolling and horizontal movie-row swiping. */
+    touch-action: pan-x pan-y;
 }
 
 .movies .home-scroll::-webkit-scrollbar {
