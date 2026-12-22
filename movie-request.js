@@ -44,7 +44,7 @@ try {
 
     if (button) {
         button.disabled = true;
-        button.innerHTML = "⌛ Sending...";
+        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
     }
 
     const { error } = await supabase
@@ -78,7 +78,7 @@ try {
 } finally {
     if (button) {
         button.disabled = false;
-        button.innerHTML = `🎬 <span data-lang="sendRequest">Send Request</span>`;
+        button.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span data-lang="sendRequest">Send Request</span>';
 
         if (typeof applyLanguage === "function") {
             applyLanguage();
