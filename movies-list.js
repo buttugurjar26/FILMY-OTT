@@ -75,7 +75,8 @@ async function loadMovies() {
         }
 
         // Hide only records marked as Coming Soon by BOTH flags. A single incorrect flag must not hide a regular movie.
-        allMovies = (data || []).filter(movie => !(movie.is_upcoming_movie === true && movie.coming_soon === true));
+        // Regular Add Movie records have a category; Coming Soon records have category null/blank.
+        allMovies = (data || []).filter(movie => movie.category !== null && movie.category !== undefined && String(movie.category).trim() !== "");
         displayMovies(getFilteredMovies());
     } catch (error) {
         console.error("MOVIE LOAD ERROR:", error);
