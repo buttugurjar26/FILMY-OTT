@@ -1,5 +1,10 @@
-/* Shared Admin-style page title header for FILMY OTT User App */
+/* Shared Admin-style page title header and global golden theme for FILMY OTT User App */
 (() => {
+  const themeLink = document.createElement("link");
+  themeLink.rel = "stylesheet";
+  themeLink.href = "golden-theme.css?v=2";
+  document.head.appendChild(themeLink);
+
   const pages = {
     "home.html": ["HOME", "fa-house", "home"],
     "movie-details.html": ["MOVIE DETAILS", "fa-circle-info", "movieDetails"],
