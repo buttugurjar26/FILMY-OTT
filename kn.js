@@ -284,6 +284,13 @@ const kn = {
     yourOwnEntertainmentFamily: "ನಿಮ್ಮದೇ ಆದ ಮನರಂಜನಾ ಕುಟುಂಬ.",
     oneAppCountlessStoriesEndlessHappiness: "ಒಂದು ಆಪ್, ಅಸಂಖ್ಯಾತ ಕಥೆಗಳು, ಅಂತ್ಯವಿಲ್ಲದ ಸಂತೋಷ!",
 
+    // Movie rating reviews
+    ratingReviewPlaceholder: "ನಿಮ್ಮ ವಿಮರ್ಶೆಯನ್ನು ಬರೆಯಿರಿ (ಐಚ್ಛಿಕ)...",
+    submitRatingReview: "ರೇಟಿಂಗ್ ಮತ್ತು ವಿಮರ್ಶೆ ಉಳಿಸಿ",
+    ratingSaved: "ನಿಮ್ಮ ರೇಟಿಂಗ್ ಮತ್ತು ವಿಮರ್ಶೆ ಉಳಿಸಲಾಗಿದೆ.",
+    noWrittenReviews: "ಇನ್ನೂ ಲಿಖಿತ ವಿಮರ್ಶೆಗಳಿಲ್ಲ.",
+    userReviews: "ಬಳಕೆದಾರರ ವಿಮರ್ಶೆಗಳು",
+
 };
 
 export default kn;
