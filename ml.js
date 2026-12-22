@@ -289,6 +289,13 @@ const ml = {
     yourOwnEntertainmentFamily: "നിങ്ങളുടെ സ്വന്തം വിനോദ കുടുംബം.",
     oneAppCountlessStoriesEndlessHappiness: "ഒരു ആപ്പ്, എണ്ണമറ്റ കഥകൾ, അനന്തമായ സന്തോഷം!",
 
+    // Movie rating reviews
+    ratingReviewPlaceholder: "നിങ്ങളുടെ അവലോകനം എഴുതുക (ഐച്ഛികം)...",
+    submitRatingReview: "റേറ്റിംഗും അവലോകനവും സംരക്ഷിക്കുക",
+    ratingSaved: "നിങ്ങളുടെ റേറ്റിംഗും അവലോകനവും സംരക്ഷിച്ചു.",
+    noWrittenReviews: "ഇതുവരെ എഴുതിയ അവലോകനങ്ങളില്ല.",
+    userReviews: "ഉപയോക്തൃ അവലോകനങ്ങൾ",
+
 };
 
 export default ml;
