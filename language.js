@@ -9,88 +9,42 @@ import ml from "./ml.js";
 import ta from "./ta.js";
 import te from "./te.js";
 
-const languages = {
+const languages = { en, hi, kn, ml, ta, te };
 
-    en: en,
-    hi: hi,
-    kn: kn,
-    ml: ml,
-    ta: ta,
-    te: te
-
-};
-
-
-// DEFAULT LANGUAGE
-
-let currentLanguage =
-    localStorage.getItem("language") || "en";
-
-
-// CHANGE LANGUAGE
-
-export function changeLanguage(lang){
-
-    if(languages[lang]){
-
-        localStorage.setItem("language", lang);
-
-        currentLanguage = lang;
-
-        applyLanguage();
-
-    }
-
+function getCurrentLanguage() {
+    const saved = localStorage.getItem("language") || "en";
+    return languages[saved] ? saved : "en";
 }
 
+let currentLanguage = getCurrentLanguage();
 
-// GET TEXT
-
-export function t(key){
-
-    return languages[currentLanguage]?.[key] || key;
-
+export function changeLanguage(lang) {
+    if (!languages[lang]) return;
+    localStorage.setItem("language", lang);
+    currentLanguage = lang;
+    applyLanguage();
 }
 
+export function t(key) {
+    currentLanguage = getCurrentLanguage();
+    return languages[currentLanguage]?.[key] || languages.en?.[key] || key;
+}
 
-// APPLY LANGUAGE
+export function applyLanguage() {
+    // Always read the saved language again before translating.
+    currentLanguage = getCurrentLanguage();
+    document.documentElement.lang = currentLanguage;
 
-export function applyLanguage(){
+    document.querySelectorAll("[data-lang]").forEach(element => {
+        const key = element.getAttribute("data-lang");
+        const translated = t(key);
 
-    document.querySelectorAll("[data-lang]")
-    .forEach(element => {
-
-        const key =
-            element.getAttribute("data-lang");
-
-        if(element.tagName === "INPUT"){
-
-            element.placeholder = t(key);
-
+        if (element.tagName === "INPUT" || element.tagName === "TEXTAREA") {
+            element.placeholder = translated;
+        } else {
+            element.textContent = translated;
         }
-        else if(element.tagName === "TEXTAREA"){
-
-            element.placeholder = t(key);
-
-        }
-        else{
-
-            element.innerHTML = t(key);
-
-        }
-
     });
-
 }
 
-
-// AUTO LOAD
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        applyLanguage();
-
-    }
-);
+document.addEventListener("DOMContentLoaded", applyLanguage);
