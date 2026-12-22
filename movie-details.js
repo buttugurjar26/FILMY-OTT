@@ -148,8 +148,19 @@ async function loadMovie() {
 
         const poster = document.getElementById("moviePoster");
 
-        if (poster && movie.poster_url) {
-            poster.src = movie.poster_url;
+        if (poster) {
+            poster.classList.remove("poster-loaded");
+            poster.onload = () => poster.classList.add("poster-loaded");
+            poster.onerror = () => poster.classList.remove("poster-loaded");
+
+            if (movie.poster_url) {
+                poster.src = movie.poster_url;
+                if (poster.complete && poster.naturalWidth > 0) {
+                    poster.classList.add("poster-loaded");
+                }
+            } else {
+                poster.removeAttribute("src");
+            }
         }
 
         const title = document.getElementById("movieName");
