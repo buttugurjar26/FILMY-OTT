@@ -286,6 +286,13 @@ const te = {
     yourOwnEntertainmentFamily: "మీ స్వంత వినోద కుటుంబం.",
     oneAppCountlessStoriesEndlessHappiness: "ఒక యాప్, లెక్కలేనన్ని కథలు, అంతులేని ఆనందం!",
 
+    // Movie rating reviews
+    ratingReviewPlaceholder: "మీ సమీక్షను వ్రాయండి (ఐచ్ఛికం)...",
+    submitRatingReview: "రేటింగ్ మరియు సమీక్షను సేవ్ చేయండి",
+    ratingSaved: "మీ రేటింగ్ మరియు సమీక్ష సేవ్ చేయబడ్డాయి.",
+    noWrittenReviews: "ఇంకా వ్రాతపూర్వక సమీక్షలు లేవు.",
+    userReviews: "వినియోగదారుల సమీక్షలు",
+
 };
 
 export default te;
