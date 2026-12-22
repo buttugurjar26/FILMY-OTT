@@ -287,6 +287,13 @@ oneAppCountlessStoriesEndlessHappiness: "One App, Countless Stories, Endless Hap
     email: "Email",
     instagram: "Instagram",
 
+    // Movie rating reviews
+    ratingReviewPlaceholder: "Write your review (optional)...",
+    submitRatingReview: "Save Rating & Review",
+    ratingSaved: "Your rating and review have been saved.",
+    noWrittenReviews: "No written reviews yet.",
+    userReviews: "User Reviews",
+
 };
 
 export default en;
