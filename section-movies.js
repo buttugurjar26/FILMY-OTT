@@ -35,6 +35,7 @@ function renderMovies(movies) {
   container.innerHTML = "";
   if (!movies.length) {
     if (empty) empty.style.display = "block";
+    applyLanguage();
     return;
   }
   if (empty) empty.style.display = "none";
