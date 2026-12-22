@@ -6,7 +6,6 @@ import { applyLanguage } from "./language.js";
 // =========================================
 
 let allRelatedMovies = [];
-let isViewMoreExpanded = false;
 
 // =========================================
 // SAVE WATCH HISTORY
@@ -99,7 +98,6 @@ document.addEventListener("DOMContentLoaded", async function () {
     setupRating();
     setupComments();
     setupDetailsTabs();
-    setupViewMoreButton();
 
     listenToRealtimeViews();
 
@@ -1594,7 +1592,6 @@ async function loadRelatedMovies(category) {
             .map(item => item.movie);
 
         allRelatedMovies = [...sameCategory, ...similarTitles];
-        isViewMoreExpanded = false;
 
         if (section) section.style.display = allRelatedMovies.length ? "" : "none";
         renderRelatedMovies();
@@ -1610,14 +1607,11 @@ async function loadRelatedMovies(category) {
 function renderRelatedMovies() {
 
     const container = document.getElementById("relatedMovies");
-    const viewMoreContainer = document.querySelector(".view-more-container");
-    const viewMoreBtn = document.getElementById("viewMoreBtn");
 
     if (!container) return;
 
-    const moviesToShow = isViewMoreExpanded
-        ? allRelatedMovies
-        : allRelatedMovies.slice(0, 9);
+    // Show a maximum of 15 related movies in a fixed 3-column grid.
+    const moviesToShow = allRelatedMovies.slice(0, 15);
 
     container.innerHTML = moviesToShow.map(m => `
         <div class="movie-card" onclick="openMovie('${m.id}')">
@@ -1625,30 +1619,8 @@ function renderRelatedMovies() {
             <h3>${m.title || 'Untitled Movie'}</h3>
         </div>
     `).join("");
-
-    if (viewMoreContainer) {
-        viewMoreContainer.style.display =
-            (!isViewMoreExpanded && allRelatedMovies.length > 9) ? "flex" : "none";
-    }
-    if (viewMoreBtn) {
-        viewMoreBtn.textContent = isViewMoreExpanded ? "Show Less" : "View More →";
-    }
 }
 
-
-// View More Button
-
-function setupViewMoreButton() {
-
-    const viewMoreBtn = document.getElementById("viewMoreBtn");
-    if (!viewMoreBtn) return;
-
-    viewMoreBtn.addEventListener("click", () => {
-        isViewMoreExpanded = !isViewMoreExpanded;
-        renderRelatedMovies();
-    });
-
-}
 
 // Open Movie
 
