@@ -267,6 +267,24 @@ const te = {
     contactUsDesc: "మీకు సహాయం కావాలన్నా, ప్రశ్న ఉన్నా లేదా మీ అభిప్రాయాన్ని పంచుకోవాలన్నా, దిగువ ఉన్న ఇమెయిల్ లేదా Instagram ద్వారా ఎప్పుడైనా మమ్మల్ని సంప్రదించవచ్చు. వీలైనంత త్వరగా స్పందించడానికి మేము ప్రయత్నిస్తాము.",
     email: "ఇమెయిల్",
     instagram: "ఇన్‌స్టాగ్రామ్",
+    // Additional translations and missing language strings
+    myListEmpty: "నా జాబితా ఖాళీగా ఉంది",
+    noNewsAvailable: "వార్తలు ఏవీ అందుబాటులో లేవు",
+    newsLoadFailed: "వార్తలను లోడ్ చేయడం సాధ్యం కాలేదు.",
+    watchAgain: "మళ్లీ చూడండి",
+    noWatchHistory: "వీక్షణ చరిత్ర ఏదీ కనుగొనబడలేదు",
+    yourEntertainmentYourHappiness: "మీ వినోదం. మీ ఆనందం.",
+    freeForeverPlan: "ఎప్పటికీ ఉచిత ప్లాన్",
+    happinessShouldNeverComeWithASubscription: "ఆనందానికి ఎప్పుడూ సబ్‌స్క్రిప్షన్ అవసరం ఉండకూడదు! ❤️",
+    yourEntertainmentIsNowAbsolutelyFree: "ఇప్పుడు మీ వినోదం పూర్తిగా ఉచితం! 🎉",
+    forever: "/ ఎప్పటికీ",
+    noSubscriptionFees: "సబ్‌స్క్రిప్షన్ రుసుములు లేవు.",
+    noPaymentHassless: "చెల్లింపు ఇబ్బందులు లేవు.",
+    chooseYourFavouriteEntertainmentAndEnjoy: "మీకు ఇష్టమైన వినోదాన్ని ఎంచుకుని ఆనందించండి!",
+    freePlan: "ఉచిత ప్లాన్",
+    ourPromiseEntertainmentForEveryoneWithotAnyCost: "మా హామీ – అందరికీ ఎలాంటి ఖర్చు లేకుండా వినోదం!",
+    yourOwnEntertainmentFamily: "మీ స్వంత వినోద కుటుంబం.",
+    oneAppCountlessStoriesEndlessHappiness: "ఒక యాప్, లెక్కలేనన్ని కథలు, అంతులేని ఆనందం!",
 
 };
 
