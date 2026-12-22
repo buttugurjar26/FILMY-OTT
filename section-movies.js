@@ -19,7 +19,7 @@ const sectionConfig = {
     sort: (a,b) => (Number(b.views)||0) - (Number(a.views)||0)
   },
   "top-rated.html": {
-    filter: m => m.coming_soon !== true && (Number(m.rating)||0) > 0,
+    filter: m => m.rating && Number(m.rating) > 0,
     sort: (a,b) => (Number(b.rating)||0) - (Number(a.rating)||0)
   },
   "latest-movies.html": {
