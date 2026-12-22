@@ -166,15 +166,6 @@ async function loadMovie() {
 
         if (year) year.textContent = movie.movieyear || "2026";
 
-        const duration = document.getElementById("movieDuration");
-        const isUpcomingMovie = movie.coming_soon === true && movie.is_upcoming_movie === true;
-
-        if (duration) {
-            const runtimeText = (movie.duration || "").trim();
-            duration.textContent = runtimeText;
-            duration.style.display = (!isUpcomingMovie && runtimeText) ? "" : "none";
-        }
-
         const quality = document.getElementById("movieQuality");
 
         if (quality) quality.textContent = movie.quality || "HD";
@@ -835,31 +826,6 @@ function setupTrailerButton() {
 
                 if (savedTime > 0 && savedTime < video.duration - 5) {
                     video.currentTime = savedTime;
-                }
-
-                const totalSeconds = Math.floor(video.duration);
-
-                const minutes = Math.floor(totalSeconds / 60);
-
-                const seconds = totalSeconds % 60;
-
-                const durationElem =
-                    document.getElementById("movieDuration");
-
-                if (durationElem) {
-
-                    if (minutes > 0) {
-
-                        durationElem.textContent =
-                            `${minutes}m ${seconds}s`;
-
-                    } else {
-
-                        durationElem.textContent =
-                            `${seconds}s`;
-
-                    }
-
                 }
 
             }, { once: true });
