@@ -74,7 +74,7 @@ async function loadMovies() {
             return;
         }
 
-        allMovies = data || [];
+        allMovies = (data || []).filter(movie => movie.is_upcoming_movie !== true && movie.coming_soon !== true);
         displayMovies(getFilteredMovies());
     } catch (error) {
         console.error("MOVIE LOAD ERROR:", error);
