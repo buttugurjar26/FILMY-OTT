@@ -2,7 +2,7 @@ const kn = {
 
     // App
     appName: "FILMY OTT",
-    premiumEntertainment: "Premium Entertainment",
+    premiumEntertainment: "ಪ್ರೀಮಿಯಂ ಮನರಂಜನೆ",
 
     // Navigation
     home: "ಮುಖಪುಟ",
