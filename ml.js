@@ -2,7 +2,7 @@ const ml = {
 
     // App
     appName: "FILMY OTT",
-    premiumEntertainment: "Premium Entertainment",
+    premiumEntertainment: "പ്രീമിയം വിനോദം",
 
     // Navigation
     home: "ഹോം",
