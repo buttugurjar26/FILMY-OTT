@@ -43,6 +43,7 @@ async function loadNotifications() {
 
         if (!data || data.length === 0) {
             if (noNotification) noNotification.style.display = "block";
+            applyLanguage();
             return;
         }
 
