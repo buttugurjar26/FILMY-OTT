@@ -20,49 +20,40 @@ margin-bottom: 20px;
     width: 100%;
     min-height: 75px;
     padding: 22px 15px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
-    position: relative;
-
     background: linear-gradient(
         180deg,
         #FFD54F 0%,
         #FFC107 50%,
         #E5A900 100%
     );
-
     border-bottom: 1.5px solid #8B6508;
     box-shadow: 0 5px 15px rgba(0,0,0,.15);
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.brand h2 {
-    font-size: 32px;
+.header .brand h2 {
+    font-size: 32px !important;
     font-weight: 800;
-    color: #5B3500;
+    color: #5B3500 !important;
     margin: 0;
     letter-spacing: 1px;
 }
 
-/* MOBILE */
+.header .brand h2 span {
+    font-size: inherit !important;
+    color: #5B3500 !important;
+}
 
 @media(max-width:480px) {
     .header {
-        min-height: 75px;
+        min-height: 80px;
         padding: 20px 10px;
     }
 
-    .brand h2 {
-        font-size: 28px;
+    .header .brand h2 {
+        font-size: 30px !important;
     }
 }
 
