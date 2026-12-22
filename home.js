@@ -197,11 +197,21 @@ try {
 
         slide.className = "hero-slide";
 
+        // Use the movie's current poster as the primary image source.
+        // Older banner rows may contain stale or invalid image_url values.
         const imageUrl =
-            banner.image_url || banner.movie.poster_url;
+            banner.movie.poster_url || banner.image_url || "logo-192.png";
 
-        slide.style.backgroundImage =
-            `url(${JSON.stringify(imageUrl)})`;
+        const poster = document.createElement("img");
+        poster.src = imageUrl;
+        poster.alt = banner.movie.title || "FILMY OTT Banner";
+        poster.loading = "eager";
+        poster.decoding = "async";
+        poster.onerror = () => {
+            poster.onerror = null;
+            poster.src = "logo-192.png";
+        };
+        slide.appendChild(poster);
 
         const overlay = document.createElement("div");
 
