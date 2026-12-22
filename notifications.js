@@ -60,8 +60,8 @@ async function loadNotifications() {
             card.innerHTML = `
                 <img src="${poster}" alt="Poster">
                 <div class="notification-info">
-                    <div class="notification-title">
-                        ${notification.title}
+                    <div class="notification-title">\n                        <i class="fa-solid fa-film notification-title-icon" aria-hidden="true"></i>
+                        ${String(notification.title || "").replace(/^🎬\s*/, "")}
                     </div>
                     <div class="notification-message">
                         <i class="fa-solid fa-film" aria-hidden="true"></i> ${notification.message}
