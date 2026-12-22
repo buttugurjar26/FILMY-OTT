@@ -775,3 +775,18 @@
     opacity: 1;
     visibility: visible;
 }
+
+
+/* Movie star rating and optional written review */
+.public-rating-summary{margin:12px 0;text-align:center;color:#5b3500;font-weight:800;font-size:14px}
+.movie-review-input{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #C99700;border-radius:12px;background:linear-gradient(180deg,#FFE89C,#F7D046);color:#5b3500;font:600 14px inherit;outline:none;resize:vertical;margin:10px 0}
+.movie-review-input::placeholder{color:#8C6B2D}
+.movie-rating-submit{width:100%;padding:12px;border:1px solid #8B6508;border-radius:25px;background:linear-gradient(180deg,#FFD54F,#D4AF37);color:#5b3500;font-weight:800;cursor:pointer}
+.movie-rating-submit:disabled{opacity:.6;cursor:wait}
+.movie-reviews-heading{margin:20px 0 10px;color:#5b3500;font-size:17px}
+.movie-reviews-list{display:grid;gap:10px}
+.movie-review-card{padding:12px;border:1px solid #C99700;border-radius:12px;background:linear-gradient(135deg,#FFF4C2,#FFE08A);color:#5b3500;overflow-wrap:anywhere}
+.movie-review-card strong{display:block;margin-bottom:6px;color:#8B6508}
+.movie-review-card p{margin:0 0 7px;line-height:1.5}
+.movie-review-card small{opacity:.8}
+.movie-reviews-empty{text-align:center;color:#5b3500;font-size:13px}
