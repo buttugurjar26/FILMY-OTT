@@ -637,3 +637,12 @@ color: #FFFDF8 !important;
         height: 180px;
     }
 }
+
+
+/* GOLDEN THEME SECTION HEADING ICONS */
+.home-top .movies h2 .section-heading-icon {
+    color: #5B3500 !important;
+    font-size: 20px !important;
+    margin-right: 5px;
+    vertical-align: middle;
+}
