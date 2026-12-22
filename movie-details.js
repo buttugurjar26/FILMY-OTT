@@ -139,6 +139,15 @@ async function loadMovie() {
 
         window.currentMovie = movie;
 
+        // Show Coming Soon instead of Watch Movie for upcoming titles
+        const watchBtn = document.getElementById("watchBtn");
+        if (watchBtn && movie.coming_soon === true) {
+            watchBtn.disabled = true;
+            watchBtn.classList.add("coming-soon-watch-button");
+            watchBtn.innerHTML = '<i class="fa-solid fa-clock"></i><span>Coming Soon</span>';
+            watchBtn.setAttribute("aria-label", "Coming Soon");
+        }
+
         const poster = document.getElementById("moviePoster");
 
         if (poster && movie.poster_url) {
@@ -624,6 +633,8 @@ function setupWatchButton() {
     if (!watchBtn) return;
 
     watchBtn.addEventListener("click", function () {
+
+        if (window.currentMovie && window.currentMovie.coming_soon === true) return;
 
         if (!checkAuth("watch full movie")) return;
 
