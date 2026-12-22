@@ -9,6 +9,9 @@ const en = {
     movies: "Movies",
     search: "Search",
     myList: "My List",
+    myListEmpty: "My List Is Empty",
+    noNewsAvailable: "No News Available",
+    newsLoadFailed: "Failed to Load News.",
     settings: "Settings",
 
     // Home
