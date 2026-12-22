@@ -755,3 +755,11 @@
     }
 
 }
+
+
+/* GOLDEN THEME MOVIE RATING STAR ICON */
+#movieRating .movie-rating-icon {
+    color: #5B3500 !important;
+    font-size: 12px;
+    margin-right: 2px;
+}
