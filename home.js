@@ -339,8 +339,9 @@ movies.slice(0, 9).forEach(movie => {
 function autoSlider() {
 
 const heroSlider = document.getElementById("heroSlider");
+const sliderViewport = heroSlider?.parentElement;
 
-if (!heroSlider) return;
+if (!heroSlider || !sliderViewport) return;
 
 if (bannerTimer) {
     clearInterval(bannerTimer);
@@ -348,31 +349,57 @@ if (bannerTimer) {
 }
 
 const slides = heroSlider.querySelectorAll(".hero-slide");
-
 if (slides.length <= 1) return;
 
-bannerTimer = setInterval(() => {
-
-    bannerIndex = (bannerIndex + 1) % slides.length;
-
-    // Move by the visible banner viewport width, not 100% of the
-    // entire multi-slide track (which caused blank/black slides).
-    const slideWidth = heroSlider.parentElement.clientWidth;
+function showSlide(index) {
+    bannerIndex = (index + slides.length) % slides.length;
+    const slideWidth = sliderViewport.clientWidth;
+    heroSlider.style.transition = "transform 0.35s ease";
     heroSlider.style.transform =
         `translate3d(-${bannerIndex * slideWidth}px, 0, 0)`;
 
-    const dots = document.querySelectorAll(".hero-dot");
-
-    dots.forEach((dot, idx) => {
-
-        dot.classList.toggle(
-            "active",
-            idx === bannerIndex
-        );
-
+    heroSlider.querySelectorAll(".hero-dot, .hero-dots span").forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === bannerIndex);
     });
+}
 
-}, 4000);
+function startAutoPlay() {
+    if (bannerTimer) clearInterval(bannerTimer);
+    bannerTimer = setInterval(() => showSlide(bannerIndex + 1), 4000);
+}
+
+// Swipe support for touch screens.
+let touchStartX = 0;
+let touchStartY = 0;
+let touchTracking = false;
+
+sliderViewport.addEventListener("touchstart", event => {
+    if (!event.touches || event.touches.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+    touchTracking = true;
+}, { passive: true });
+
+sliderViewport.addEventListener("touchend", event => {
+    if (!touchTracking || !event.changedTouches || !event.changedTouches.length) return;
+    touchTracking = false;
+
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+    // Ignore vertical page scrolling and short taps.
+    if (Math.abs(deltaX) < 35 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+    showSlide(deltaX < 0 ? bannerIndex + 1 : bannerIndex - 1);
+    startAutoPlay();
+}, { passive: true });
+
+sliderViewport.addEventListener("touchcancel", () => {
+    touchTracking = false;
+}, { passive: true });
+
+showSlide(0);
+startAutoPlay();
 
 }
 
