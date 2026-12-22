@@ -146,5 +146,5 @@
 
 /* My List empty state */
 #myListMovies .empty-list{grid-column:1 / -1;width:100%;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0;padding:28px 12px;text-align:center;color:#5B3500}
-#myListMovies .empty-list-icon{font-size:48px;color:#8B6508;opacity:.9}
+#myListMovies .empty-list-icon{font-size:22px;color:#8B6508;opacity:.9}
 #myListMovies .empty-list span{font-size:17px;font-weight:700;letter-spacing:.3px;color:#5B3500}
