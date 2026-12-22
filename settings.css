@@ -1,32 +1,6 @@
-/* ===========================
-SETTINGS PAGE HEADER
-=========================== */
-
-.header {
-background: linear-gradient(135deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
-}
-
-.header .brand {
-width: 100%;
-display: flex;
-justify-content: center;
-align-items: center;
-margin: 0;
-}
-
-.header .brand h2 {
-color: #5B3500;
-font-size: 22px;
-font-weight: 800;
-margin: 0;
-padding: 0;
-text-align: center;
-letter-spacing: 1px;
-}
-
-/* ===========================
+/* ==========================
 SETTINGS PAGE
-=========================== */
+========================== */
 
 .settings {
 padding: 20px;
@@ -38,48 +12,105 @@ font-size: 22px;
 margin-bottom: 20px;
 }
 
-/* ===========================
+/* ==========================
+HEADER
+========================== */
+
+.header {
+width: 100%;
+padding: 15px;
+
+display: flex;
+justify-content: center;
+align-items: center;
+
+position: relative;
+
+background: linear-gradient(
+    180deg,
+    #FFD54F 0%,
+    #FFC107 50%,
+    #E5A900 100%
+);
+
+border-bottom: 1.5px solid #8B6508;
+box-shadow: 0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.brand {
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+}
+
+.brand h2 {
+font-size: 28px;
+font-weight: bold;
+color: #5B3500;
+margin: 0;
+}
+
+/* ==========================
 SETTINGS ITEMS
-=========================== */
+========================== */
 
 .item {
-background: linear-gradient(135deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
+background: linear-gradient(
+180deg,
+#FFD54F 0%,
+#FFC107 50%,
+#E5A900 100%
+);
+
 margin-bottom: 15px;
 padding: 16px 20px;
+
 border-radius: 18px;
+border: 1.5px solid #8B6508;
+
 font-size: 17px;
 font-weight: bold;
 color: #5B3500;
-box-shadow: 0 8px 20px rgba(0, 0, 0, .20);
+
+box-shadow: 0 5px 15px rgba(0,0,0,.18);
+
 cursor: pointer;
 transition: .3s;
-border: 1px solid rgba(212, 175, 55, 0.6);
+
 display: flex !important;
 justify-content: space-between !important;
 align-items: center !important;
+
 }
 
 .item:hover {
 transform: translateY(-3px);
+box-shadow: 0 8px 20px rgba(0,0,0,.25);
 }
 
 .setting-left {
 display: flex !important;
 align-items: center !important;
 gap: 14px !important;
+
 font-size: 17px;
 font-weight: 600;
 color: #5B3500;
+
 }
 
 .setting-left .icon {
 display: inline-flex;
 justify-content: center;
 align-items: center;
+
 width: 28px;
 font-size: 20px;
 text-align: center;
 color: #5B3500;
+
 }
 
 .item > i {
@@ -94,22 +125,29 @@ font-weight: bold;
 font-size: 15px;
 }
 
-/* ===========================
+/* ==========================
 CUSTOM SELECT BUTTON
-=========================== */
+========================== */
 
 .custom-select-btn {
 background: rgba(255, 244, 194, 0.55);
+
 color: #5B3500;
+
 padding: 6px 14px;
 border-radius: 12px;
+
 font-weight: bold;
 font-size: 14px;
+
 cursor: pointer;
+
 display: flex;
 align-items: center;
 gap: 8px;
+
 border: 1px solid rgba(91, 53, 0, 0.3);
+
 }
 
 .custom-select-btn i {
@@ -117,24 +155,30 @@ font-size: 12px !important;
 color: #5B3500;
 }
 
-/* ===========================
-CUSTOM POPUP MODAL
-=========================== */
+/* ==========================
+POPUP MODAL
+========================== */
 
 .modal-overlay {
 position: fixed;
 top: 0;
 left: 0;
+
 width: 100%;
 height: 100%;
+
 background: rgba(0, 0, 0, 0.45);
+
 backdrop-filter: blur(5px);
 -webkit-backdrop-filter: blur(5px);
+
 display: none;
 justify-content: center;
 align-items: center;
+
 z-index: 1000;
 padding: 20px;
+
 }
 
 .modal-overlay.active {
@@ -142,20 +186,31 @@ display: flex;
 }
 
 .modal-content {
-background: linear-gradient(180deg, #FFF4C2 0%, #FFD54F 100%);
+background: linear-gradient(
+180deg,
+#FFF4C2 0%,
+#FFD54F 100%
+);
+
 border: 2px solid #D4AF37;
 border-radius: 24px;
+
 width: 100%;
 max-width: 380px;
+
 padding: 22px;
+
 box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+
 animation: popupAnimation 0.25s ease-out;
+
 }
 
 @keyframes popupAnimation {
+
 from {
-transform: scale(0.85);
-opacity: 0;
+    transform: scale(0.85);
+    opacity: 0;
 }
 
 to {
@@ -168,10 +223,13 @@ to {
 .modal-content h3 {
 color: #5B3500;
 font-size: 19px;
+
 margin-bottom: 16px;
 text-align: center;
+
 border-bottom: 2px solid rgba(91, 53, 0, 0.15);
 padding-bottom: 10px;
+
 }
 
 .modal-options-list {
@@ -181,23 +239,42 @@ gap: 12px;
 }
 
 .modal-option-btn {
-background: linear-gradient(135deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
+background: linear-gradient(
+180deg,
+#FFD54F 0%,
+#FFC107 50%,
+#E5A900 100%
+);
+
 color: #5B3500;
 font-weight: bold;
+
 padding: 14px 18px;
 border-radius: 16px;
+
 display: flex;
 justify-content: space-between;
 align-items: center;
+
 cursor: pointer;
-box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-transition: 0.2s;
-border: 1px solid rgba(212, 175, 55, 0.6);
+
+box-shadow: 0 5px 15px rgba(0,0,0,.18);
+
+transition: .2s;
+
+border: 1.5px solid #8B6508;
+
 }
 
 .modal-option-btn.selected {
 outline: 2.5px solid #5B3500;
-background: linear-gradient(180deg, #FFE082, #D4AF37);
+
+background: linear-gradient(
+    180deg,
+    #FFE082,
+    #D4AF37
+);
+
 }
 
 .modal-option-btn i {
@@ -205,17 +282,26 @@ color: #5B3500;
 font-size: 20px;
 }
 
-/* ===========================
+/* ==========================
 ABOUT FILMY OTT
-=========================== */
+========================== */
 
 .about-box {
-background: linear-gradient(135deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
-border: 1px solid rgba(212, 175, 55, 0.6);
+background: linear-gradient(
+180deg,
+#FFD54F 0%,
+#FFC107 50%,
+#E5A900 100%
+);
+
+border: 1.5px solid #8B6508;
 border-radius: 18px;
+
 padding: 18px;
 margin-top: 10px;
-box-shadow: 0 8px 20px rgba(0, 0, 0, .20);
+
+box-shadow: 0 5px 15px rgba(0,0,0,.18);
+
 }
 
 .about-box h3 {
@@ -233,23 +319,47 @@ line-height: 1.6;
 .about-logo {
 width: 70px;
 height: 70px;
+
 border-radius: 15px;
 border: 2px solid #5B3500;
+
 margin-bottom: 10px;
+
 }
 
-/* ===========================
+/* ==========================
 MOBILE RESPONSIVE
-=========================== */
+========================== */
 
-@media (max-width: 480px) {
+@media(max-width: 768px) {
 
 .settings {
     padding: 15px;
 }
 
-.header .brand h2 {
-    font-size: 20px;
+.item {
+    font-size: 16px;
+    padding: 15px;
+}
+
+}
+
+/* ==========================
+SMALL MOBILE
+========================== */
+
+@media(max-width: 480px) {
+
+.header {
+    padding: 15px 8px;
+}
+
+.brand h2 {
+    font-size: 22px;
+}
+
+.settings {
+    padding: 15px;
 }
 
 .item {
