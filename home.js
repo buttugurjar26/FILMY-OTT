@@ -56,8 +56,8 @@ try {
 
     // MOST WATCHED
     const mostWatched = allMovies
-        .filter(movie => movie.coming_soon !== true && (Number(movie.views) || 0) > 0)
-        .sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+        .filter(movie => (Number(String(movie.views ?? 0).replace(/,/g, "")) || 0) > 0)
+        .sort((a, b) => (Number(String(b.views ?? 0).replace(/,/g, "")) || 0) - (Number(String(a.views ?? 0).replace(/,/g, "")) || 0));
 
     displayMovies(
         "mostWatchedMovies",
