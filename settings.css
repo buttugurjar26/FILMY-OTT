@@ -1,4 +1,32 @@
-/* SETTINGS PAGE */
+/* ===========================
+SETTINGS PAGE HEADER
+=========================== */
+
+.header {
+background: linear-gradient(135deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
+}
+
+.header .brand {
+width: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+margin: 0;
+}
+
+.header .brand h2 {
+color: #5B3500;
+font-size: 22px;
+font-weight: 800;
+margin: 0;
+padding: 0;
+text-align: center;
+letter-spacing: 1px;
+}
+
+/* ===========================
+SETTINGS PAGE
+=========================== */
 
 .settings {
 padding: 20px;
@@ -9,6 +37,10 @@ color: #5B3500;
 font-size: 22px;
 margin-bottom: 20px;
 }
+
+/* ===========================
+SETTINGS ITEMS
+=========================== */
 
 .item {
 background: linear-gradient(135deg, #FFD54F 0%, #FFC107 50%, #E5A900 100%);
@@ -47,6 +79,7 @@ align-items: center;
 width: 28px;
 font-size: 20px;
 text-align: center;
+color: #5B3500;
 }
 
 .item > i {
@@ -62,7 +95,7 @@ font-size: 15px;
 }
 
 /* ===========================
-CUSTOM SELECT BUTTON & POPUP
+CUSTOM SELECT BUTTON
 =========================== */
 
 .custom-select-btn {
@@ -81,7 +114,12 @@ border: 1px solid rgba(91, 53, 0, 0.3);
 
 .custom-select-btn i {
 font-size: 12px !important;
+color: #5B3500;
 }
+
+/* ===========================
+CUSTOM POPUP MODAL
+=========================== */
 
 .modal-overlay {
 position: fixed;
@@ -204,9 +242,14 @@ margin-bottom: 10px;
 MOBILE RESPONSIVE
 =========================== */
 
-@media(max-width: 480px) {
+@media (max-width: 480px) {
+
 .settings {
-padding: 15px;
+    padding: 15px;
+}
+
+.header .brand h2 {
+    font-size: 20px;
 }
 
 .item {
