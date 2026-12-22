@@ -355,8 +355,11 @@ bannerTimer = setInterval(() => {
 
     bannerIndex = (bannerIndex + 1) % slides.length;
 
+    // Move by the visible banner viewport width, not 100% of the
+    // entire multi-slide track (which caused blank/black slides).
+    const slideWidth = heroSlider.parentElement.clientWidth;
     heroSlider.style.transform =
-        `translate3d(-${bannerIndex * 100}%, 0, 0)`;
+        `translate3d(-${bannerIndex * slideWidth}px, 0, 0)`;
 
     const dots = document.querySelectorAll(".hero-dot");
 
