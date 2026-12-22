@@ -172,7 +172,7 @@ async function loadMovie() {
         const rating = document.getElementById("movieRating");
 
         if (rating) {
-            rating.textContent = "⭐ " + Number(movie.rating || 0).toFixed(1);
+            rating.innerHTML = '<i class="fa-solid fa-star movie-rating-icon"></i> ' + Number(movie.rating || 0).toFixed(1);
         }
 
         const description = document.getElementById("movieDescription");
