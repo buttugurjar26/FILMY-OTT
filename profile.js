@@ -1,3 +1,4 @@
+import { supabase } from "./supabase.js";
 import { applyLanguage } from "./language.js";
 
 // ===============================
@@ -6,61 +7,66 @@ import { applyLanguage } from "./language.js";
 
 console.log("FILMY OTT Profile Loaded");
 
-// Elements
 const userName = document.getElementById("userName");
 const userEmail = document.getElementById("userEmail");
 const profilePhoto = document.getElementById("profilePhoto");
 
-// ===============================
-// CHECK LOGIN STATUS
-// ===============================
+// Verify the real Supabase session instead of trusting localStorage alone.
+async function loadProfile() {
+    try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
 
-const isLoggedIn = localStorage.getItem("isLoggedIn");
+        const user = data?.session?.user;
+        if (!user) {
+            clearUserData();
+            window.location.replace("login.html");
+            return;
+        }
 
-if(isLoggedIn !== "true"){
-    window.location.replace("login.html");
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("userId", user.id);
+        localStorage.setItem("userName", user.user_metadata?.full_name || localStorage.getItem("userName") || "User");
+        localStorage.setItem("userEmail", user.email || "");
+
+        if (userName) userName.innerText = localStorage.getItem("userName");
+        if (userEmail) userEmail.innerText = localStorage.getItem("userEmail");
+        if (profilePhoto) profilePhoto.src = localStorage.getItem("userAvatar") || "avatar-1.png";
+    } catch (error) {
+        console.error("Profile Session Error:", error);
+        alert("Session check failed. Please login again.");
+        window.location.replace("login.html");
+    }
 }
 
-// ===============================
-// LOAD USER DATA
-// ===============================
+function clearUserData() {
+    [
+        "isLoggedIn",
+        "userId",
+        "userName",
+        "userEmail",
+        "userAvatar"
+    ].forEach(key => localStorage.removeItem(key));
+}
 
-const savedName = localStorage.getItem("userName");
-const savedEmail = localStorage.getItem("userEmail");
-const savedAvatar = localStorage.getItem("userAvatar");
+loadProfile();
 
-// Show Name & Email
-userName.innerText = savedName || "FILMY OTT User";
-userEmail.innerText = savedEmail || "user@example.com";
-
-// Default Avatar
-profilePhoto.src = savedAvatar || "avatar-1.png";
-
-// ===============================
-// EDIT PROFILE
-// ===============================
-
-window.editProfile = function(){
-
+window.editProfile = function () {
     window.location.href = "edit-profile.html";
-
 };
 
-// ===============================
-// LOGOUT
-// ===============================
+window.logoutUser = async function () {
+    try {
+        const { error } = await supabase.auth.signOut({ scope: "local" });
+        if (error) throw error;
 
-window.logoutUser = function(){
-
-    localStorage.removeItem("isLoggedIn");
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userEmail");
-    localStorage.removeItem("userAvatar");
-
-    alert("Logout Successful");
-
-    window.location.replace("login.html");
-
+        clearUserData();
+        alert("Logout Successful");
+        window.location.replace("login.html");
+    } catch (error) {
+        console.error("Logout Error:", error);
+        alert("Logout failed: " + error.message);
+    }
 };
 
 applyLanguage();
