@@ -1218,33 +1218,49 @@ function setupRating() {
             const selected = [...stars].filter(s => s.classList.contains("active"));
             const rating = selected.length ? Math.max(...selected.map(s => Number(s.dataset.rate))) : 0;
             const review = reviewInput ? reviewInput.value.trim() : "";
+            const showRatingStatus = (text, isError = false) => {
+                if (message) {
+                    message.textContent = text;
+                    message.style.display = "block";
+                    message.style.visibility = "visible";
+                    message.style.opacity = "1";
+                    message.style.color = isError ? "#b00020" : "#2e7d32";
+                }
+            };
+
             if (!rating) {
-                if (message) message.textContent = "Please select a star rating first.";
+                showRatingStatus("Please select a star rating first.", true);
+                alert("Please select a star rating first.");
                 return;
             }
             const currentUserId = await getAuthenticatedUserId();
             if (!currentUserId) {
-                if (message) message.textContent = "Please login again to submit your rating.";
+                showRatingStatus("Please login again to submit your rating.", true);
+                alert("Please login again to submit your rating.");
                 return;
             }
             submitButton.disabled = true;
             const originalText = submitButton.textContent;
             submitButton.textContent = "Saving...";
+            showRatingStatus("Saving your rating...");
             try {
-                const { error } = await supabase.from("movie_ratings").upsert({
-                    movie_id: String(movieId),
-                    user_id: currentUserId,
+                const { data, error } = await supabase.from("movie_ratings").upsert({
+                    movie_id: Number(movieId),
+                    user_id: String(currentUserId),
                     rating,
                     review: review || null,
                     updated_at: new Date().toISOString()
-                }, { onConflict: "movie_id,user_id" });
+                }, { onConflict: "movie_id,user_id" }).select("id,movie_id,user_id,rating,review").single();
                 if (error) throw error;
-                if (message) message.textContent = "Your rating and review have been saved.";
+                showRatingStatus("Your rating and review have been saved successfully.");
+                alert("Your rating and review have been saved successfully.");
                 await loadUserRating();
                 await loadPublicMovieRatings();
             } catch (error) {
                 console.error("Movie rating save error:", error);
-                if (message) message.textContent = "Rating could not be saved: " + error.message;
+                const errorText = error?.message || error?.details || JSON.stringify(error);
+                showRatingStatus("Rating could not be saved: " + errorText, true);
+                alert("Rating could not be saved: " + errorText);
             } finally {
                 submitButton.disabled = false;
                 submitButton.textContent = originalText;
