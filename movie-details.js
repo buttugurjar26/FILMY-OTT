@@ -663,6 +663,11 @@ function setupWatchButton() {
             return;
         }
 
+        // Count the view when the user starts the full movie.
+        // This also covers cross-origin iframe hosts (Vioo / Google Drive),
+        // where the browser cannot detect the provider's internal Play event.
+        void triggerViewCount();
+
         playMovie(videoUrl);
 
     });
