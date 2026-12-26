@@ -393,7 +393,9 @@
     font-size: 15px;
     font-weight: 600;
     line-height: 1.7;
-    text-align: justify;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
 }
 
 
